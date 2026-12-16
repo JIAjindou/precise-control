@@ -130,9 +130,9 @@ html[lang=zh-CN] p{line-height:1.8}
 <p class="finding">We introduce <strong>SuperServo</strong> to turn 3D waypoints from foundation models into smooth, precise robot motion.</p>
 <div class="wallMeta"><strong>Zero-shot</strong><span>Playback 1×</span><button id="wallToggle" aria-label="Pause highlights">Ⅱ</button></div>
 <div class="mosaic"><video id="wall" muted playsinline loop preload="metadata" poster="assets/figs/highlights.jpg" src="assets/video/highlights.mp4"></video>
-<div class="labels"><span>3× motion command</span><span>Dynamic obstacle avoidance</span><span>10 N push</span></div></div>
+<div class="labels"><span>Fast Manipulation</span><span>Dynamic Obstacle Avoidance</span><span>Disturbance Rejection</span></div></div>
 <div class="vacant" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<figcaption>The 3× setting shortens commanded motion durations. All videos play at 1×. All three runs use SuperServo. The gate trial runs at 0.08× real time and plays back at simulation speed. The 1 kg lift follows a fixed route.</figcaption>
+<figcaption>All three runs use SuperServo. The gate trial runs at 0.08× real time and plays back at simulation speed. The 1 kg lift follows a fixed route.</figcaption>
 </figure>
 <section id="method"><h2><span>01</span>How it works</h2><div class="top"><p>Three steps from a camera view to a grasp. The animations illustrate the method.</p><button class="dl" id="motion">Pause diagrams</button></div>
 <div class="pair method"><div><h3><span>1</span>Observe and plan</h3><p>Skydive replaces step-by-step end-effector commands with a long-horizon plan of 3D waypoints from grasp to release.</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Select waypoints above the cube and the target.</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>

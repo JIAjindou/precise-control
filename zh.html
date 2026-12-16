@@ -130,9 +130,9 @@ html[lang=zh-CN] p{line-height:1.8}
 <p class="finding">我们提出 <strong>SuperServo</strong>，将大模型规划的三维路径点转化为平滑、精准的机械臂运动。</p>
 <div class="wallMeta"><strong>零样本</strong><span>1× 原速播放</span><button id="wallToggle" aria-label="暂停视频墙">Ⅱ</button></div>
 <div class="mosaic"><video id="wall" muted playsinline loop preload="metadata" poster="assets/figs/highlights.jpg" src="assets/video/highlights.mp4"></video>
-<div class="labels"><span>搬运指令 3×</span><span>动态避障</span><span>10 牛抗扰</span></div></div>
+<div class="labels"><span>快速操作</span><span>动态避障</span><span>抗干扰</span></div></div>
 <div class="vacant" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<figcaption>3× 指机械臂运动指令的速度，视频均按 1 倍速播放。三段演示均使用 SuperServo。避障实验使用 0.08 倍实时的仿真时钟，按仿真时间原速回放。1 千克负载的抗扰测试采用固定路径。</figcaption>
+<figcaption>三段演示均使用 SuperServo。避障实验使用 0.08 倍实时的仿真时钟，按仿真时间原速回放。1 千克负载的抗扰测试采用固定路径。</figcaption>
 </figure>
 <section id="method"><h2><span>01</span>实验方法</h2><div class="top"><p>从相机观测到机械臂抓取，下面用三段示意动画说明实验流程。</p><button class="dl" id="motion">暂停动画</button></div>
 <div class="pair method"><div><h3><span>1</span>观察与规划</h3><p>Skydive 一次规划从抓取到放置的长时域三维路径点序列，取代逐次发送的末端控制指令。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">先定位方块和目标，再依次指定抓取、抬升和放置的位置。</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
