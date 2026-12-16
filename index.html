@@ -36,25 +36,39 @@ header .links{max-width:52vw}
 @media(max-width:700px){header .wrap{padding:0 0 80px}header .links{max-width:none}header .protocol{font-size:15px}}
 @media(min-width:701px) and (max-width:1050px){header .protocol{max-width:43vw}}
 
-#citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 monospace;user-select:all}
+body,p,.method p,header p{font-size:clamp(18px,1.45vw,21px);line-height:1.55}
+h2{font-size:clamp(40px,5vw,68px)}h3{font-size:clamp(25px,2.5vw,33px);line-height:1.15}
+header .protocol,.caption,figcaption,.legend,.switch button,.dl,.pill,.num a,.timelabel,footer,nav{font-size:18px;line-height:1.5}
+svg text,svg .value,.mono,.clip small,.block h3 small{font-size:16px}
+.armPanel{display:grid;grid-template-columns:58% 42%;align-items:center}
+.robot{position:relative}.robot video{display:block;width:100%}
+.robot #ref{position:absolute;inset:0;background:none}
+.signal{display:grid;gap:6px;padding:12px 16px 12px 0;color:var(--dim);font-size:17px}
+.signal b{color:var(--blue);font:500 clamp(17px,1.5vw,23px) M,monospace}
+#push{color:#ae4f07;font-weight:600}
+@media(max-width:700px){.caption,figcaption,.legend,.switch button,.dl,.pill,.num a,.timelabel,footer,nav,header .protocol{font-size:16px}
+.armPanel{grid-template-columns:1fr}.signal{padding:12px 18px;grid-template-columns:1fr 1fr;align-items:center;font-size:16px}.signal svg{grid-column:2;grid-row:1/5}.signal b{font-size:15px}.clip small{font-size:15px}svg .value{font-size:14px}}
+
+#citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
 :lang(zh-CN) :is(h1,h2,h3,.quote){letter-spacing:0;line-height:1.25}
 html[lang=zh-CN] p{line-height:1.8}
 @media(max-width:700px){nav{gap:10px}nav a[href="#method"]{display:none}nav a:first-child{font-size:14px}}
 </style></head><body id="home">
-<nav><a href="#home"><svg width="33" height="28" viewBox="0 0 33 28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 23C15 23 11 5 30 5M1 16C11 16 10 1 22 1"/><circle cx="30" cy="5" r="2"/></svg>Precise Control</a><a href="#method">Method</a><a href="#results">Results</a><a href="#data">Data</a><a id="language" href="zh.html" lang="zh-CN">中文</a></nav>
+<nav><a href="#home"><svg width="33" height="28" viewBox="0 0 33 28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 23C15 23 11 5 30 5M1 16C11 16 10 1 22 1"/><circle cx="30" cy="5" r="2"/></svg>Precise Control</a><a href="#method">Method</a><a href="#results">Results</a><a id="language" href="zh.html" lang="zh-CN">中文</a></nav>
 <header><video id="hero" muted loop playsinline preload="auto" poster="assets/figs/white.jpg" src="assets/video/white.mp4"></video>
 <div class="wrap"><h1><em>Precise control</em><br>empowers<br>foundation models<br>for robotics</h1><div style="margin:1em 0;color:var(--dim)">Jindou Jia &ensp; Tuo An &ensp; &ldquo;&hellip;&rdquo; &ensp; Jianfei Yang</div>
 <p>Skydive plans a route. How does the choice of controller change what a simulated Panda arm can do?</p>
 <p class="protocol"><strong>Zero-shot</strong> · No task-specific training data or fine-tuning.<br>All videos play at 1×. Simulation replays follow the simulation clock.</p>
-<div class="links"><a class="pill" href="#results">Explore results</a><a class="pill" href="#data">Trial data</a><a class="pill" href="#citation">BibTeX</a><a class="pill" href="https://github.com/JIAjindou/panda-control-analysis/tree/codex/payload-route">Code · Private ↗</a></div></div>
+<div class="links"><a class="pill" href="#results">Explore results</a><a class="pill" href="#citation">BibTeX</a><a class="pill" href="https://github.com/JIAjindou/panda-control-analysis/tree/codex/payload-route">Code · Private ↗</a></div></div>
 <div class="strip"><button id="play" aria-label="Pause replay">Ⅱ</button></div></header>
 <main class="wrap">
 <div class="quote">Does low-level control accuracy<br>affect <span>how foundation models plan?</span></div>
 <section id="method"><h2><span>01</span>How it works</h2><div class="top"><p>Three steps from a camera view to a grasp. The animations illustrate the method.</p><button class="dl" id="motion">Pause diagrams</button></div>
 <div class="pair method"><div><h3><span>1</span>Observe and plan</h3><p>Skydive reads three views, initial depth-based object locations and gripper feedback. It specifies a sequence of 3D positions, segment times and grasp actions. In the moving-gate test, it starts with a shared route.</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Select waypoints above the cube and the target.</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
 <div class="pair method"><div><h3><span>2</span>Connect the waypoints</h3><p>Piecewise quintic curves minimize integrated squared jerk. When a waypoint changes, the planner keeps the current position, velocity and acceleration and solves again for the remaining path.</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Raise a future waypoint to clear a rising gate.</div></div><div hidden>min ∫ ‖ d³p / dt³ ‖² dt</div></div>
-<div class="pair method"><div><h3><span>3</span>Track at 500 Hz</h3><p>Differential inverse kinematics maps the path to seven joints. We compare proportional–derivative control (PD), velocity feedforward (FF), computed torque control (CTC), and CTC with a nonlinear disturbance observer (NDO).</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Correct the gripper position after a sideways push.</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
+<div class="pair method"><div><h3><span>3</span>Track at 500 Hz</h3><p>Differential inverse kinematics maps the path to seven joints. We compare proportional–derivative control (PD), velocity feedforward (FF), computed torque control (CTC), and CTC with a nonlinear disturbance observer (NDO).</p></div><div class="diagram"><div class="armPanel"><div class="robot"><video id="armVideo" muted loop playsinline preload="auto" src="assets/video/arm.mp4"></video><svg id="ref" viewBox="0 0 720 720" aria-hidden="true"></svg></div>
+<div class="signal"><strong>CTC + NDO</strong><span>Tool error</span><b id="reading">0.000 mm</b><svg viewBox="0 0 180 82" aria-hidden="true" id="signal"></svg><span id="push">10 N</span></div></div><div class="legend">The blue line marks the reference path. The shaded interval shows when the 10 N force acts.</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
 <section id="results"><h2><span>02</span>Results</h2>
 <p>We separate fixed-route controller tests from trials in which Skydive operated the simulator. All results are preliminary.</p>
 <div class="num">
@@ -84,8 +98,8 @@ html[lang=zh-CN] p{line-height:1.8}
 <p class="wide">The arm lifts a 0.5 kg cube with an off-centre mass. A 10 N force pushes the hand sideways for 2.5 seconds. On a fixed route, the nonlinear disturbance observer reduced tracking error from 2.054 to 0.129 mm.</p>
 <div class="figure"><h4>Tracking error during the push</h4><div class="switch" id="loadSwitch"></div><div class="chart" id="loadChart"></div><p id="loadNote" class="caption"></p></div></article>
 </section>
-<section id="data"><h2><span>03</span>Ongoing experiments</h2><p class="wide">Further experiments are underway.</p>
-<details open><summary>Download the experiment tables</summary><p class="caption">CSV files · MuJoCo simulation · December 2026</p><div id="downloads"></div></details>
+<section id="progress"><h2><span>03</span>Ongoing experiments</h2><p class="wide">Further experiments are underway.</p>
+
 <details><summary>Scope and limitations</summary><p>The arm uses simulated joint states and contact feedback. The interface provides the initial barrier height. These trials do not establish transfer to hardware or to other foundation models. Controller comparisons need repeated matched routes to isolate the effect of control.</p></details>
 </section>
 <section id="citation"><h2><span>04</span>Citation</h2>
@@ -124,7 +138,7 @@ const redraw={};
 function bars(id,rows,column,unit,dec,limit=0){
  const box=el(id);
  function paint(){
- const w=box.clientWidth,x=w<490?97:128,span=w-x-(w<490?73:104),max=Math.max(limit*1.2,...rows.map(r=>+r[column])),s=v=>x+v*span/max;
+ const w=box.clientWidth,x=w<490?91:128,span=w-x-(w<490?84:104),max=Math.max(limit*1.2,...rows.map(r=>+r[column])),s=v=>x+v*span/max;
  const body=rows.map((r,i)=>{const v=+r[column],y=18+i*45,val=v.toFixed(dec)+' '+unit;
  return '<g><title>'+names[r.mode]+' · '+val+'</title><text x="0" y="'+(y+6)+'">'+names[r.mode]+'</text><rect x="'+x+'" y="'+(y-9)+'" height="18" width="'+Math.max(1,s(v)-x)+'" rx="3" class="bar" fill="var(--c'+(i+1)+')"/><text class="value" text-anchor="end" x="'+(w-1)+'" y="'+(y+5)+'">'+val+'</text></g>'}).join('');
  box.innerHTML='<svg width="100%" height="'+(rows.length*45+(limit?20:0))+'" role="img" aria-label="'+rows.map(r=>names[r.mode]+' '+r[column]+' '+unit).join(', ')+'">'+body+(limit?'<path d="M'+s(limit)+' 0v174" stroke="var(--ink)" stroke-dasharray="4 4"/><text text-anchor="middle" x="'+s(limit)+'" y="195">1 mm</text>':'')+'</svg>'
@@ -149,10 +163,7 @@ choose('delay',delays.map(r=>r.delay_s?r.delay_s+' s':'No edit'),1,i=>{
  const r=delays[i];el('gateResult').innerHTML='<h3 style="color:var(--'+(r.success==='True'?'sea':'ink')+')">'+(r.success==='True'?'Cleared by '+r.min_cube_gap_mm+' mm':'Collision')+'</h3>'
 });
 new ResizeObserver(()=>Object.values(redraw).forEach(f=>f())).observe(el('results'));
-for(const [k,name] of Object.entries({carry:'Click trials',precision:'Speed sweep',fixed:'Fixed routes',payload:'Payload trials',gate:'Real-time gate',slow:'Slow-clock gate',delay:'Edit delays'})){
- const a=document.createElement('a');a.href='assets/data/'+k+'.csv';a.download=k+'.csv';a.textContent=name;a.className='dl';el('downloads').append(a)
-}
 </script>
 
 
-<script src="assets/method.js"></script></body></html>
+<script src="assets/arm.js"></script><script src="assets/method.js"></script></body></html>

@@ -1,5 +1,5 @@
 ﻿(()=>{
-const scenes=[...document.querySelectorAll('.diagram svg')];
+const scenes=[...document.querySelectorAll('.diagram > svg')];
 const ink='var(--ink)', blue='var(--blue)',green='var(--sea)',gray='var(--dim)',bg='var(--panel)',orange='#d88636';
 const path=(d,c=ink,w=2,attr='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none" ${attr}/>`;
 const dot=(x,y,c=blue,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${bg}" stroke-width="1.5"/>`;
@@ -26,18 +26,10 @@ function route(t){
  for(const [x,y] of [[45,157],[135,94],[245,h],[395,157]])g+=dot(x,y);
  return g+'<circle class="traveller" r="8" fill="'+green+'" stroke="'+bg+'" stroke-width="2"/>'
 }
-function track(t){
- const dx=80*ease((t-.14)/.15)*(1-ease((t-.34)/.42));
- let g=path('M220 24V180M160 128H352',gray,1.5,dash)+dot(220,128,green,9);
- if(dx>4)g+=path('M220 162H'+(220+dx)+'m-6 -5l6 5 -6 5M226 157l-6 5 6 5',blue);
- if(t>.12&&t<.35)g+=shift(220+dx,0,path('M-127 120H-44m-10 -9 10 9 -10 9',orange,4));
- if(t>=.35&&dx>10)g+=shift(220+dx,0,path('M105 120H44m10 -9 -10 9 10 9',green,4));
- return g+shift(220+dx,0,path('M0 28V70',ink,14)+path('M-27 131V88L-12 72H12L27 88V131',ink,7)+shift(0,120,cube)+dot(0,128))
-}
 const control=document.getElementById('motion'),cn=document.documentElement.lang==='zh-CN';
 let pause=matchMedia('(prefers-reduced-motion: reduce)').matches,elapsed=pause?3300:0,last=0;
 function label(){control.textContent=cn?(pause?'播放动画':'暂停动画'):(pause?'Play diagrams':'Pause diagrams')}
-control.onclick=()=>{pause=!pause;label()};label();
+control.onclick=()=>{pause=!pause;label();syncArm()};label();
 const visible=new Set(scenes);
 const io=new IntersectionObserver(entries=>entries.forEach(e=>e.isIntersecting?visible.add(e.target):visible.delete(e.target)));
 scenes.forEach(s=>io.observe(s));
@@ -50,7 +42,7 @@ function render(now){
  const t=elapsed%6000/6000;
  scenes.forEach((s,i)=>{
   if(!visible.has(s)&&s.childElementCount)return;
-  s.innerHTML=[plan,route,track][i](t);
+  s.innerHTML=[plan,route][i](t);
   if(i===1){
    const q=s.querySelectorAll('path')[3],pt=q.getPointAtLength(q.getTotalLength()*ease((t-.02)/.92));
    s.lastElementChild.setAttribute('transform','translate('+pt.x+' '+pt.y+')')
@@ -58,4 +50,24 @@ function render(now){
  })
 }
 render(0)
+
+
+const movie=document.querySelector('#armVideo'),chart=document.querySelector('#signal');
+const line=armData.filter((_,i)=>i%5===0);
+document.querySelector('#ref').innerHTML=path('M'+line.map(d=>d[0]+','+d[1]).join('L'),blue,4,'stroke-dasharray="9 7"')+'<circle id="tip" r="9" stroke="white" stroke-width="3" fill="'+blue+'"/>';
+const start=armData.findIndex(d=>d[3]),end=armData.findLastIndex(d=>d[3]);
+const X=i=>180*i/armData.length,Y=e=>78-110*e;
+chart.innerHTML='<rect fill="#f9e5cf" x="'+X(start)+'" width="'+(X(end)-X(start))+'" height="82"/>'+path('M'+line.map((d,i)=>X(i*5)+','+Y(d[2])).join('L'),blue,1.6)+path('M0 0V82',ink,1,'id="cursor"');
+function measure(){
+ const i=Math.min(armData.length-1,Math.round(movie.currentTime*500)),[x,y,e,force]=armData[i];
+ document.querySelector('#tip').setAttribute('transform','translate('+x+' '+y+')');
+ document.querySelector('#cursor').setAttribute('transform','translate('+X(i)+' 0)');
+ document.querySelector('#reading').textContent=e.toFixed(3)+' mm';
+ document.querySelector('#push').style.visibility=force?'visible':'hidden'
+}
+let onScreen=false;
+function syncArm(){if(onScreen&&!pause)movie.play().catch(()=>{});else movie.pause()}
+new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;syncArm()}).observe(movie);
+movie.addEventListener('timeupdate',measure);measure();
+if(movie.requestVideoFrameCallback)movie.requestVideoFrameCallback(function update(){measure();movie.requestVideoFrameCallback(update)});
 })();

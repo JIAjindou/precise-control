@@ -36,25 +36,39 @@ header .links{max-width:52vw}
 @media(max-width:700px){header .wrap{padding:0 0 80px}header .links{max-width:none}header .protocol{font-size:15px}}
 @media(min-width:701px) and (max-width:1050px){header .protocol{max-width:43vw}}
 
-#citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 monospace;user-select:all}
+body,p,.method p,header p{font-size:clamp(18px,1.45vw,21px);line-height:1.55}
+h2{font-size:clamp(40px,5vw,68px)}h3{font-size:clamp(25px,2.5vw,33px);line-height:1.15}
+header .protocol,.caption,figcaption,.legend,.switch button,.dl,.pill,.num a,.timelabel,footer,nav{font-size:18px;line-height:1.5}
+svg text,svg .value,.mono,.clip small,.block h3 small{font-size:16px}
+.armPanel{display:grid;grid-template-columns:58% 42%;align-items:center}
+.robot{position:relative}.robot video{display:block;width:100%}
+.robot #ref{position:absolute;inset:0;background:none}
+.signal{display:grid;gap:6px;padding:12px 16px 12px 0;color:var(--dim);font-size:17px}
+.signal b{color:var(--blue);font:500 clamp(17px,1.5vw,23px) M,monospace}
+#push{color:#ae4f07;font-weight:600}
+@media(max-width:700px){.caption,figcaption,.legend,.switch button,.dl,.pill,.num a,.timelabel,footer,nav,header .protocol{font-size:16px}
+.armPanel{grid-template-columns:1fr}.signal{padding:12px 18px;grid-template-columns:1fr 1fr;align-items:center;font-size:16px}.signal svg{grid-column:2;grid-row:1/5}.signal b{font-size:15px}.clip small{font-size:15px}svg .value{font-size:14px}}
+
+#citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
 :lang(zh-CN) :is(h1,h2,h3,.quote){letter-spacing:0;line-height:1.25}
 html[lang=zh-CN] p{line-height:1.8}
 @media(max-width:700px){nav{gap:10px}nav a[href="#method"]{display:none}nav a:first-child{font-size:14px}}
 </style></head><body id="home">
-<nav><a href="#home"><svg width="33" height="28" viewBox="0 0 33 28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 23C15 23 11 5 30 5M1 16C11 16 10 1 22 1"/><circle cx="30" cy="5" r="2"/></svg>Precise Control</a><a href="#method">方法</a><a href="#results">结果</a><a href="#data">数据</a><a id="language" href="index.html" lang="en">EN</a></nav>
+<nav><a href="#home"><svg width="33" height="28" viewBox="0 0 33 28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 23C15 23 11 5 30 5M1 16C11 16 10 1 22 1"/><circle cx="30" cy="5" r="2"/></svg>Precise Control</a><a href="#method">方法</a><a href="#results">结果</a><a id="language" href="index.html" lang="en">EN</a></nav>
 <header><video id="hero" muted loop playsinline preload="auto" poster="assets/figs/white.jpg" src="assets/video/white.mp4"></video>
 <div class="wrap"><h1><em>精准控制</em><br>提升机器人<br>基础模型的<br>执行能力</h1><div style="margin:1em 0;color:var(--dim)">Jindou Jia &ensp; Tuo An &ensp; &ldquo;&hellip;&rdquo; &ensp; Jianfei Yang</div>
 <p>Skydive 规划路径。换一个控制器，仿真中的 Panda 机械臂能做得更好吗？</p>
 <p class="protocol"><strong>零样本（Zero-shot）</strong> · 未使用本任务的训练数据，也未进行微调。<br>所有视频均为 1 倍速播放，仿真回放按仿真时钟计时。</p>
-<div class="links"><a class="pill" href="#results">查看结果</a><a class="pill" href="#data">实验数据</a><a class="pill" href="#citation">BibTeX</a><a class="pill" href="https://github.com/JIAjindou/panda-control-analysis/tree/codex/payload-route">代码 · 私有 ↗</a></div></div>
+<div class="links"><a class="pill" href="#results">查看结果</a><a class="pill" href="#citation">BibTeX</a><a class="pill" href="https://github.com/JIAjindou/panda-control-analysis/tree/codex/payload-route">代码 · 私有 ↗</a></div></div>
 <div class="strip"><button id="play" aria-label="暂停回放">Ⅱ</button></div></header>
 <main class="wrap">
 <div class="quote">底层控制精度对<br><span>上层大模型规划</span>有影响吗？</div>
 <section id="method"><h2><span>01</span>实验方法</h2><div class="top"><p>从相机观测到机械臂抓取，下面用三段示意动画说明实验流程。</p><button class="dl" id="motion">暂停动画</button></div>
 <div class="pair method"><div><h3><span>1</span>观察与规划</h3><p>Skydive 读取三个视角的图像、由深度估算的物体初始位置和夹爪反馈，给出三维路径点、各段时长及抓取动作。动态挡板实验使用相同的初始路径。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">先定位方块和目标，再依次指定抓取、抬升和放置的位置。</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
 <div class="pair method"><div><h3><span>2</span>连接路径点</h3><p>使用分段五次多项式，最小化加加速度的平方积分。修改路径点时，规划器保持当前位置、速度和加速度连续，重新求解剩余轨迹。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">挡板升起时，抬高尚未到达的路径点，重新规划后半段轨迹。</div></div><div hidden>min ∫ ‖ d³p / dt³ ‖² dt</div></div>
-<div class="pair method"><div><h3><span>3</span>以 500 Hz 跟踪轨迹</h3><p>通过微分逆运动学将轨迹映射到七个关节。对比比例微分控制（PD）、带速度前馈的 PD（FF）、计算力矩控制（CTC）和加入非线性扰动观测器的 CTC（NDO）。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">夹爪受力偏移后，控制器根据位置误差将它拉回目标位置。</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
+<div class="pair method"><div><h3><span>3</span>以 500 Hz 跟踪轨迹</h3><p>通过微分逆运动学将轨迹映射到七个关节。对比比例微分控制（PD）、带速度前馈的 PD（FF）、计算力矩控制（CTC）和加入非线性扰动观测器的 CTC（NDO）。</p></div><div class="diagram"><div class="armPanel"><div class="robot"><video id="armVideo" muted loop playsinline preload="auto" src="assets/video/arm.mp4"></video><svg id="ref" viewBox="0 0 720 720" aria-hidden="true"></svg></div>
+<div class="signal"><strong>CTC + NDO</strong><span>末端跟踪误差</span><b id="reading">0.000 mm</b><svg viewBox="0 0 180 82" aria-hidden="true" id="signal"></svg><span id="push">10 N</span></div></div><div class="legend">蓝线标出参考轨迹，误差曲线中的阴影表示施加 10 牛外力的时段。</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
 <section id="results"><h2><span>02</span>结果</h2>
 <p>固定路径测试与 Skydive 自主操作实验分开呈现。以下均为初步结果。</p>
 <div class="num">
@@ -84,8 +98,8 @@ html[lang=zh-CN] p{line-height:1.8}
 <p class="wide">机械臂提起 0.5 千克的偏心方块后，末端受到持续 2.5 秒的 10 牛侧向力。固定路径下，非线性扰动观测器将跟踪误差从 2.054 毫米降至 0.129 毫米。</p>
 <div class="figure"><h4>受力期间的跟踪误差</h4><div class="switch" id="loadSwitch"></div><div class="chart" id="loadChart"></div><p id="loadNote" class="caption"></p></div></article>
 </section>
-<section id="data"><h2><span>03</span>实验进展</h2><p class="wide">更多实验正在推进中。</p>
-<details open><summary>下载实验数据</summary><p class="caption">CSV 文件 · MuJoCo 仿真 · 2026 年 12 月</p><div id="downloads"></div></details>
+<section id="progress"><h2><span>03</span>实验进展</h2><p class="wide">更多实验正在推进中。</p>
+
 <details><summary>实验范围与局限</summary><p>机械臂使用仿真关节状态和接触反馈，界面提供挡板初始高度。实验尚未验证结果能否推广到真机或其他基础模型。要单独评估控制器的影响，还需要在相同路径下重复测试。</p></details>
 </section>
 <section id="citation"><h2><span>04</span>引用</h2>
@@ -124,7 +138,7 @@ const redraw={};
 function bars(id,rows,column,unit,dec,limit=0){
  const box=el(id);
  function paint(){
- const w=box.clientWidth,x=w<490?97:128,span=w-x-(w<490?73:104),max=Math.max(limit*1.2,...rows.map(r=>+r[column])),s=v=>x+v*span/max;
+ const w=box.clientWidth,x=w<490?91:128,span=w-x-(w<490?84:104),max=Math.max(limit*1.2,...rows.map(r=>+r[column])),s=v=>x+v*span/max;
  const body=rows.map((r,i)=>{const v=+r[column],y=18+i*45,val=v.toFixed(dec)+' '+unit;
  return '<g><title>'+names[r.mode]+' · '+val+'</title><text x="0" y="'+(y+6)+'">'+names[r.mode]+'</text><rect x="'+x+'" y="'+(y-9)+'" height="18" width="'+Math.max(1,s(v)-x)+'" rx="3" class="bar" fill="var(--c'+(i+1)+')"/><text class="value" text-anchor="end" x="'+(w-1)+'" y="'+(y+5)+'">'+val+'</text></g>'}).join('');
  box.innerHTML='<svg width="100%" height="'+(rows.length*45+(limit?20:0))+'" role="img" aria-label="'+rows.map(r=>names[r.mode]+' '+r[column]+' '+unit).join(', ')+'">'+body+(limit?'<path d="M'+s(limit)+' 0v174" stroke="var(--ink)" stroke-dasharray="4 4"/><text text-anchor="middle" x="'+s(limit)+'" y="195">1 mm</text>':'')+'</svg>'
@@ -149,10 +163,7 @@ choose('delay',delays.map(r=>r.delay_s?r.delay_s+' s':'不修改'),1,i=>{
  const r=delays[i];el('gateResult').innerHTML='<h3 style="color:var(--'+(r.success==='True'?'sea':'ink')+')">'+(r.success==='True'?'通过，最小间隙 '+r.min_cube_gap_mm+' mm':'碰撞')+'</h3>'
 });
 new ResizeObserver(()=>Object.values(redraw).forEach(f=>f())).observe(el('results'));
-for(const [k,name] of Object.entries({carry:'点击实验',precision:'速度扫描',fixed:'固定路径',payload:'负载实验',gate:'实时避障',slow:'慢时钟避障',delay:'修改延迟'})){
- const a=document.createElement('a');a.href='assets/data/'+k+'.csv';a.download=k+'.csv';a.textContent=name;a.className='dl';el('downloads').append(a)
-}
 </script>
 
 
-<script src="assets/method.js"></script></body></html>
+<script src="assets/arm.js"></script><script src="assets/method.js"></script></body></html>
