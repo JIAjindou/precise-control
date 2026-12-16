@@ -154,7 +154,7 @@ html[lang=zh-CN] header .subtitle{letter-spacing:0;line-height:1.4}
 .num b{font-size:clamp(23px,2.2vw,32px);letter-spacing:-.025em;white-space:normal;line-height:1.18;margin:9px 0 0}
 .num strong{font-weight:500;color:var(--dim)}
 @media(max-width:700px){.num{gap:18px 12px}.num b{font-size:20px}.num strong{display:block;line-height:1.25}}
-
+#showcase figcaption+figcaption{margin-top:5px}
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
 :lang(zh-CN) :is(h1,h2,h3,.quote){letter-spacing:0;line-height:1.25}
@@ -173,12 +173,10 @@ html[lang=zh-CN] p{line-height:1.8}
 <figure id="showcase">
 <p class="finding">我们提出 <strong>SuperServo</strong>，将大模型规划的三维路径点转化为平滑、精准的机械臂运动。</p>
 <div class="wallMeta"><strong>零样本</strong><span>1× 原速播放</span><button id="wallToggle" aria-label="暂停视频墙">Ⅱ</button></div>
-<div class="mosaic"><video id="wall" muted playsinline loop preload="metadata" poster="assets/figs/highlights.jpg" src="assets/video/highlights.mp4"></video>
+<div class="mosaic"><video id="wall" muted playsinline loop preload="metadata" poster="assets/figs/showcase.jpg" src="assets/video/showcase.mp4"></video>
 <div class="labels"><span>快速操作</span><span>动态避障</span><span>抗干扰</span></div></div>
-<div class="mosaic" style="margin-top:18px"><video id="wallNext" muted playsinline loop preload="metadata" poster="assets/figs/placement.jpg" src="assets/video/placement.mp4"></video>
-<div class="labels"><span>精密放置 · 共享路径</span><span>精密放置 · 独立规划</span><span>偏心负载搬运</span></div></div>
-<div class="vacant" aria-hidden="true"><i></i><i></i><i></i></div>
-<figcaption>六段演示均使用 SuperServo。避障实验使用 0.08 倍实时的仿真时钟，按仿真时间原速回放。1 千克负载采用固定路径。两次精密放置均使用精确初始坐标。右下角为 0.5 千克偏心负载受到 10 牛侧向力的搬运实验。每段结束后保留末帧，等待同行视频循环。</figcaption>
+<figcaption><strong>抗干扰</strong> · 夹爪提起重心偏移 6 mm 的 0.5 kg 木块后，末端受到持续 2.5 秒的 10 N 侧向力。</figcaption>
+<figcaption>三段演示均使用 SuperServo。避障实验的仿真时钟为实时的 0.08 倍，按仿真时间原速回放。</figcaption>
 </figure>
 <section id="method"><h2><span>01</span>实验方法</h2><div class="top"><p>从相机观测到机械臂抓取，下面用三段示意动画说明实验流程。</p><button class="dl" id="motion">暂停动画</button></div>
 <div class="pair method"><div><h3><span>1</span>规划三维路径点</h3><p>Skydive 借助 RGB-D 图像中的深度信息感知物体的三维位置，一次规划从抓取到放置的完整路径点序列。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">先定位方块和目标，再依次指定抓取、抬升和放置的位置。</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
@@ -254,16 +252,16 @@ const el=id=>document.getElementById(id),root=document.documentElement,reduce=ma
 const token=k=>getComputedStyle(root).getPropertyValue('--'+k).trim();
 const names={PD:'PD',FF:'PD + FF',CTC:'CTC',NDO:'SuperServo'};
 let wallPaused=reduce;
-const wall=el('wall'),gallery=[wall,el('wallNext')],toggleWall=el('wallToggle');
+const wall=el('wall'),toggleWall=el('wallToggle');
 function wallState(){
  toggleWall.textContent=wallPaused?'▶':'Ⅱ';
  toggleWall.setAttribute('aria-label',wallPaused?'播放视频墙':'暂停视频墙')
 }
 wallState();
-toggleWall.onclick=()=>{wallPaused=!wallPaused;gallery.forEach(v=>wallPaused?v.pause():v.play().catch(wallState));wallState()};
+toggleWall.onclick=()=>{wallPaused=!wallPaused;wallPaused?wall.pause():wall.play().catch(wallState);wallState()};
 
 const obs=new IntersectionObserver(entries=>entries.forEach(({target:v,isIntersecting:yes})=>{
- if(!yes)v.pause();else if(gallery.includes(v)&&!wallPaused)v.play().catch(wallState);else if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src
+ if(!yes)v.pause();else if(v===wall&&!wallPaused)v.play().catch(wallState);else if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src
 }));document.querySelectorAll('video').forEach(v=>obs.observe(v));
 function choose(id,labels,start,fn){
  const wrap=el(id);function pick(i){[...wrap.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));fn(i)}
