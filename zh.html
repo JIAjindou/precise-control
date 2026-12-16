@@ -60,6 +60,20 @@ svg text,svg .value,.mono,.clip small,.block h3 small{font-size:16px}
 #signal text{font-size:16px}
 @media(max-width:550px){#signal text{font-size:21px}.armPanel{padding-inline:5px}}
 
+.quote{padding-bottom:24px}
+#showcase{margin:0 auto clamp(60px,7vw,105px)}
+.finding{text-align:center;margin:0 auto 32px;max-width:72ch;text-wrap:pretty}
+.wallMeta{display:flex;gap:18px;align-items:center;margin:0 0 12px;color:var(--dim);font-size:18px}
+.wallMeta strong{color:var(--blue);margin-right:auto}
+#wallToggle{width:36px;height:36px;border:1px solid var(--rule);border-radius:50%;flex-shrink:0}
+.mosaic{position:relative;overflow:hidden;border-radius:14px}
+.tags{display:grid;position:absolute;inset:0;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:0.41vw;pointer-events:none}
+.tags span{align-self:end;justify-self:start;background:#fffffff0;color:#132a50;border-radius:5px;padding:2px 9px;margin:0 0 10px 10px;font:600 clamp(14px,1.25vw,18px) S,sans-serif}
+.tags span:nth-child(5){justify-self:center;color:var(--blue);margin-left:0}
+#showcase figcaption{max-width:100%}
+@media(max-width:700px){.tags{display:none}.wallMeta{font-size:15px;gap:7px}.wallMeta span{white-space:nowrap}.mosaic{border-radius:6px}.finding{text-align:left;margin-bottom:18px}}
+.massLabel{text-align:center;color:var(--ink);font-size:18px;margin-bottom:12px;font-weight:600}.tags span:nth-child(5){margin-bottom:2px;padding:0;font-size:clamp(13px,1.2vw,16px)}
+
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
 :lang(zh-CN) :is(h1,h2,h3,.quote){letter-spacing:0;line-height:1.25}
@@ -70,15 +84,25 @@ html[lang=zh-CN] p{line-height:1.8}
 <header><video id="hero" muted loop playsinline preload="auto" poster="assets/figs/white.jpg" src="assets/video/white.mp4"></video>
 <div class="wrap"><h1><em>精准控制</em><br>提升机器人<br>基础模型的<br>执行能力</h1><div style="margin:1em 0;color:var(--dim)">Jindou Jia &ensp; Tuo An &ensp; &ldquo;&hellip;&rdquo; &ensp; Jianfei Yang</div>
 <p>Skydive 规划路径。换一个控制器，仿真中的 Panda 机械臂能做得更好吗？</p>
-<p class="protocol"><strong>零样本（Zero-shot）</strong> · 未使用本任务的训练数据，也未进行微调。<br>所有视频均为 1 倍速播放，仿真回放按仿真时钟计时。</p>
+
 <div class="links"><a class="pill" href="#results">查看结果</a><a class="pill" href="#citation">BibTeX</a><a class="pill" href="https://github.com/JIAjindou/panda-control-analysis/tree/codex/payload-route">代码 · 私有 ↗</a></div></div>
 <div class="strip"><button id="play" aria-label="暂停回放">Ⅱ</button></div></header>
 <main class="wrap">
 <div class="quote">底层控制精度对<br><span>上层大模型规划</span>有影响吗？</div>
+<figure id="showcase">
+<p class="finding">改进底层轨迹规划与控制后，我们发现，机械臂能以 3 倍速搬运重物，也能在侧向推力下精准跟踪轨迹。留出更多反应时间后，Skydive 还能在运动中修改路径，避开升起的挡板。</p>
+<div class="wallMeta"><strong>零样本 · 无任务专项训练</strong><span>1×</span><button id="wallToggle" aria-label="暂停视频墙">Ⅱ</button></div>
+<div class="mosaic"><video id="wall" muted playsinline loop preload="metadata" poster="assets/figs/wall.jpg" src="assets/video/wall.mp4"></video>
+<div class="tags" aria-hidden="true">
+<span>3× · PD</span><span>避障 · PD</span><span>3× · FF</span>
+<span>避障 · FF</span><span>木块质量 1 kg · 外力 10 N</span><span>避障 · CTC</span>
+<span>3× · CTC</span><span>避障 · NDO</span><span>3× · NDO</span></div></div>
+<figcaption>四角为 3 倍速搬运，四边为动态避障，中央为 1 千克负载下的抗扰对比。避障实验使用 0.08 倍实时的仿真时钟，按仿真时间原速回放。</figcaption>
+</figure>
 <section id="method"><h2><span>01</span>实验方法</h2><div class="top"><p>从相机观测到机械臂抓取，下面用三段示意动画说明实验流程。</p><button class="dl" id="motion">暂停动画</button></div>
 <div class="pair method"><div><h3><span>1</span>观察与规划</h3><p>Skydive 读取三个视角的图像、由深度估算的物体初始位置和夹爪反馈，给出三维路径点、各段时长及抓取动作。动态挡板实验使用相同的初始路径。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">先定位方块和目标，再依次指定抓取、抬升和放置的位置。</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
 <div class="pair method"><div><h3><span>2</span>连接路径点</h3><p>使用分段五次多项式，最小化加加速度的平方积分。修改路径点时，规划器保持当前位置、速度和加速度连续，重新求解剩余轨迹。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">挡板升起时，抬高尚未到达的路径点，重新规划后半段轨迹。</div></div><div hidden>min ∫ ‖ d³p / dt³ ‖² dt</div></div>
-<div class="pair method"><div><h3><span>3</span>以 500 Hz 跟踪轨迹</h3><p>通过微分逆运动学将轨迹映射到七个关节。对比比例微分控制（PD）、带速度前馈的 PD（FF）、计算力矩控制（CTC）和加入非线性扰动观测器的 CTC（NDO）。</p></div><div class="diagram"><div class="armPanel">
+<div class="pair method"><div><h3><span>3</span>以 500 Hz 跟踪轨迹</h3><p>通过微分逆运动学将轨迹映射到七个关节。对比比例微分控制（PD）、带速度前馈的 PD（FF）、计算力矩控制（CTC）和加入非线性扰动观测器的 CTC（NDO）。</p></div><div class="diagram"><div class="armPanel"><div class="massLabel">木块质量 1 kg · 外力 10 N</div>
 <div class="runNames"><strong>PD</strong><strong>CTC + NDO</strong></div>
 <video id="armVideo" muted loop playsinline preload="auto" src="assets/video/pair.mp4"></video>
 <div class="runNames"><b id="pdNow"></b><b id="ndoNow"></b></div>
@@ -139,12 +163,20 @@ document.querySelector('#copyBib').onclick=async()=>{
 const el=id=>document.getElementById(id), hero=el('hero'),root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const token=k=>getComputedStyle(root).getPropertyValue('--'+k).trim();
 const names={PD:'PD',FF:'PD + FF',CTC:'CTC',NDO:'CTC + NDO'};
-let manual=reduce;
+let manual=reduce,wallPaused=reduce;
+const wall=el('wall'),toggleWall=el('wallToggle');
+function wallState(){
+ toggleWall.textContent=wall.paused?'▶':'Ⅱ';
+ toggleWall.setAttribute('aria-label',wall.paused?'播放视频墙':'暂停视频墙')
+}
+wall.onplay=wall.onpause=wallState;wallState();
+toggleWall.onclick=()=>{wallPaused=!wall.paused;if(wallPaused)wall.pause();else wall.play().catch(wallState)};
+
 function sync(){el('play').textContent=hero.paused?'▶':'Ⅱ';el('play').setAttribute('aria-label',hero.paused?'播放回放':'暂停回放')}
 hero.onplay=hero.onpause=sync;sync();
 el('play').onclick=()=>{manual=!hero.paused;if(manual)hero.pause();else hero.play().catch(sync)};
 const obs=new IntersectionObserver(entries=>entries.forEach(({target:v,isIntersecting:yes})=>{
- if(!yes)v.pause();else if(v===hero&&!manual)v.play().catch(sync);else if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src
+ if(!yes)v.pause();else if(v===wall&&!wallPaused)wall.play().catch(wallState);else if(v===hero&&!manual)v.play().catch(sync);else if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src
 }));document.querySelectorAll('video').forEach(v=>obs.observe(v));
 function choose(id,labels,start,fn){
  const wrap=el(id);function pick(i){[...wrap.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));fn(i)}

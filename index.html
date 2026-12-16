@@ -60,6 +60,20 @@ svg text,svg .value,.mono,.clip small,.block h3 small{font-size:16px}
 #signal text{font-size:16px}
 @media(max-width:550px){#signal text{font-size:21px}.armPanel{padding-inline:5px}}
 
+.quote{padding-bottom:24px}
+#showcase{margin:0 auto clamp(60px,7vw,105px)}
+.finding{text-align:center;margin:0 auto 32px;max-width:72ch;text-wrap:pretty}
+.wallMeta{display:flex;gap:18px;align-items:center;margin:0 0 12px;color:var(--dim);font-size:18px}
+.wallMeta strong{color:var(--blue);margin-right:auto}
+#wallToggle{width:36px;height:36px;border:1px solid var(--rule);border-radius:50%;flex-shrink:0}
+.mosaic{position:relative;overflow:hidden;border-radius:14px}
+.tags{display:grid;position:absolute;inset:0;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:0.41vw;pointer-events:none}
+.tags span{align-self:end;justify-self:start;background:#fffffff0;color:#132a50;border-radius:5px;padding:2px 9px;margin:0 0 10px 10px;font:600 clamp(14px,1.25vw,18px) S,sans-serif}
+.tags span:nth-child(5){justify-self:center;color:var(--blue);margin-left:0}
+#showcase figcaption{max-width:100%}
+@media(max-width:700px){.tags{display:none}.wallMeta{font-size:15px;gap:7px}.wallMeta span{white-space:nowrap}.mosaic{border-radius:6px}.finding{text-align:left;margin-bottom:18px}}
+.massLabel{text-align:center;color:var(--ink);font-size:18px;margin-bottom:12px;font-weight:600}.tags span:nth-child(5){margin-bottom:2px;padding:0;font-size:clamp(13px,1.2vw,16px)}
+
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
 :lang(zh-CN) :is(h1,h2,h3,.quote){letter-spacing:0;line-height:1.25}
@@ -70,15 +84,25 @@ html[lang=zh-CN] p{line-height:1.8}
 <header><video id="hero" muted loop playsinline preload="auto" poster="assets/figs/white.jpg" src="assets/video/white.mp4"></video>
 <div class="wrap"><h1><em>Precise control</em><br>empowers<br>foundation models<br>for robotics</h1><div style="margin:1em 0;color:var(--dim)">Jindou Jia &ensp; Tuo An &ensp; &ldquo;&hellip;&rdquo; &ensp; Jianfei Yang</div>
 <p>Skydive plans a route. How does the choice of controller change what a simulated Panda arm can do?</p>
-<p class="protocol"><strong>Zero-shot</strong> · No task-specific training data or fine-tuning.<br>All videos play at 1×. Simulation replays follow the simulation clock.</p>
+
 <div class="links"><a class="pill" href="#results">Explore results</a><a class="pill" href="#citation">BibTeX</a><a class="pill" href="https://github.com/JIAjindou/panda-control-analysis/tree/codex/payload-route">Code · Private ↗</a></div></div>
 <div class="strip"><button id="play" aria-label="Pause replay">Ⅱ</button></div></header>
 <main class="wrap">
 <div class="quote">Does low-level control accuracy<br>affect <span>how foundation models plan?</span></div>
+<figure id="showcase">
+<p class="finding">After refining trajectory planning and control, we found that the arm could carry a load at 3× motion speed and track closely under a sideways push. With extra time to react, Skydive also rerouted the arm around a rising gate.</p>
+<div class="wallMeta"><strong>Zero-shot · No task-specific training</strong><span>1×</span><button id="wallToggle" aria-label="Pause highlights">Ⅱ</button></div>
+<div class="mosaic"><video id="wall" muted playsinline loop preload="metadata" poster="assets/figs/wall.jpg" src="assets/video/wall.mp4"></video>
+<div class="tags" aria-hidden="true">
+<span>3× · PD</span><span>Gate · PD</span><span>3× · FF</span>
+<span>Gate · FF</span><span>Block mass 1 kg · 10 N</span><span>Gate · CTC</span>
+<span>3× · CTC</span><span>Gate · NDO</span><span>3× · NDO</span></div></div>
+<figcaption>Four successful 3× transports in the corners. Four successful gate edits along the edges, recorded at 0.08× real time and replayed at simulation speed. The center compares PD and CTC + NDO on a fixed route.</figcaption>
+</figure>
 <section id="method"><h2><span>01</span>How it works</h2><div class="top"><p>Three steps from a camera view to a grasp. The animations illustrate the method.</p><button class="dl" id="motion">Pause diagrams</button></div>
 <div class="pair method"><div><h3><span>1</span>Observe and plan</h3><p>Skydive reads three views, initial depth-based object locations and gripper feedback. It specifies a sequence of 3D positions, segment times and grasp actions. In the moving-gate test, it starts with a shared route.</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Select waypoints above the cube and the target.</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
 <div class="pair method"><div><h3><span>2</span>Connect the waypoints</h3><p>Piecewise quintic curves minimize integrated squared jerk. When a waypoint changes, the planner keeps the current position, velocity and acceleration and solves again for the remaining path.</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Raise a future waypoint to clear a rising gate.</div></div><div hidden>min ∫ ‖ d³p / dt³ ‖² dt</div></div>
-<div class="pair method"><div><h3><span>3</span>Track at 500 Hz</h3><p>Differential inverse kinematics maps the path to seven joints. We compare proportional–derivative control (PD), velocity feedforward (FF), computed torque control (CTC), and CTC with a nonlinear disturbance observer (NDO).</p></div><div class="diagram"><div class="armPanel">
+<div class="pair method"><div><h3><span>3</span>Track at 500 Hz</h3><p>Differential inverse kinematics maps the path to seven joints. We compare proportional–derivative control (PD), velocity feedforward (FF), computed torque control (CTC), and CTC with a nonlinear disturbance observer (NDO).</p></div><div class="diagram"><div class="armPanel"><div class="massLabel">Block mass 1 kg · 10 N</div>
 <div class="runNames"><strong>PD</strong><strong>CTC + NDO</strong></div>
 <video id="armVideo" muted loop playsinline preload="auto" src="assets/video/pair.mp4"></video>
 <div class="runNames"><b id="pdNow"></b><b id="ndoNow"></b></div>
@@ -139,12 +163,20 @@ document.querySelector('#copyBib').onclick=async()=>{
 const el=id=>document.getElementById(id), hero=el('hero'),root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const token=k=>getComputedStyle(root).getPropertyValue('--'+k).trim();
 const names={PD:'PD',FF:'PD + FF',CTC:'CTC',NDO:'CTC + NDO'};
-let manual=reduce;
+let manual=reduce,wallPaused=reduce;
+const wall=el('wall'),toggleWall=el('wallToggle');
+function wallState(){
+ toggleWall.textContent=wall.paused?'▶':'Ⅱ';
+ toggleWall.setAttribute('aria-label',wall.paused?'Play highlights':'Pause highlights')
+}
+wall.onplay=wall.onpause=wallState;wallState();
+toggleWall.onclick=()=>{wallPaused=!wall.paused;if(wallPaused)wall.pause();else wall.play().catch(wallState)};
+
 function sync(){el('play').textContent=hero.paused?'▶':'Ⅱ';el('play').setAttribute('aria-label',hero.paused?'Play replay':'Pause replay')}
 hero.onplay=hero.onpause=sync;sync();
 el('play').onclick=()=>{manual=!hero.paused;if(manual)hero.pause();else hero.play().catch(sync)};
 const obs=new IntersectionObserver(entries=>entries.forEach(({target:v,isIntersecting:yes})=>{
- if(!yes)v.pause();else if(v===hero&&!manual)v.play().catch(sync);else if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src
+ if(!yes)v.pause();else if(v===wall&&!wallPaused)wall.play().catch(wallState);else if(v===hero&&!manual)v.play().catch(sync);else if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src
 }));document.querySelectorAll('video').forEach(v=>obs.observe(v));
 function choose(id,labels,start,fn){
  const wrap=el(id);function pick(i){[...wrap.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));fn(i)}
