@@ -100,6 +100,9 @@ html header h1,html[lang=zh-CN] header h1{font:650 clamp(48px,8vw,112px)/1 T,san
 header h1 span{color:var(--blue)}
 header h1 .subtitle{display:block;font:550 clamp(22px,2.55vw,42px)/1.22 T,sans-serif;letter-spacing:-.025em;margin:18px auto 0;text-wrap:balance}
 html[lang=zh-CN] header .subtitle{letter-spacing:0;line-height:1.4}
+.quote{font-family:system-ui,sans-serif;font-style:normal;font-weight:550;font-size:clamp(23px,2.45vw,39px);line-height:1.25;letter-spacing:-.025em}
+#showcase .finding{text-align:center;text-wrap:balance;max-width:66ch}
+@media(max-width:700px){.quote br{display:none}html[lang=zh-CN] .quote br{display:block}}
 
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
@@ -117,7 +120,7 @@ html[lang=zh-CN] p{line-height:1.8}
 <main class="wrap">
 <div class="quote">底层控制精度对<br><span>上层大模型规划</span>有影响吗？</div>
 <figure id="showcase">
-<p class="finding">改进底层轨迹规划与控制后，我们发现，机械臂能在 3 倍速指令下完成重物搬运，也能在侧向推力下精准跟踪轨迹。留出更多反应时间后，Skydive 还能在运动中修改路径，避开升起的挡板。</p>
+<p class="finding">我们提出 <strong>SuperServo</strong>，将大模型规划的三维路径点转化为平滑、精准的机械臂运动。</p>
 <div class="wallMeta"><strong>零样本 · 无任务专项训练</strong><span>视频 1× 原速播放</span><button id="wallToggle" aria-label="暂停视频墙">Ⅱ</button></div>
 <div class="mosaic"><video id="wall" muted playsinline loop preload="metadata" poster="assets/figs/highlights.jpg" src="assets/video/highlights.mp4"></video>
 <div class="labels"><span>搬运指令 3×</span><span>动态避障</span><span>10 牛抗扰</span></div></div>
