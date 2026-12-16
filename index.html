@@ -92,6 +92,10 @@ header .pill{padding:10px 22px}
 .labels{font:600 clamp(13px,1.6vw,19px) S,sans-serif}
 .vacant i{aspect-ratio:3/2;border:1px solid #edf0f5;border-radius:10px;background:#fafbfd}
 .mosaic video{border-radius:0}
+.wallMeta{position:relative;justify-content:center;font:600 clamp(21px,2vw,29px)/1.35 S,sans-serif;padding:0 42px;margin:28px auto 20px;text-align:center;color:var(--blue)}
+.wallMeta strong{margin:0}.wallMeta span{border-left:1px solid var(--rule);padding-left:18px}
+#wallToggle{position:absolute;right:0;font-size:18px}
+@media(max-width:850px){.wallMeta{flex-direction:column;gap:4px;padding:0 34px;font-size:clamp(17px,4.5vw,22px)}.wallMeta span{border:0;padding:0}#wallToggle{width:30px;height:30px}}
 
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
@@ -109,12 +113,12 @@ html[lang=zh-CN] p{line-height:1.8}
 <main class="wrap">
 <div class="quote">Does low-level control accuracy <br>affect <span>how foundation models plan?</span></div>
 <figure id="showcase">
-<p class="finding">After refining trajectory planning and control, we found that the arm could carry a load at 3× motion speed and track closely under a sideways push. With extra time to react, Skydive also rerouted the arm around a rising gate.</p>
-<div class="wallMeta"><strong>Zero-shot · No task-specific training</strong><span>1× playback</span><button id="wallToggle" aria-label="Pause highlights">Ⅱ</button></div>
+<p class="finding">After refining trajectory planning and control, we found that the arm could carry a load with a 3× motion command and track closely under a sideways push. With extra time to react, Skydive also rerouted the arm around a rising gate.</p>
+<div class="wallMeta"><strong>Zero-shot · No task-specific training</strong><span>Video playback 1×</span><button id="wallToggle" aria-label="Pause highlights">Ⅱ</button></div>
 <div class="mosaic"><video id="wall" muted playsinline loop preload="metadata" poster="assets/figs/highlights.jpg" src="assets/video/highlights.mp4"></video>
-<div class="labels"><span>3× transport</span><span>Gate avoidance</span><span>10 N push</span></div></div>
+<div class="labels"><span>3× motion command</span><span>Gate avoidance</span><span>10 N push</span></div></div>
 <div class="vacant" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<figcaption>All three runs use CTC + NDO. The gate trial runs at 0.08× real time and plays back at simulation speed. The 1 kg lift follows a fixed route.</figcaption>
+<figcaption>The 3× setting shortens commanded motion durations. All videos play at 1×. All three runs use CTC + NDO. The gate trial runs at 0.08× real time and plays back at simulation speed. The 1 kg lift follows a fixed route.</figcaption>
 </figure>
 <section id="method"><h2><span>01</span>How it works</h2><div class="top"><p>Three steps from a camera view to a grasp. The animations illustrate the method.</p><button class="dl" id="motion">Pause diagrams</button></div>
 <div class="pair method"><div><h3><span>1</span>Observe and plan</h3><p>Skydive reads three views, initial depth-based object locations and gripper feedback. It specifies a sequence of 3D positions, segment times and grasp actions. In the moving-gate test, it starts with a shared route.</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Select waypoints above the cube and the target.</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
