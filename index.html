@@ -290,7 +290,16 @@ header #showcase .wallMeta small{font-size:clamp(16px,4.6vw,22px);padding:8px 11
 .systems strong{color:var(--ink)}
 .systems{word-break:normal}
 @media(max-width:700px){.systems{text-align:left;text-wrap:pretty;margin:18px auto 26px}.systems h3{text-wrap:balance}}
-.socketLoops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#speed .socketLoops video{display:block;width:100%;margin:0;aspect-ratio:480/470}@media(max-width:600px){.socketLoops{grid-template-columns:1fr;gap:16px}}
+.socketLoops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#speed .socketLoops video{display:block;width:100%;margin:0;aspect-ratio:480/470}@media(max-width:600px){.socketLoops{grid-template-columns:1fr;gap:16px}}.wallTitle{position:relative;margin:8px auto 20px;padding-top:12px;border-top:2px solid var(--blue);font-family:Arial,sans-serif;text-align:center;line-height:1.1}
+.wallTitle strong{display:block;text-transform:uppercase;font-size:clamp(19px,2.4vw,28px);letter-spacing:.16em;color:var(--blue)}
+.qualities{display:flex;justify-content:space-between;align-items:center;margin:14px auto 0;color:#0a1934;font-weight:700;font-size:clamp(16px,4.65vw,54px);letter-spacing:-.056em;white-space:nowrap}
+.qualities i{color:var(--blue);font:normal .49em Arial,sans-serif}
+.wallControls{position:absolute;right:0;top:12px;display:flex;align-items:center;gap:10px;color:#0a1934}
+.wallControls small{font:normal 16px Arial,sans-serif}
+header #showcase .wallControls #wallToggle{width:30px;height:30px;border-color:currentColor;color:inherit;font:normal 16px Arial,sans-serif;padding:0}
+@media(max-width:700px){.wallTitle{margin:4px auto 14px}.wallControls{gap:5px;top:10px}.wallControls small{font-size:12px}header #showcase .wallControls #wallToggle{width:24px;height:24px;font-size:13px}.qualities{font-size:4.95vw;letter-spacing:-.045em}}
+@media(max-width:440px){.wallTitle strong{text-align:left}.wallTitle{padding-top:11px}}
+
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
 :lang(zh-CN) :is(h1,h2,h3,.quote){letter-spacing:0;line-height:1.25}
@@ -300,7 +309,7 @@ html[lang=zh-CN] p{line-height:1.8}
 <nav><a href="#home"><svg width="33" height="28" viewBox="0 0 33 28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 23C15 23 11 5 30 5M1 16C11 16 10 1 22 1"/><circle cx="30" cy="5" r="2"/></svg>SuperServo</a><a href="#method">Method</a><a href="#results">Results</a><a id="language" href="zh.html" lang="zh-CN">中文</a></nav>
 <header><div class="wrap">
 <figure id="showcase">
-<div class="wallMeta"><strong>Zero-shot</strong><span class="traits">Fast · Precise · Adaptive · Robust</span><small>Playback 1×</small><button id="wallToggle" aria-label="Pause highlights">Ⅱ</button></div>
+<div class="wallTitle"><strong>Zero-shot</strong><div class="qualities">Fast<i aria-hidden="true">✦</i>Precise<i aria-hidden="true">✦</i>Adaptive<i aria-hidden="true">✦</i>Robust</div><div class="wallControls"><small>1× playback</small><button id="wallToggle" aria-label="Pause highlights">Ⅱ</button></div></div>
 <div class="wall4"><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-fast.jpg" src="assets/video/wall-fast.mp4"></video><b>Fast Manipulation</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/belt-side.jpg" src="assets/video/belt-side.mp4"></video><b>Conveyor Picking</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/eggs-route.jpg" src="assets/video/eggs-wall.mp4"></video><b>Dual-arm Egg Packing</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-gate.jpg" src="assets/video/wall-gate.mp4"></video><b>Dynamic Obstacle Avoidance</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-pin.jpg" src="assets/video/wall-pin.mp4"></video><b>Octagonal Pin Insertion</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-load.jpg" src="assets/video/wall-load.mp4"></video><b>Disturbance Rejection</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/tubes-insert.jpg" src="assets/video/tubes-insert.mp4"></video><b>Test Tube Insertion</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/stacked-bridge.jpg" src="assets/video/stacked-bridge.mp4"></video><b>Stacked Bridge</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/narrow-pens.jpg" src="assets/video/narrow-pens.mp4"></video><b>Narrow Pen Holder</b></div></div>
 <figcaption><details><summary>About the demos</summary>During live planning, Skydive could see its path and waypoints in real time. To explore how faster models might react, we ran the gate and conveyor simulations at 0.08× and 0.25× real time. This gives Skydive more time to respond per second of robot motion. Both videos replay at 1× simulation speed. The pin demo replays a Skydive plan in layout 5 with 0.1 mm clearance per side.</details></figcaption>
 </figure>
