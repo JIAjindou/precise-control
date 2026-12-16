@@ -147,6 +147,14 @@ html[lang=zh-CN] header .subtitle{letter-spacing:0;line-height:1.4}
 @media(max-width:900px){.num{grid-template-columns:1fr 1fr}.signalPair,.agents{grid-template-columns:1fr}.signalPair text{font-size:20px}}
 @media(max-width:520px){.num b{font-size:26px}.signalPair text{font-size:23px}}
 
+.groupTitle{margin-top:38px;font-size:clamp(24px,2vw,30px)}
+.planning dt:before{display:none}
+.planning dt{color:var(--blue)}
+.num{margin:38px 0 50px;gap:24px}
+.num b{font-size:clamp(23px,2.2vw,32px);letter-spacing:-.025em;white-space:normal;line-height:1.18;margin:9px 0 0}
+.num strong{font-weight:500;color:var(--dim)}
+@media(max-width:700px){.num{gap:18px 12px}.num b{font-size:20px}.num strong{display:block;line-height:1.25}}
+
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
 :lang(zh-CN) :is(h1,h2,h3,.quote){letter-spacing:0;line-height:1.25}
@@ -183,14 +191,16 @@ html[lang=zh-CN] p{line-height:1.8}
 <svg id="zoom" viewBox="0 0 460 150" aria-hidden="true"></svg>
 </div></div><div class="legend">两台机械臂沿同一路径搬运 1 千克重物。两种颜色的阴影分别标出各自受到 10 牛侧向力的时段。受力期间，PD 的跟踪均方根误差为 29.48 毫米，SuperServo 为 0.129 毫米。</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
 <section id="results"><h2><span>02</span>结果</h2>
-<p class="wide">我们在仿真中对比四种控制器。早期逐点点击实验只测试了前三种。</p>
+<h3 class="groupTitle">规划方式</h3><dl class="controllers planning"><div><dt>逐帧推理</dt><dd>模型每看一帧画面，就用鼠标点击界面上的上、下、左、右方向键之一，逐步移动夹爪。该对照实验待完成。</dd></div><div><dt>长时域规划</dt><dd>模型一次提交完整的三维路径点序列，机械臂运动时可在线修改后续路径点。</dd></div></dl><h3 class="groupTitle">底层控制器</h3><p class="wide">仿真中对比四种控制器。早期逐点点击实验仅使用前三种，由模型直接点击目标位置。</p>
 <dl class="controllers"><div><dt>PD</dt><dd>比例微分控制根据位置误差和关节速度调节力矩。</dd></div><div><dt>PD + FF</dt><dd>在 PD 基础上加入期望关节速度前馈。</dd></div><div><dt>CTC</dt><dd>计算力矩控制结合机械臂动力学模型和期望加速度计算关节力矩。</dd></div><div><dt>SuperServo</dt><dd>在 CTC 基础上加入扰动观测器，估计并补偿未建模的力矩。</dd></div></dl>
 <p class="caption">固定路径测试与 Skydive 自主操作实验分开呈现。以下均为初步结果。</p>
-<div class="num">
-<a href="#speed"><strong>时间效率</strong><b>75.3%</b>快速搬运实验中规划耗时占比</a>
-<a href="#gate"><strong>适应性</strong><b>0/4 → 4/4</b>实时与 0.08 倍仿真时钟下的避障成功次数</a>
-<a href="#precision"><strong>精度</strong><b>7/7</b>CTC 和 SuperServo 均达标的速度档位</a>
-<a href="#load"><strong>鲁棒性</strong><b>93.7%</b>固定路径下加入扰动补偿后跟踪误差的降幅</a><a href="#smooth"><strong>轨迹平滑度</strong><b>3.54 m/s³</b>一次快速搬运中估算的加加速度均方根值</a><a href="#cost"><strong>模型推理成本</strong><b>1 + 0</b>每次完成快速搬运提交 1 条路径，执行中 0 次修改</a></div>
+<div class="num"><a href="#speed"><strong>时间效率</strong><b>快速执行</b></a>
+<a href="#gate"><strong>适应性</strong><b>动态避障</b></a>
+<a href="#precision"><strong>精度</strong><b>精准放置</b></a>
+<a href="#load"><strong>鲁棒性</strong><b>负载下稳定跟踪</b></a>
+<a href="#smooth"><strong>轨迹平滑度</strong><b>平滑运动</b></a>
+<a href="#cost"><strong>模型推理成本</strong><b>低频干预</b></a>
+</div>
 <article class="block" id="speed"><h3><span>01</span>时间效率<small>Time Efficiency</small></h3>
 <div class="timeRun"><div><p>在完成的四次 快速搬运实验中，Skydive 平均规划用时 25.92 秒，执行用时 8.51 秒。规划占总用时的四分之三。</p>
 <div class="timing"><i style="width:75.3%"></i><i style="width:24.7%"></i></div><div class="timelabel"><span>规划 · 25.92 s</span><span>执行 · 8.51 s</span></div>

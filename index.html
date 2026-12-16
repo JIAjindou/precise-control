@@ -147,6 +147,14 @@ html[lang=zh-CN] header .subtitle{letter-spacing:0;line-height:1.4}
 @media(max-width:900px){.num{grid-template-columns:1fr 1fr}.signalPair,.agents{grid-template-columns:1fr}.signalPair text{font-size:20px}}
 @media(max-width:520px){.num b{font-size:26px}.signalPair text{font-size:23px}}
 
+.groupTitle{margin-top:38px;font-size:clamp(24px,2vw,30px)}
+.planning dt:before{display:none}
+.planning dt{color:var(--blue)}
+.num{margin:38px 0 50px;gap:24px}
+.num b{font-size:clamp(23px,2.2vw,32px);letter-spacing:-.025em;white-space:normal;line-height:1.18;margin:9px 0 0}
+.num strong{font-weight:500;color:var(--dim)}
+@media(max-width:700px){.num{gap:18px 12px}.num b{font-size:20px}.num strong{display:block;line-height:1.25}}
+
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
 :lang(zh-CN) :is(h1,h2,h3,.quote){letter-spacing:0;line-height:1.25}
@@ -183,14 +191,16 @@ html[lang=zh-CN] p{line-height:1.8}
 <svg id="zoom" viewBox="0 0 460 150" aria-hidden="true"></svg>
 </div></div><div class="legend">Both arms follow the same fixed route with a 1 kg payload. Shading marks the 10 N push for each run. During the push, tracking RMSE is 29.48 mm for PD and 0.129 mm for SuperServo.</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
 <section id="results"><h2><span>02</span>Results</h2>
-<p class="wide">We compare four controllers in simulation. The early point-and-click trials use only the first three.</p>
+<h3 class="groupTitle">Planning methods</h3><dl class="controllers planning"><div><dt>Frame-by-frame control</dt><dd>For each new frame, the model clicks an on-screen arrow to move the gripper up, down, left or right. This baseline is pending evaluation.</dd></div><div><dt>Long-horizon planning</dt><dd>The model submits a complete route of 3D waypoints and can revise upcoming points as the arm moves.</dd></div></dl><h3 class="groupTitle">Low-level controllers</h3><p class="wide">We compare four controllers in simulation. The earlier point-and-click trials used the first three controllers and let the model select targets directly.</p>
 <dl class="controllers"><div><dt>PD</dt><dd>Proportional–derivative control corrects position errors and damps joint motion.</dd></div><div><dt>PD + FF</dt><dd>Velocity feedforward gives PD the desired joint velocity as well.</dd></div><div><dt>CTC</dt><dd>Computed torque control uses the robot dynamics and desired acceleration to compute joint torques.</dd></div><div><dt>SuperServo</dt><dd>A disturbance observer estimates unmodeled torques so CTC can compensate for them.</dd></div></dl>
 <p class="caption">We separate fixed-route controller tests from trials in which Skydive operated the simulator. All results are preliminary.</p>
-<div class="num">
-<a href="#speed"><strong>Time Efficiency</strong><b>75.3%</b>of total time spent planning in fast transport trials</a>
-<a href="#gate"><strong>Adaptability</strong><b>0/4 → 4/4</b>gate crossings at real time and at 0.08× real time</a>
-<a href="#precision"><strong>Precision</strong><b>7/7</b>speeds within tolerance for CTC and SuperServo</a>
-<a href="#load"><strong>Robustness</strong><b>93.7%</b>lower tracking error with disturbance compensation on a fixed route</a><a href="#smooth"><strong>Trajectory Smoothness</strong><b>3.54 m/s³</b>estimated RMS jerk in one fast transport trial</a><a href="#cost"><strong>Model Inference Cost</strong><b>1 + 0</b>initial plan and edits per completed fast transport</a></div>
+<div class="num"><a href="#speed"><strong>Time Efficiency</strong><b>Fast execution</b></a>
+<a href="#gate"><strong>Adaptability</strong><b>Dynamic avoidance</b></a>
+<a href="#precision"><strong>Precision</strong><b>Precise placement</b></a>
+<a href="#load"><strong>Robustness</strong><b>Stable under load</b></a>
+<a href="#smooth"><strong>Trajectory Smoothness</strong><b>Smooth motion</b></a>
+<a href="#cost"><strong>Model Inference Cost</strong><b>Sparse intervention</b></a>
+</div>
 <article class="block" id="speed"><h3><span>01</span>Time Efficiency</h3>
 <div class="timeRun"><div><p>In four completed fast transport trials, Skydive spent an average of 25.92 seconds planning and 8.51 seconds executing. Planning accounted for three quarters of the total time.</p>
 <div class="timing"><i style="width:75.3%"></i><i style="width:24.7%"></i></div><div class="timelabel"><span>Planning · 25.92 s</span><span>Execution · 8.51 s</span></div>
