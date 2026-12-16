@@ -194,6 +194,7 @@ html[lang=zh-CN] p{line-height:1.8}
 <h3 class="groupTitle">规划方式</h3><dl class="controllers planning"><div><dt>逐帧推理</dt><dd>模型每看一帧画面，就用鼠标点击界面上的上、下、左、右方向键之一，逐步移动夹爪。该对照实验待完成。</dd></div><div><dt>长时域规划</dt><dd>模型一次提交完整的三维路径点序列，机械臂运动时可在线修改后续路径点。</dd></div></dl><h3 class="groupTitle">底层控制器</h3><p class="wide">仿真中对比四种控制器。早期逐点点击实验仅使用前三种，由模型直接点击目标位置。</p>
 <dl class="controllers"><div><dt>PD</dt><dd>比例微分控制根据位置误差和关节速度调节力矩。</dd></div><div><dt>PD + FF</dt><dd>在 PD 基础上加入期望关节速度前馈。</dd></div><div><dt>CTC</dt><dd>计算力矩控制结合机械臂动力学模型和期望加速度计算关节力矩。</dd></div><div><dt>SuperServo</dt><dd>在 CTC 基础上加入扰动观测器，估计并补偿未建模的力矩。</dd></div></dl>
 <p class="caption">固定路径测试与 Skydive 自主操作实验分开呈现。以下均为初步结果。</p>
+<h3 class="groupTitle">方法优势</h3>
 <div class="num"><a href="#speed"><strong>时间效率</strong><b>快速执行</b></a>
 <a href="#gate"><strong>适应性</strong><b>动态避障</b></a>
 <a href="#precision"><strong>精度</strong><b>精准放置</b></a>
