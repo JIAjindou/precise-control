@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Precise Control Empowers Foundation Models for Robotics</title>
+<meta name="description" content="How low-level control affects speed, precision, disturbance rejection and online replanning in a simulated Panda arm operated by Skydive.">
+<style>
+@font-face{font-family:T;src:url(assets/fonts/inter-tight-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:S;src:url(assets/fonts/source-sans-3-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:M;src:url(assets/fonts/jetbrains-mono-latin-wght-normal.woff2)}
+@font-face{font-family:I;src:url(assets/fonts/instrument-serif-latin-400-italic.woff2);font-style:italic}
+:root{--bg:#fff;--ink:#131923;--dim:#525c68;--rule:#d5dae0;--blue:#215ed3;--panel:#fff;--sea:#007668;--c1:#667993;--c2:#236cbc;--c3:#067b93;--c4:#077259}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:65px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 S,sans-serif}a,button{color:inherit;text-decoration:none}button{background:none;cursor:pointer;font:inherit;border:none;padding:0}button:hover,a:hover{color:var(--blue)}:focus-visible{outline:2px solid var(--blue);outline-offset:4px}h1,h2,h3,h4,nav,b,.pill{font-family:T,sans-serif;line-height:1.07;letter-spacing:-.04em;font-weight:550;margin:0}p{color:var(--dim);margin:18px 0;max-width:68ch}h2{font-size:clamp(40px,5.2vw,74px);letter-spacing:-.055em}h3{font-size:clamp(29px,3vw,44px)}h4{font-size:23px;letter-spacing:-.02em}strong{font-weight:600;color:var(--ink)}em{font:italic 1.12em/.9 I,serif}small,.mono,figcaption,.caption{font:14px/1.5 M,monospace;color:var(--dim)}.wrap{width:min(1140px,88%);margin:auto}nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;padding:0 5.8%;height:66px;background:color-mix(in srgb,var(--bg) 91%,transparent);backdrop-filter:blur(18px);font-size:16px;letter-spacing:-.015em;gap:30px}nav a:first-child{margin-right:auto;font-weight:650;font-size:20px;display:flex;align-items:center;gap:10px}nav svg{color:var(--blue)}nav button{font-size:24px}
+header{isolation:isolate;position:relative;overflow:hidden;min-height:calc(98svh - 66px);background:white;color:var(--ink);display:flex;align-items:center}
+header video{position:absolute;right:0;top:0;width:100%;height:100%;object-fit:contain;object-position:right center;z-index:-2}header:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff 12%,transparent 62%),linear-gradient(0deg,#fff 0%,transparent 12%)}
+header .wrap{padding:8vh 0 12vh}h1{font-size:clamp(45px,5.26vw,98px);line-height:1.01;letter-spacing:-.054em;font-weight:520}h1 em{color:var(--blue);font-size:1.15em}header .wrap{width:88%;margin:auto}header p{color:var(--dim);font-size:18px;max-width:36ch;margin:28px 0} .links{display:flex;gap:10px;flex-wrap:wrap}.pill{font-size:16px;letter-spacing:-.015em;border:1px solid var(--rule);padding:13px 21px;border-radius:3em;display:inline-flex;align-items:center;gap:9px}.pill:first-child{background:var(--blue);color:white}.pill:hover{background:#a6c5ff;color:#0b1526;border-color:transparent}.strip{position:absolute;bottom:4%;right:6%;left:6%;display:flex;justify-content:space-between;align-items:center;gap:10px}.strip small{color:#bac1cd}.strip button{border-radius:50%;border:1px solid var(--rule);width:42px;height:42px;color:var(--ink);font-size:18px}
+.quote{text-align:center;padding:100px 0;font:italic clamp(33px,4vw,61px)/1.16 I,serif;letter-spacing:-.015em}.quote span{color:var(--blue)}
+section{border-top:1px solid var(--rule);padding:90px 0}h2 span,h3 span{color:var(--blue);margin-right:.32em}.pair{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center}.figure{background:var(--panel);border:1px solid var(--rule);padding:clamp(16px,2.3vw,32px);border-radius:18px;margin:30px 0 0;min-width:0}figure{margin:0}figure video{border-radius:12px;width:100%;display:block;background:white}figcaption,.caption{margin:13px 0 0;font:16px/1.46 S,sans-serif}.num{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin:52px 0 80px}.num b{display:block;color:var(--blue);font-size:clamp(40px,5vw,74px);font-weight:500;letter-spacing:-.055em;margin-bottom:9px}.num div{font-size:17px;color:var(--dim);line-height:1.35}.block{border-top:1px solid var(--rule);padding:68px 0}.block:last-child{padding-bottom:0}.wide{max-width:76ch}.switch{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}.switch button,.dl{padding:7px 13px;border:1px solid var(--rule);border-radius:30px;font-size:16px}.switch [aria-pressed=true]{background:var(--ink);color:var(--bg)}.dl{display:inline-block;margin:5px 4px 4px 0}.dl:hover{border-color:var(--blue)}svg{display:block;overflow:visible}svg text{font:15px S,sans-serif;fill:var(--dim)}svg .value{fill:var(--ink);font:14px M,monospace}.bar{transform-origin:left;animation:grow .65s ease both}@keyframes grow{from{transform:scaleX(.01)}}.chart:has(g:hover) g:not(:hover){opacity:.38}.chart g{transition:opacity .15s}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top .switch{margin:0}.traces{display:flex;gap:18px;margin-top:30px}.traces>div{flex:1;min-width:0}.traces canvas{width:100%;height:220px;display:block} .traces h4{text-align:center}.eq{text-align:center;background:var(--panel);border:1px solid var(--rule);border-radius:14px;font:italic clamp(22px,2.3vw,36px)/1.6 Georgia,serif;padding:26px 10px}.method{margin-top:40px;border-top:1px solid var(--rule);padding-top:44px}.method h3{font-size:30px}.method p{font-size:18px;margin-bottom:0}details{border-bottom:1px solid var(--rule);padding:22px 0}summary{font:500 22px T;cursor:pointer}footer{padding:34px 0;border-top:1px solid var(--rule);display:flex;justify-content:space-between;font-size:16px;color:var(--dim)}.timing{display:flex;height:22px;overflow:hidden;border-radius:5px;background:var(--rule);margin:22px 0 10px}.timing i{background:var(--blue)}.timing i+i{background:var(--sea)}.timelabel{display:flex;justify-content:space-between;font-size:16px}.timelabel span:first-child{color:var(--blue)}.timelabel span+span{color:var(--sea)}.note{color:var(--blue);font-weight:550}.clip{position:relative}.clip small{position:absolute;right:12px;top:12px;background:#0b111ad9;padding:3px 9px;color:white;border-radius:5px;pointer-events:none}
+@media(max-width:900px){nav{gap:16px}.pair{grid-template-columns:1fr;gap:24px}.num{grid-template-columns:1fr 1fr}.pair .figure{margin:0}header{min-height:75svh}header p{max-width:27ch}h1{font-size:5.7vw}}
+@media(max-width:700px){nav{height:56px;gap:15px;font-size:14px;padding:0 5%}nav a:first-child{font-size:16px;gap:6px}nav a:first-child svg{width:23px}nav a[href="#idea"],nav a[href="#data"]{display:none}header{align-items:end;min-height:0;padding-top:69vw}header video{width:150%;height:auto;right:-1%;top:-3vw}header:before{background:linear-gradient(0deg,#fff 0 calc(100% - 75vw),transparent calc(100% - 54vw))}header .wrap{padding:0 0 84px}h1{font-size:9.7vw}header p{font-size:16px;max-width:36ch;margin:20px 0}.strip small{font-size:12px}.pill{font-size:14px;padding:11px 16px}.strip{bottom:14px}.quote{padding:68px 0}section{padding:56px 0}.block{padding:48px 0}.traces{flex-direction:column}.num{gap:24px 16px;margin:34px 0 52px}.num div{font-size:16px}.eq{font-size:21px}.traces canvas{height:178px}body{font-size:18px}.clip small{font-size:12px;top:5px;right:5px}.timelabel{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+.strip{justify-content:flex-end;left:auto}
+.diagram{background:var(--panel);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.diagram svg{width:100%;background:radial-gradient(var(--rule) .8px,transparent 1px) center/18px 18px}
+.legend{font:16px/1.45 S,sans-serif;color:var(--dim);border-top:1px solid var(--rule);padding:13px 18px}
+.method{margin-top:24px;padding-top:28px}
+.method h3 span{font:18px M,monospace;margin-right:14px}
+.num a{border-top:2px solid var(--rule);padding-top:16px;color:var(--dim);font-size:17px}
+.num a:hover{border-color:var(--blue)}
+.num b{font-size:clamp(30px,3.6vw,52px);margin:18px 0 10px;white-space:nowrap}
+.num strong{font:550 18px T,sans-serif}
+html[lang=zh-CN] .quote{font-family:system-ui,sans-serif;font-style:normal;font-weight:550}
+html[lang=zh-CN] .block h3 small{display:block;margin-top:8px;letter-spacing:.06em}
+@media(max-width:700px){.num strong{font-size:15px}.num a{font-size:15px}.quote{font-size:clamp(23px,5.6vw,32px)}.method h3{font-size:25px}.legend{font-size:14px}}
+header .protocol{max-width:49ch;font-size:16px;margin:0 0 24px}
+header p{margin:21px 0 14px}
+header .wrap{padding-top:5vh;padding-bottom:7vh}
+header .links{max-width:52vw}
+@media(max-width:700px){header .wrap{padding:0 0 80px}header .links{max-width:none}header .protocol{font-size:15px}}
+@media(min-width:701px) and (max-width:1050px){header .protocol{max-width:43vw}}
+
+#citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 monospace;user-select:all}
+#citation .dl{margin:4px 10px 4px 0}
+:lang(zh-CN) :is(h1,h2,h3,.quote){letter-spacing:0;line-height:1.25}
+html[lang=zh-CN] p{line-height:1.8}
+@media(max-width:700px){nav{gap:10px}nav a[href="#method"]{display:none}nav a:first-child{font-size:14px}}
+</style></head><body id="home">
+<nav><a href="#home"><svg width="33" height="28" viewBox="0 0 33 28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 23C15 23 11 5 30 5M1 16C11 16 10 1 22 1"/><circle cx="30" cy="5" r="2"/></svg>Precise Control</a><a href="#method">Method</a><a href="#results">Results</a><a href="#data">Data</a><a id="language" href="zh.html" lang="zh-CN">中文</a></nav>
+<header><video id="hero" muted loop playsinline preload="auto" poster="assets/figs/white.jpg" src="assets/video/white.mp4"></video>
+<div class="wrap"><h1><em>Precise control</em><br>empowers<br>foundation models<br>for robotics</h1><div style="margin:1em 0;color:var(--dim)">Jindou Jia &ensp; Tuo An &ensp; &ldquo;&hellip;&rdquo; &ensp; Jianfei Yang</div>
+<p>Skydive plans a route. How does the choice of controller change what a simulated Panda arm can do?</p>
+<p class="protocol"><strong>Zero-shot</strong> · No task-specific training data or fine-tuning.<br>All videos play at 1×. Simulation replays follow the simulation clock.</p>
+<div class="links"><a class="pill" href="#results">Explore results</a><a class="pill" href="#data">Trial data</a><a class="pill" href="#citation">BibTeX</a><a class="pill" href="https://github.com/JIAjindou/panda-control-analysis/tree/codex/payload-route">Code · Private ↗</a></div></div>
+<div class="strip"><button id="play" aria-label="Pause replay">Ⅱ</button></div></header>
+<main class="wrap">
+<div class="quote">Does low-level control accuracy<br>affect <span>how foundation models plan?</span></div>
+<section id="method"><h2><span>01</span>How it works</h2><div class="top"><p>Three steps from a camera view to a grasp. The animations illustrate the method.</p><button class="dl" id="motion">Pause diagrams</button></div>
+<div class="pair method"><div><h3><span>1</span>Observe and plan</h3><p>Skydive reads three views, initial depth-based object locations and gripper feedback. It specifies a sequence of 3D positions, segment times and grasp actions. In the moving-gate test, it starts with a shared route.</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Select waypoints above the cube and the target.</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
+<div class="pair method"><div><h3><span>2</span>Connect the waypoints</h3><p>Piecewise quintic curves minimize integrated squared jerk. When a waypoint changes, the planner keeps the current position, velocity and acceleration and solves again for the remaining path.</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Raise a future waypoint to clear a rising gate.</div></div><div hidden>min ∫ ‖ d³p / dt³ ‖² dt</div></div>
+<div class="pair method"><div><h3><span>3</span>Track at 500 Hz</h3><p>Differential inverse kinematics maps the path to seven joints. We compare proportional–derivative control (PD), velocity feedforward (FF), computed torque control (CTC), and CTC with a nonlinear disturbance observer (NDO).</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Correct the gripper position after a sideways push.</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
+<section id="results"><h2><span>02</span>Results</h2>
+<p>We separate fixed-route controller tests from trials in which Skydive operated the simulator. All results are preliminary.</p>
+<div class="num">
+<a href="#speed"><strong>Time Efficiency</strong><b>75.3%</b>of total time spent planning at 3×</a>
+<a href="#gate"><strong>Adaptability</strong><b>0/4 → 4/4</b>gate crossings at real time and at 0.08× real time</a>
+<a href="#precision"><strong>Precision</strong><b>7/7</b>speeds within tolerance for both CTC variants</a>
+<a href="#load"><strong>Robustness</strong><b>93.7%</b>lower tracking error with disturbance compensation on a fixed route</a></div>
+<article class="block" id="speed"><h3><span>01</span>Time Efficiency</h3>
+<div class="pair"><div><p>In four completed 3× payload runs, Skydive spent an average of 25.92 seconds planning and 8.51 seconds executing. Planning accounted for three quarters of the total time.</p>
+<div class="timing"><i style="width:75.3%"></i><i style="width:24.7%"></i></div><div class="timelabel"><span>Planning · 25.92 s</span><span>Execution · 8.51 s</span></div>
+<p class="caption">One executed route per controller. Two additional attempts failed at launch. Each model-generated route had its own timing.</p></div>
+<figure><div class="clip"><video controls playsinline preload="metadata" poster="assets/figs/payload.jpg" data-src="assets/video/payload.mp4"></video><small>1× playback</small></div><figcaption>Skydive executes its route with disturbance compensation. The 3× setting scales movement durations only.</figcaption></figure></div>
+<div class="figure"><h4>Point-and-click trials</h4><div class="switch" id="carry"></div><div class="chart" id="carryChart"></div><p class="caption">In the earlier trials, Skydive clicked one target at a time. All nine attempts succeeded. The three controllers had similar mean placement times despite large differences in tracking error. Three trials per controller.</p></div>
+<details><summary>Watch the first three click trials</summary><figure><video controls playsinline preload="metadata" poster="assets/figs/click.jpg" data-src="assets/video/click.mp4"></video><figcaption>Original speed, approximately aligned at the first click. Top to bottom, PD, PD with velocity feedforward, and computed torque control.</figcaption></figure></details></article>
+<article class="block" id="gate"><h3><span>02</span>Adaptability</h3>
+<p class="wide">A gate rises after the arm lifts the cube. At 3× route speed with a real-time clock, the interface detected the change just 1.17–1.22 seconds before impact. In all four runs, Skydive focused the edit field after the collision. No revision reached the controller.</p>
+<figure><div class="clip"><video controls playsinline preload="metadata" poster="assets/figs/gate.jpg" data-src="assets/video/gate.mp4"></video><small>1× playback</small></div><figcaption>Skydive with computed torque control. The blue gate blocks the original path between waypoints six and seven.</figcaption></figure>
+<p class="wide">We kept the 3× route setting and slowed the simulation clock to 0.08× real time. In all four trials, Skydive raised waypoint seven from 455 to 575 mm during motion. All four arms cleared the gate and placed the cube. The edits took effect 0.94–1.83 seconds after the interface logged detection, measured in wall time.</p>
+<figure><div class="clip"><video controls playsinline preload="metadata" poster="assets/figs/slow.png" data-src="assets/video/slow.mp4"></video><small>1× simulation replay</small></div><figcaption>Four runs aligned at route start. One second of replay represents 12.5 seconds of wall time. The agent had more time to respond than in the real-time trials.</figcaption></figure>
+<div class="figure"><h4>Online edits at 0.08× real time</h4><div class="switch" id="slow"></div><div class="chart" id="slowChart"></div><p class="caption">One trial per controller. Edit times differed across runs, so these measurements alone cannot establish which controller is better.</p></div>
+<div class="figure"><h4>How late can a correction work?</h4><div class="switch" id="delay"></div><div id="gateResult" aria-live="polite"></div><p class="caption">Separate scripted test at 1×. The correction raises waypoint seven by 100 mm. Delays are measured from gate motion in simulated time. Skydive’s 3× trial used a shorter window.</p></div></article>
+<article class="block" id="precision"><h3><span>03</span>Precision</h3>
+<p class="wide">A 50 mm cube must fit inside a 52 mm socket. We kept the twelve waypoints fixed and shortened the motion between them. Both computed torque controllers seated the cube at all seven speeds tested.</p>
+<div class="figure"><div class="top"><h4>Fixed-route precision test</h4><span id="duration" class="mono"></span></div><div id="speeds" class="switch"></div><div id="precisionChart" class="chart"></div>
+<p id="precisionNote" class="caption"></p><p class="caption">One run per setting. Placement requires a centre error below 1 mm and a settled cube inside the socket. Opening and closing the gripper each take 0.7 seconds.</p></div></article>
+<article class="block" id="load"><h3><span>04</span>Robustness</h3>
+<p class="wide">The arm lifts a 0.5 kg cube with an off-centre mass. A 10 N force pushes the hand sideways for 2.5 seconds. On a fixed route, the nonlinear disturbance observer reduced tracking error from 2.054 to 0.129 mm.</p>
+<div class="figure"><h4>Tracking error during the push</h4><div class="switch" id="loadSwitch"></div><div class="chart" id="loadChart"></div><p id="loadNote" class="caption"></p></div></article>
+</section>
+<section id="data"><h2><span>03</span>Ongoing experiments</h2><p class="wide">Further experiments are underway.</p>
+<details open><summary>Download the experiment tables</summary><p class="caption">CSV files · MuJoCo simulation · December 2026</p><div id="downloads"></div></details>
+<details><summary>Scope and limitations</summary><p>The arm uses simulated joint states and contact feedback. The interface provides the initial barrier height. These trials do not establish transfer to hardware or to other foundation models. Controller comparisons need repeated matched routes to isolate the effect of control.</p></details>
+</section>
+<section id="citation"><h2><span>04</span>Citation</h2>
+<div class="figure"><pre id="bib">@misc{jia2026precise,
+  title = {Precise Control Empowers Foundation Models for Robotics},
+  author = {Jia, Jindou and An, Tuo and Yang, Jianfei},
+  year = {2026},
+  howpublished = {Technical report}
+}</pre>
+<button class="dl" id="copyBib">Copy BibTeX</button><a class="dl" href="precise-control.bib" download>Download .bib</a><span id="status" role="status"></span></div></section>
+<script>
+document.querySelector('#language').onclick=function(){this.hash=location.hash};
+document.querySelector('#copyBib').onclick=async()=>{
+ const pre=document.querySelector('#bib'),status=document.querySelector('#status');
+ try{await navigator.clipboard.writeText(pre.textContent);status.textContent='Copied'}
+ catch{const range=document.createRange();range.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(range);status.textContent='Selected for manual copy'}
+};
+</script><footer><span>Precise Control · Research in progress</span><a href="#home">Back to top</a></footer></main>
+<script src="assets/data.js"></script>
+<script>
+const el=id=>document.getElementById(id), hero=el('hero'),root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const token=k=>getComputedStyle(root).getPropertyValue('--'+k).trim();
+const names={PD:'PD',FF:'PD + FF',CTC:'CTC',NDO:'CTC + NDO'};
+let manual=reduce;
+function sync(){el('play').textContent=hero.paused?'▶':'Ⅱ';el('play').setAttribute('aria-label',hero.paused?'Play replay':'Pause replay')}
+hero.onplay=hero.onpause=sync;sync();
+el('play').onclick=()=>{manual=!hero.paused;if(manual)hero.pause();else hero.play().catch(sync)};
+const obs=new IntersectionObserver(entries=>entries.forEach(({target:v,isIntersecting:yes})=>{
+ if(!yes)v.pause();else if(v===hero&&!manual)v.play().catch(sync);else if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src
+}));document.querySelectorAll('video').forEach(v=>obs.observe(v));
+function choose(id,labels,start,fn){
+ const wrap=el(id);function pick(i){[...wrap.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));fn(i)}
+ labels.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>pick(i);wrap.append(b)});pick(start)
+}
+const redraw={};
+function bars(id,rows,column,unit,dec,limit=0){
+ const box=el(id);
+ function paint(){
+ const w=box.clientWidth,x=w<490?97:128,span=w-x-(w<490?73:104),max=Math.max(limit*1.2,...rows.map(r=>+r[column])),s=v=>x+v*span/max;
+ const body=rows.map((r,i)=>{const v=+r[column],y=18+i*45,val=v.toFixed(dec)+' '+unit;
+ return '<g><title>'+names[r.mode]+' · '+val+'</title><text x="0" y="'+(y+6)+'">'+names[r.mode]+'</text><rect x="'+x+'" y="'+(y-9)+'" height="18" width="'+Math.max(1,s(v)-x)+'" rx="3" class="bar" fill="var(--c'+(i+1)+')"/><text class="value" text-anchor="end" x="'+(w-1)+'" y="'+(y+5)+'">'+val+'</text></g>'}).join('');
+ box.innerHTML='<svg width="100%" height="'+(rows.length*45+(limit?20:0))+'" role="img" aria-label="'+rows.map(r=>names[r.mode]+' '+r[column]+' '+unit).join(', ')+'">'+body+(limit?'<path d="M'+s(limit)+' 0v174" stroke="var(--ink)" stroke-dasharray="4 4"/><text text-anchor="middle" x="'+s(limit)+'" y="195">1 mm</text>':'')+'</svg>'
+ }
+ redraw[id]=paint;paint()
+}
+choose('carry',['Placement time','Tracking RMSE','Commands'],0,i=>bars('carryChart',D.carry,['mean_placed_s','mean_aligned_rmse_mm','mean_commands'][i],['s','mm',''][i],[2,3,2][i]));
+const speeds=[...new Set(D.precision.map(r=>r.speed))];
+choose('speeds',speeds.map(s=>s+'×'),6,i=>{
+ const rows=D.precision.filter(r=>r.speed===speeds[i]);bars('precisionChart',rows,'final_mm','mm',3,1);
+ el('duration').textContent=rows[0].duration_s+' s execution';el('precisionNote').textContent='Final placement error · '+rows.filter(r=>r.success==='True').length+' of 4 runs passed.'
+});
+choose('loadSwitch',['Fixed route','Skydive · 3×','Fixed route · no push'],0,i=>{
+ const rows=i===1?D.payload.filter(r=>r.speed==='3'):D.fixed.filter(r=>r.task==='payload'&&+r.force_N===(i===0?10:0));
+ bars('loadChart',rows,i===1?'load_rmse_mm':'loaded_rmse_mm','mm',3);
+ el('loadNote').textContent=['Matched waypoints and timings. All four controllers placed the cube.','One route per controller. Skydive submitted four different plans and made no online edits.','Same payload and measurement window with the external force disabled.'][i]+' Values are root mean square errors (RMSE).'
+});
+const slowRows=[{"mode": "PD", "min_cube_gap_mm": "32.593506727190125", "tcp_rmse_mm": "29.25167697365038", "placement_error_mm": "0.875587"}, {"mode": "FF", "min_cube_gap_mm": "43.80043149379224", "tcp_rmse_mm": "0.8623571809640543", "placement_error_mm": "0.747128"}, {"mode": "CTC", "min_cube_gap_mm": "43.97098936653664", "tcp_rmse_mm": "0.0930312108036556", "placement_error_mm": "0.123225"}, {"mode": "NDO", "min_cube_gap_mm": "44.73506318195536", "tcp_rmse_mm": "0.0675107440365203", "placement_error_mm": "0.108976"}];
+choose('slow',['Minimum gap','Tracking RMSE','Placement error'],0,i=>bars('slowChart',slowRows,['min_cube_gap_mm','tcp_rmse_mm','placement_error_mm'][i],'mm',3));
+const delays=D.delay.filter(r=>+r.rise_mm);
+choose('delay',delays.map(r=>r.delay_s?r.delay_s+' s':'No edit'),1,i=>{
+ const r=delays[i];el('gateResult').innerHTML='<h3 style="color:var(--'+(r.success==='True'?'sea':'ink')+')">'+(r.success==='True'?'Cleared by '+r.min_cube_gap_mm+' mm':'Collision')+'</h3>'
+});
+new ResizeObserver(()=>Object.values(redraw).forEach(f=>f())).observe(el('results'));
+for(const [k,name] of Object.entries({carry:'Click trials',precision:'Speed sweep',fixed:'Fixed routes',payload:'Payload trials',gate:'Real-time gate',slow:'Slow-clock gate',delay:'Edit delays'})){
+ const a=document.createElement('a');a.href='assets/data/'+k+'.csv';a.download=k+'.csv';a.textContent=name;a.className='dl';el('downloads').append(a)
+}
+</script>
+
+
+<script src="assets/method.js"></script></body></html>

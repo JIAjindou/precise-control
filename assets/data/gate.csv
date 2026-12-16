@@ -1,0 +1,5 @@
+mode,detection_to_terminal_wall_s,focus_after_terminal_s,gate_collision,revisions
+PD,1.174486,0.993098,True,0
+FF,1.208176,2.488446,True,0
+CTC,1.218873,5.175956,True,0
+NDO,1.191301,2.620772,True,0
