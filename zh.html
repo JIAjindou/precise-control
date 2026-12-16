@@ -65,7 +65,7 @@ svg text,svg .value,.mono,.clip small,.block h3 small{font-size:16px}
 .finding{text-align:center;margin:0 auto 32px;max-width:72ch;text-wrap:pretty}
 .wallMeta{display:flex;gap:18px;align-items:center;margin:0 0 12px;color:var(--dim);font-size:18px}
 .wallMeta strong{color:var(--blue);margin-right:auto}
-#wallToggle{width:36px;height:36px;border:1px solid var(--rule);border-radius:50%;flex-shrink:0}
+
 .mosaic{position:relative;overflow:hidden;border-radius:14px}
 .tags{display:grid;position:absolute;inset:0;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:0.41vw;pointer-events:none}
 .tags span{align-self:end;justify-self:start;background:#fffffff0;color:#132a50;border-radius:5px;padding:2px 9px;margin:0 0 10px 10px;font:600 clamp(14px,1.25vw,18px) S,sans-serif}
@@ -94,8 +94,8 @@ header .pill{padding:10px 22px}
 .mosaic video{border-radius:0}
 .wallMeta{position:relative;justify-content:center;font:600 clamp(21px,2vw,29px)/1.35 S,sans-serif;padding:0 42px;margin:28px auto 20px;text-align:center;color:var(--blue)}
 .wallMeta strong{margin:0}.wallMeta span{border-left:1px solid var(--rule);padding-left:18px}
-#wallToggle{position:absolute;right:0;font-size:18px}
-@media(max-width:850px){.wallMeta{flex-direction:column;gap:4px;padding:0 34px;font-size:clamp(17px,4.5vw,22px)}.wallMeta span{border:0;padding:0}#wallToggle{width:30px;height:30px}}
+
+@media(max-width:850px){.wallMeta{flex-direction:column;gap:4px;padding:0 34px;font-size:clamp(17px,4.5vw,22px)}.wallMeta span{border:0;padding:0}}
 html header h1,html[lang=zh-CN] header h1{font:650 clamp(48px,8vw,112px)/1 T,sans-serif;letter-spacing:-.055em}
 header h1 span{color:var(--blue)}
 header h1 .subtitle{display:block;font:550 clamp(22px,2.55vw,42px)/1.22 T,sans-serif;letter-spacing:-.025em;margin:18px auto 0;text-wrap:balance}
@@ -266,7 +266,7 @@ header .links{margin-bottom:44px}
 #showcase .wallMeta strong{font-size:21px}
 #showcase .wallMeta small{font-size:16px}
 #showcase .wallMeta .traits{order:3;flex:0 0 100%;border:0;padding:0;font-size:clamp(15px,4.45vw,19px)}
-#showcase #wallToggle{top:0}
+
 #showcase .wall4{row-gap:12px}
 }
 header .wrap #showcase .wallMeta{margin-top:0}header .wrap #showcase{margin-bottom:clamp(30px,4vw,56px)}
@@ -277,7 +277,7 @@ header #showcase .wallMeta strong,header #showcase .wallMeta small{display:inlin
 header #showcase .wallMeta strong{font-size:clamp(23px,2.1vw,31px);background:#1959ed;color:white;padding:9px 17px;letter-spacing:-.02em}
 header #showcase .wallMeta .traits{color:#101c34;font-size:clamp(26px,2.65vw,40px);line-height:1.23;font-weight:650;letter-spacing:-.025em;border:0;padding:0;white-space:nowrap}
 header #showcase .wallMeta small{font-size:clamp(20px,1.7vw,26px);background:#edf4ff;color:#154dcb;padding:10px 15px}
-header #showcase #wallToggle{position:static;background:white;color:#154dcb;border-color:#bed1f6}
+
 @media(max-width:960px){
 header #showcase .wallMeta{gap:11px 8px;margin-bottom:18px;padding:12px 4px;border-radius:12px}
 header #showcase .wallMeta .traits{order:4;flex:0 0 100%;font-size:clamp(17px,5.25vw,32px)}
@@ -294,11 +294,11 @@ header #showcase .wallMeta small{font-size:clamp(16px,4.6vw,22px);padding:8px 11
 .wallTitle strong{display:block;text-transform:uppercase;font-size:clamp(19px,2.4vw,28px);letter-spacing:.16em;color:var(--blue)}
 .qualities{display:flex;justify-content:space-between;align-items:center;margin:14px auto 0;color:#0a1934;font-weight:700;font-size:clamp(16px,4.65vw,54px);letter-spacing:-.056em;white-space:nowrap}
 .qualities i{color:var(--blue);font:normal .49em Arial,sans-serif}
-.wallControls{position:absolute;right:0;top:12px;display:flex;align-items:center;gap:10px;color:#0a1934}
-.wallControls small{font:normal 16px Arial,sans-serif}
-header #showcase .wallControls #wallToggle{width:30px;height:30px;border-color:currentColor;color:inherit;font:normal 16px Arial,sans-serif;padding:0}
-@media(max-width:700px){.wallTitle{margin:4px auto 14px}.wallControls{gap:5px;top:10px}.wallControls small{font-size:12px}header #showcase .wallControls #wallToggle{width:24px;height:24px;font-size:13px}.qualities{font-size:4.95vw;letter-spacing:-.045em}}
-@media(max-width:440px){.wallTitle strong{text-align:left}.wallTitle{padding-top:11px}}
+.wallControls{position:absolute;right:0;top:9px;display:flex;align-items:center}
+.wallControls small{font:700 clamp(16px,1.55vw,21px)/1.2 Arial,sans-serif;display:flex;align-items:center;gap:8px;color:#bc2435;background:#fff1f2;border-radius:24px;padding:5px 14px}.wallControls small:before{content:"";width:.43em;height:.43em;border-radius:50%;background:#e43749}
+
+@media(max-width:700px){.wallTitle{margin:4px auto 14px}.wallControls{top:8px}.wallControls small{font-size:15px;padding:4px 9px;gap:5px}.qualities{font-size:4.95vw;letter-spacing:-.045em}}
+@media(max-width:560px){.wallTitle strong{text-align:left}.wallTitle{padding-top:11px}}
 
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
@@ -309,7 +309,7 @@ html[lang=zh-CN] p{line-height:1.8}
 <nav><a href="#home"><svg width="33" height="28" viewBox="0 0 33 28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 23C15 23 11 5 30 5M1 16C11 16 10 1 22 1"/><circle cx="30" cy="5" r="2"/></svg>SuperServo</a><a href="#method">方法</a><a href="#results">结果</a><a id="language" href="index.html" lang="en">EN</a></nav>
 <header><div class="wrap">
 <figure id="showcase">
-<div class="wallTitle"><strong>零样本</strong><div class="qualities">高速<i aria-hidden="true">✦</i>精准<i aria-hidden="true">✦</i>动态适应<i aria-hidden="true">✦</i>抗干扰</div><div class="wallControls"><small>1× 原速播放</small><button id="wallToggle" aria-label="暂停视频墙">Ⅱ</button></div></div>
+<div class="wallTitle"><strong>零样本</strong><div class="qualities">高速<i aria-hidden="true">✦</i>精准<i aria-hidden="true">✦</i>动态适应<i aria-hidden="true">✦</i>抗干扰</div><div class="wallControls"><small>1× 原速播放</small></div></div>
 <div class="wall4"><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-fast.jpg" src="assets/video/wall-fast.mp4"></video><b>快速操作</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/belt-side.jpg" src="assets/video/belt-side.mp4"></video><b>传送带抓取</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/eggs-route.jpg" src="assets/video/eggs-wall.mp4"></video><b>双臂装盒</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-gate.jpg" src="assets/video/wall-gate.mp4"></video><b>动态避障</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-pin.jpg" src="assets/video/wall-pin.mp4"></video><b>八边形销插装</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-load.jpg" src="assets/video/wall-load.mp4"></video><b>抗干扰</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/tubes-insert.jpg" src="assets/video/tubes-insert.mp4"></video><b>试管插入</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/stacked-bridge.jpg" src="assets/video/stacked-bridge.mp4"></video><b>双层桥墩搭建</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/narrow-pens.jpg" src="assets/video/narrow-pens.mp4"></video><b>窄口笔筒</b></div></div>
 <figcaption><details><summary>演示说明</summary>在线规划时，Skydive 能实时看到自己规划的轨迹和路径点。 为近似模拟未来模型响应更快的情形，我们将动态避障和传送带仿真分别调至实时的 0.08 倍和 0.25 倍，让 Skydive 在机械臂运动的每一秒里有更多时间做出反应。视频按仿真时间原速回放。销插装演示在摆位 5 回放 Skydive 的计划，单边间隙为 0.1 毫米。</details></figcaption>
 </figure>
@@ -412,20 +412,11 @@ if(!reduce){
 }
 const token=k=>getComputedStyle(root).getPropertyValue('--'+k).trim();
 const names={PD:'PD',FF:'PD + FF',CTC:'CTC',NDO:'SuperServo'};
-let wallPaused=false;
-const gallery=[...document.querySelectorAll('.wall4 video')],toggleWall=el('wallToggle');
-function wallState(){
- toggleWall.textContent=wallPaused?'▶':'Ⅱ';
- toggleWall.setAttribute('aria-label',wallPaused?'播放视频墙':'暂停视频墙')
-}
-wallState();
-toggleWall.onclick=()=>{wallPaused=!wallPaused;gallery.forEach(v=>wallPaused?v.pause():v.play().catch(wallState));wallState()};
-
 const obs=new IntersectionObserver(entries=>entries.forEach(({target:v,isIntersecting:yes})=>{
  if(v.id==='armVideo')return;
  if(!yes){v.pause();return}
  if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src;
- if(gallery.includes(v)&&wallPaused)return;
+
  v.muted=true;v.play().catch(()=>{v.controls=true})
 }));document.querySelectorAll('video').forEach(v=>obs.observe(v));
 function choose(id,labels,start,fn){
