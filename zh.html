@@ -149,24 +149,24 @@ html[lang=zh-CN] p{line-height:1.8}
 <section id="results"><h2><span>02</span>结果</h2>
 <p>固定路径测试与 Skydive 自主操作实验分开呈现。以下均为初步结果。</p>
 <div class="num">
-<a href="#speed"><strong>时间效率</strong><b>75.3%</b>3 倍速负载实验中规划耗时占比</a>
+<a href="#speed"><strong>时间效率</strong><b>75.3%</b>快速搬运实验中规划耗时占比</a>
 <a href="#gate"><strong>适应性</strong><b>0/4 → 4/4</b>实时与 0.08 倍仿真时钟下的避障成功次数</a>
 <a href="#precision"><strong>精度</strong><b>7/7</b>CTC 和 SuperServo 均达标的速度档位</a>
 <a href="#load"><strong>鲁棒性</strong><b>93.7%</b>固定路径下加入扰动补偿后跟踪误差的降幅</a></div>
 <article class="block" id="speed"><h3><span>01</span>时间效率<small>Time Efficiency</small></h3>
-<div class="timeRun"><div><p>在完成的四次 3 倍速负载实验中，Skydive 平均规划用时 25.92 秒，执行用时 8.51 秒。规划占总用时的四分之三。</p>
+<div class="timeRun"><div><p>在完成的四次 快速搬运实验中，Skydive 平均规划用时 25.92 秒，执行用时 8.51 秒。规划占总用时的四分之三。</p>
 <div class="timing"><i style="width:75.3%"></i><i style="width:24.7%"></i></div><div class="timelabel"><span>规划 · 25.92 s</span><span>执行 · 8.51 s</span></div>
 <p class="caption">每个控制器执行一条路径，另有两次尝试未能启动。各段动作的时长由模型分别指定。</p></div>
-<figure><div class="clip"><video controls playsinline preload="metadata" poster="assets/figs/payload.jpg" data-src="assets/video/payload.mp4"></video><small>原速回放</small></div><figcaption>Skydive 使用 SuperServo 执行路径。3 倍速设定只缩短运动时间。</figcaption></figure></div>
+<figure><div class="clip"><video controls playsinline preload="metadata" poster="assets/figs/payload.jpg" data-src="assets/video/payload.mp4"></video><small>原速回放</small></div><figcaption>Skydive 使用 SuperServo 完成快速搬运。</figcaption></figure></div>
 <div class="figure"><h4>逐点点击实验</h4><div class="switch" id="carry"></div><div class="chart" id="carryChart"></div><p class="caption">早期实验中，Skydive 每次点击一个目标。三种控制器各测三次，全部成功。跟踪误差相差很大，平均放置用时却很接近。</p></div>
 </article>
 <article class="block" id="gate"><h3><span>02</span>适应性<small>Adaptability</small></h3>
-<p class="wide">机械臂提起方块后，挡板升起。路径设为 3 倍速，仿真时钟实时运行。从界面检测到变化到发生碰撞仅有 1.17–1.22 秒。四次实验中，Skydive 都在碰撞后才选中编辑框，控制器没有收到路径更新。</p>
+<p class="wide">机械臂提起方块后，挡板升起。机械臂快速移动，仿真时钟实时运行。从界面检测到变化到发生碰撞仅有 1.17–1.22 秒。四次实验中，Skydive 都在碰撞后才选中编辑框，控制器没有收到路径更新。</p>
 <figure><div class="clip"><video controls playsinline preload="metadata" poster="assets/figs/gate.jpg" data-src="assets/video/gate.mp4"></video><small>原速回放</small></div><figcaption>Skydive 使用计算力矩控制。蓝色挡板截断了第六和第七个路径点之间的原定路线。</figcaption></figure>
-<p class="wide">保持路径 3 倍速，将仿真时钟放慢到实时的 0.08 倍。四次实验中，Skydive 都在运动中将第七个路径点从 455 毫米抬至 575 毫米，全部成功避障并完成放置。从界面记录检测事件到修改生效，实际用时为 0.94–1.83 秒。</p>
+<p class="wide">保持快速搬运的指令不变，将仿真时钟放慢到实时的 0.08 倍。四次实验中，Skydive 都在运动中将第七个路径点从 455 毫米抬至 575 毫米，全部成功避障并完成放置。从界面记录检测事件到修改生效，实际用时为 0.94–1.83 秒。</p>
 <figure><div class="clip"><video controls playsinline preload="metadata" poster="assets/figs/slow.png" data-src="assets/video/slow.mp4"></video><small>按仿真时间原速回放</small></div><figcaption>四次实验按路径启动时刻对齐。回放 1 秒对应实际运行 12.5 秒，模型有更长的反应时间。</figcaption></figure>
 <div class="figure"><h4>0.08 倍仿真时钟下的在线修正</h4><div class="switch" id="slow"></div><div class="chart" id="slowChart"></div><p class="caption">每种控制器只测一次，且修改生效的时刻不同，无法据此判定控制器优劣。</p></div>
-<div class="figure"><h4>最晚何时修改还来得及？</h4><div class="switch" id="delay"></div><div id="gateResult" aria-live="polite"></div><p class="caption">这是独立的 1 倍速脚本实验。脚本将第七个路径点抬高 100 毫米，延迟从挡板开始运动时按仿真时间计算。Skydive 在 3 倍速下可用的时间更短。</p></div></article>
+<div class="figure"><h4>最晚何时修改还来得及？</h4><div class="switch" id="delay"></div><div id="gateResult" aria-live="polite"></div><p class="caption">这是独立的 1 倍速脚本实验。脚本将第七个路径点抬高 100 毫米，延迟从挡板开始运动时按仿真时间计算。Skydive 在快速搬运时可用的时间更短。</p></div></article>
 <article class="block" id="precision"><h3><span>03</span>精度<small>Precision</small></h3>
 <p class="wide">将边长 50 毫米的方块放进宽 52 毫米的凹槽。保持 12 个路径点不变，逐步缩短点间运动时间。CTC 和 SuperServo 在七档速度下都成功放置。</p>
 <div class="figure"><div class="top"><h4>固定路径精密放置</h4><span id="duration" class="mono"></span></div><div id="speeds" class="switch"></div><div id="precisionChart" class="chart"></div>
@@ -234,7 +234,7 @@ choose('speeds',speeds.map(s=>s+'×'),6,i=>{
  const rows=D.precision.filter(r=>r.speed===speeds[i]);bars('precisionChart',rows,'final_mm','mm',3,1);
  el('duration').textContent=rows[0].duration_s+' 秒执行时间';el('precisionNote').textContent='最终放置误差 · 成功 '+rows.filter(r=>r.success==='True').length+' / 4 次'
 });
-choose('loadSwitch',['固定路径','Skydive · 3×','固定路径 · 无外力'],0,i=>{
+choose('loadSwitch',['固定路径','Skydive · 快速搬运','固定路径 · 无外力'],0,i=>{
  const rows=i===1?D.payload.filter(r=>r.speed==='3'):D.fixed.filter(r=>r.task==='payload'&&+r.force_N===(i===0?10:0));
  bars('loadChart',rows,i===1?'load_rmse_mm':'loaded_rmse_mm','mm',3);
  el('loadNote').textContent=['路径点和时长一致。四种控制器均完成放置。','Skydive 为四种控制器分别规划了不同的路径，执行中没有修改。','保持负载和测量时段不变，取消外力。'][i]+' 数值为均方根误差（RMSE）。'

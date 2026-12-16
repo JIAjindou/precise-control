@@ -149,24 +149,24 @@ html[lang=zh-CN] p{line-height:1.8}
 <section id="results"><h2><span>02</span>Results</h2>
 <p>We separate fixed-route controller tests from trials in which Skydive operated the simulator. All results are preliminary.</p>
 <div class="num">
-<a href="#speed"><strong>Time Efficiency</strong><b>75.3%</b>of total time spent planning at 3×</a>
+<a href="#speed"><strong>Time Efficiency</strong><b>75.3%</b>of total time spent planning in fast transport trials</a>
 <a href="#gate"><strong>Adaptability</strong><b>0/4 → 4/4</b>gate crossings at real time and at 0.08× real time</a>
 <a href="#precision"><strong>Precision</strong><b>7/7</b>speeds within tolerance for CTC and SuperServo</a>
 <a href="#load"><strong>Robustness</strong><b>93.7%</b>lower tracking error with disturbance compensation on a fixed route</a></div>
 <article class="block" id="speed"><h3><span>01</span>Time Efficiency</h3>
-<div class="timeRun"><div><p>In four completed 3× payload runs, Skydive spent an average of 25.92 seconds planning and 8.51 seconds executing. Planning accounted for three quarters of the total time.</p>
+<div class="timeRun"><div><p>In four completed fast transport trials, Skydive spent an average of 25.92 seconds planning and 8.51 seconds executing. Planning accounted for three quarters of the total time.</p>
 <div class="timing"><i style="width:75.3%"></i><i style="width:24.7%"></i></div><div class="timelabel"><span>Planning · 25.92 s</span><span>Execution · 8.51 s</span></div>
 <p class="caption">One executed route per controller. Two additional attempts failed at launch. Each model-generated route had its own timing.</p></div>
-<figure><div class="clip"><video controls playsinline preload="metadata" poster="assets/figs/payload.jpg" data-src="assets/video/payload.mp4"></video><small>1× playback</small></div><figcaption>Skydive executes its route with SuperServo. The 3× setting scales movement durations only.</figcaption></figure></div>
+<figure><div class="clip"><video controls playsinline preload="metadata" poster="assets/figs/payload.jpg" data-src="assets/video/payload.mp4"></video><small>1× playback</small></div><figcaption>Skydive executes a fast transport plan with SuperServo.</figcaption></figure></div>
 <div class="figure"><h4>Point-and-click trials</h4><div class="switch" id="carry"></div><div class="chart" id="carryChart"></div><p class="caption">In the earlier trials, Skydive clicked one target at a time. All nine attempts succeeded. The three controllers had similar mean placement times despite large differences in tracking error. Three trials per controller.</p></div>
 </article>
 <article class="block" id="gate"><h3><span>02</span>Adaptability</h3>
-<p class="wide">A gate rises after the arm lifts the cube. At 3× route speed with a real-time clock, the interface detected the change just 1.17–1.22 seconds before impact. In all four runs, Skydive focused the edit field after the collision. No revision reached the controller.</p>
+<p class="wide">A gate rises after the arm lifts the cube. During fast motion with the simulation running in real time, the interface detected the change just 1.17–1.22 seconds before impact. In all four runs, Skydive focused the edit field after the collision. No revision reached the controller.</p>
 <figure><div class="clip"><video controls playsinline preload="metadata" poster="assets/figs/gate.jpg" data-src="assets/video/gate.mp4"></video><small>1× playback</small></div><figcaption>Skydive with computed torque control. The blue gate blocks the original path between waypoints six and seven.</figcaption></figure>
-<p class="wide">We kept the 3× route setting and slowed the simulation clock to 0.08× real time. In all four trials, Skydive raised waypoint seven from 455 to 575 mm during motion. All four arms cleared the gate and placed the cube. The edits took effect 0.94–1.83 seconds after the interface logged detection, measured in wall time.</p>
+<p class="wide">We kept the fast route setting and slowed the simulation clock to 0.08× real time. In all four trials, Skydive raised waypoint seven from 455 to 575 mm during motion. All four arms cleared the gate and placed the cube. The edits took effect 0.94–1.83 seconds after the interface logged detection, measured in wall time.</p>
 <figure><div class="clip"><video controls playsinline preload="metadata" poster="assets/figs/slow.png" data-src="assets/video/slow.mp4"></video><small>1× simulation replay</small></div><figcaption>Four runs aligned at route start. One second of replay represents 12.5 seconds of wall time. The agent had more time to respond than in the real-time trials.</figcaption></figure>
 <div class="figure"><h4>Online edits at 0.08× real time</h4><div class="switch" id="slow"></div><div class="chart" id="slowChart"></div><p class="caption">One trial per controller. Edit times differed across runs, so these measurements alone cannot establish which controller is better.</p></div>
-<div class="figure"><h4>How late can a correction work?</h4><div class="switch" id="delay"></div><div id="gateResult" aria-live="polite"></div><p class="caption">Separate scripted test at 1×. The correction raises waypoint seven by 100 mm. Delays are measured from gate motion in simulated time. Skydive’s 3× trial used a shorter window.</p></div></article>
+<div class="figure"><h4>How late can a correction work?</h4><div class="switch" id="delay"></div><div id="gateResult" aria-live="polite"></div><p class="caption">Separate scripted test at 1×. The correction raises waypoint seven by 100 mm. Delays are measured from gate motion in simulated time. Skydive had less time to react in the fast trials.</p></div></article>
 <article class="block" id="precision"><h3><span>03</span>Precision</h3>
 <p class="wide">A 50 mm cube must fit inside a 52 mm socket. We kept the twelve waypoints fixed and shortened the motion between them. CTC and SuperServo seated the cube at all seven speeds tested.</p>
 <div class="figure"><div class="top"><h4>Fixed-route precision test</h4><span id="duration" class="mono"></span></div><div id="speeds" class="switch"></div><div id="precisionChart" class="chart"></div>
@@ -234,7 +234,7 @@ choose('speeds',speeds.map(s=>s+'×'),6,i=>{
  const rows=D.precision.filter(r=>r.speed===speeds[i]);bars('precisionChart',rows,'final_mm','mm',3,1);
  el('duration').textContent=rows[0].duration_s+' s execution';el('precisionNote').textContent='Final placement error · '+rows.filter(r=>r.success==='True').length+' of 4 runs passed.'
 });
-choose('loadSwitch',['Fixed route','Skydive · 3×','Fixed route · no push'],0,i=>{
+choose('loadSwitch',['Fixed route','Skydive · Fast','Fixed route · no push'],0,i=>{
  const rows=i===1?D.payload.filter(r=>r.speed==='3'):D.fixed.filter(r=>r.task==='payload'&&+r.force_N===(i===0?10:0));
  bars('loadChart',rows,i===1?'load_rmse_mm':'loaded_rmse_mm','mm',3);
  el('loadNote').textContent=['Matched waypoints and timings. All four controllers placed the cube.','One route per controller. Skydive submitted four different plans and made no online edits.','Same payload and measurement window with the external force disabled.'][i]+' Values are root mean square errors (RMSE).'
