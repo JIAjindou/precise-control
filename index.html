@@ -74,6 +74,21 @@ svg text,svg .value,.mono,.clip small,.block h3 small{font-size:16px}
 @media(max-width:700px){.tags{display:none}.wallMeta{font-size:15px;gap:7px}.wallMeta span{white-space:nowrap}.mosaic{border-radius:6px}.finding{text-align:left;margin-bottom:18px}}
 .massLabel{text-align:center;color:var(--ink);font-size:18px;margin-bottom:12px;font-weight:600}.tags span:nth-child(5){margin-bottom:2px;padding:0;font-size:clamp(13px,1.2vw,16px)}
 
+header{display:block;min-height:0;padding:0;text-align:center}
+header:before{display:none}
+header .wrap{width:94%;padding:clamp(44px,5vw,82px) 0 0}
+header h1{font-size:clamp(38px,5.55vw,92px);line-height:1.08;text-wrap:balance}
+header h1 em{font-size:1.08em}
+html[lang=zh-CN] header h1{font-size:clamp(26px,min(8.2vw, max(5vw, 38px)),76px);letter-spacing:-.035em}
+html[lang=zh-CN] header h1 em{font:inherit;color:var(--blue)}
+header .links{justify-content:center;max-width:none;gap:12px;margin-top:24px}
+header .pill{padding:10px 22px}
+.quote{padding:0;margin:clamp(38px,4vw,72px) auto 16px;font-size:clamp(28px,3vw,48px);text-wrap:balance}
+.quote:before{content:'';display:block;width:52px;height:2px;background:var(--blue);margin:0 auto 30px}
+.quote br{display:none}
+.finding{max-width:78ch;margin-bottom:24px}
+@media(max-width:700px){header .wrap{padding:36px 0 0}header h1{font-size:clamp(32px,8.5vw,48px)}header .links{gap:6px}header .pill{padding:8px 11px;font-size:15px}header h1+div{font-size:16px}.quote br{display:block}.quote{font-size:clamp(22px,5.7vw,32px)}.finding{font-size:17px}}
+
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
 :lang(zh-CN) :is(h1,h2,h3,.quote){letter-spacing:0;line-height:1.25}
@@ -81,17 +96,17 @@ html[lang=zh-CN] p{line-height:1.8}
 @media(max-width:700px){nav{gap:10px}nav a[href="#method"]{display:none}nav a:first-child{font-size:14px}}
 </style></head><body id="home">
 <nav><a href="#home"><svg width="33" height="28" viewBox="0 0 33 28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 23C15 23 11 5 30 5M1 16C11 16 10 1 22 1"/><circle cx="30" cy="5" r="2"/></svg>Precise Control</a><a href="#method">Method</a><a href="#results">Results</a><a id="language" href="zh.html" lang="zh-CN">中文</a></nav>
-<header><video id="hero" muted loop playsinline preload="auto" poster="assets/figs/white.jpg" src="assets/video/white.mp4"></video>
-<div class="wrap"><h1><em>Precise control</em><br>empowers<br>foundation models<br>for robotics</h1><div style="margin:1em 0;color:var(--dim)">Jindou Jia &ensp; Tuo An &ensp; &ldquo;&hellip;&rdquo; &ensp; Jianfei Yang</div>
-<p>Skydive plans a route. How does the choice of controller change what a simulated Panda arm can do?</p>
+<header><div class="wrap">
+<h1><em>Precise Control</em> Empowers<br>Foundation Models for Robotics</h1><div style="margin:1em 0;color:var(--dim)">Jindou Jia &ensp; Tuo An &ensp; &ldquo;&hellip;&rdquo; &ensp; Jianfei Yang</div>
+
 
 <div class="links"><a class="pill" href="#results">Explore results</a><a class="pill" href="#citation">BibTeX</a><a class="pill" href="https://github.com/JIAjindou/panda-control-analysis/tree/codex/payload-route">Code · Private ↗</a></div></div>
-<div class="strip"><button id="play" aria-label="Pause replay">Ⅱ</button></div></header>
+</header>
 <main class="wrap">
-<div class="quote">Does low-level control accuracy<br>affect <span>how foundation models plan?</span></div>
+<div class="quote">Does low-level control accuracy <br>affect <span>how foundation models plan?</span></div>
 <figure id="showcase">
 <p class="finding">After refining trajectory planning and control, we found that the arm could carry a load at 3× motion speed and track closely under a sideways push. With extra time to react, Skydive also rerouted the arm around a rising gate.</p>
-<div class="wallMeta"><strong>Zero-shot · No task-specific training</strong><span>1×</span><button id="wallToggle" aria-label="Pause highlights">Ⅱ</button></div>
+<div class="wallMeta"><strong>Zero-shot · No task-specific training</strong><span>1× playback</span><button id="wallToggle" aria-label="Pause highlights">Ⅱ</button></div>
 <div class="mosaic"><video id="wall" muted playsinline loop preload="metadata" poster="assets/figs/wall.jpg" src="assets/video/wall.mp4"></video>
 <div class="tags" aria-hidden="true">
 <span>3× · PD</span><span>Gate · PD</span><span>3× · FF</span>
@@ -160,10 +175,10 @@ document.querySelector('#copyBib').onclick=async()=>{
 </script><footer><span>Precise Control · Research in progress</span><a href="#home">Back to top</a></footer></main>
 <script src="assets/data.js"></script>
 <script>
-const el=id=>document.getElementById(id), hero=el('hero'),root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el=id=>document.getElementById(id),root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const token=k=>getComputedStyle(root).getPropertyValue('--'+k).trim();
 const names={PD:'PD',FF:'PD + FF',CTC:'CTC',NDO:'CTC + NDO'};
-let manual=reduce,wallPaused=reduce;
+let wallPaused=reduce;
 const wall=el('wall'),toggleWall=el('wallToggle');
 function wallState(){
  toggleWall.textContent=wall.paused?'▶':'Ⅱ';
@@ -172,11 +187,8 @@ function wallState(){
 wall.onplay=wall.onpause=wallState;wallState();
 toggleWall.onclick=()=>{wallPaused=!wall.paused;if(wallPaused)wall.pause();else wall.play().catch(wallState)};
 
-function sync(){el('play').textContent=hero.paused?'▶':'Ⅱ';el('play').setAttribute('aria-label',hero.paused?'Play replay':'Pause replay')}
-hero.onplay=hero.onpause=sync;sync();
-el('play').onclick=()=>{manual=!hero.paused;if(manual)hero.pause();else hero.play().catch(sync)};
 const obs=new IntersectionObserver(entries=>entries.forEach(({target:v,isIntersecting:yes})=>{
- if(!yes)v.pause();else if(v===wall&&!wallPaused)wall.play().catch(wallState);else if(v===hero&&!manual)v.play().catch(sync);else if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src
+ if(!yes)v.pause();else if(v===wall&&!wallPaused)wall.play().catch(wallState);else if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src
 }));document.querySelectorAll('video').forEach(v=>obs.observe(v));
 function choose(id,labels,start,fn){
  const wrap=el(id);function pick(i){[...wrap.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));fn(i)}
