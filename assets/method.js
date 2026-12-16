@@ -1,4 +1,4 @@
-﻿(()=>{
+(()=>{
 const scenes=[...document.querySelectorAll('.diagram > svg')];
 const ink='var(--ink)', blue='var(--blue)',green='var(--sea)',gray='var(--dim)',bg='var(--panel)',orange='#d88636';
 const path=(d,c=ink,w=2,attr='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none" ${attr}/>`;
@@ -53,17 +53,24 @@ render(0)
 
 
 const movie=document.querySelector('#armVideo'),chart=document.querySelector('#signal');
-const line=armData.filter((_,i)=>i%5===0);
-document.querySelector('#ref').innerHTML=path('M'+line.map(d=>d[0]+','+d[1]).join('L'),blue,4,'stroke-dasharray="9 7"')+'<circle id="tip" r="9" stroke="white" stroke-width="3" fill="'+blue+'"/>';
-const start=armData.findIndex(d=>d[3]),end=armData.findLastIndex(d=>d[3]);
-const X=i=>180*i/armData.length,Y=e=>78-110*e;
-chart.innerHTML='<rect fill="#f9e5cf" x="'+X(start)+'" width="'+(X(end)-X(start))+'" height="82"/>'+path('M'+line.map((d,i)=>X(i*5)+','+Y(d[2])).join('L'),blue,1.6)+path('M0 0V82',ink,1,'id="cursor"');
+
+const X=i=>38+400*i/4000,Y=e=>118-2.2*e;
+let plot='';
+for(const n of [0,20,40]){
+ plot+=path('M38 '+Y(n)+'H438','var(--rule)',1)+'<text x="31" y="'+(Y(n)+5)+'" text-anchor="end">'+n+'</text>';
+}
+for(const t of [0,2,4,6,8])plot+='<text x="'+X(t*500)+'" y="143" text-anchor="middle">'+t+'s</text>';
+armData.forEach(({start,end,errors},k)=>{
+ const c=k?blue:'#b64417';
+ plot+='<rect x="'+X(start)+'" y="5" width="'+(X(end)-X(start))+'" height="113" fill="'+c+'" opacity=".09"/>';
+ plot+=path('M'+errors.map((e,i)=>X(i).toFixed(1)+','+Y(e).toFixed(2)).join('L'),c,2.4);
+});
+chart.innerHTML=plot+path('M0 5V118',ink,1.25,'id="cursor"');
 function measure(){
- const i=Math.min(armData.length-1,Math.round(movie.currentTime*500)),[x,y,e,force]=armData[i];
- document.querySelector('#tip').setAttribute('transform','translate('+x+' '+y+')');
+ const i=Math.min(3999,Math.round(movie.currentTime*500));
  document.querySelector('#cursor').setAttribute('transform','translate('+X(i)+' 0)');
- document.querySelector('#reading').textContent=e.toFixed(3)+' mm';
- document.querySelector('#push').style.visibility=force?'visible':'hidden'
+ document.querySelector('#pdNow').textContent=armData[0].errors[i].toFixed(3)+' mm';
+ document.querySelector('#ndoNow').textContent=armData[1].errors[i].toFixed(3)+' mm'
 }
 let onScreen=false;
 function syncArm(){if(onScreen&&!pause)movie.play().catch(()=>{});else movie.pause()}

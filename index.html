@@ -49,6 +49,17 @@ svg text,svg .value,.mono,.clip small,.block h3 small{font-size:16px}
 @media(max-width:700px){.caption,figcaption,.legend,.switch button,.dl,.pill,.num a,.timelabel,footer,nav,header .protocol{font-size:16px}
 .armPanel{grid-template-columns:1fr}.signal{padding:12px 18px;grid-template-columns:1fr 1fr;align-items:center;font-size:16px}.signal svg{grid-column:2;grid-row:1/5}.signal b{font-size:15px}.clip small{font-size:15px}svg .value{font-size:14px}}
 
+.armPanel{display:block;padding:18px 12px 4px}
+.armPanel video{width:100%;display:block}
+.runNames{display:grid;grid-template-columns:1fr 1fr;text-align:center;align-items:center;font-size:clamp(16px,1.5vw,21px)}
+.runNames>*:first-child{color:#b64417}
+.runNames>*:last-child{color:var(--blue)}
+.runNames b{font:500 clamp(15px,1.35vw,19px) M,monospace}
+.plotTitle{margin:16px 0 4px 8px;font-size:17px;color:var(--dim)}
+#signal{background:none;width:100%}
+#signal text{font-size:16px}
+@media(max-width:550px){#signal text{font-size:21px}.armPanel{padding-inline:5px}}
+
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
 :lang(zh-CN) :is(h1,h2,h3,.quote){letter-spacing:0;line-height:1.25}
@@ -67,8 +78,13 @@ html[lang=zh-CN] p{line-height:1.8}
 <section id="method"><h2><span>01</span>How it works</h2><div class="top"><p>Three steps from a camera view to a grasp. The animations illustrate the method.</p><button class="dl" id="motion">Pause diagrams</button></div>
 <div class="pair method"><div><h3><span>1</span>Observe and plan</h3><p>Skydive reads three views, initial depth-based object locations and gripper feedback. It specifies a sequence of 3D positions, segment times and grasp actions. In the moving-gate test, it starts with a shared route.</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Select waypoints above the cube and the target.</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
 <div class="pair method"><div><h3><span>2</span>Connect the waypoints</h3><p>Piecewise quintic curves minimize integrated squared jerk. When a waypoint changes, the planner keeps the current position, velocity and acceleration and solves again for the remaining path.</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Raise a future waypoint to clear a rising gate.</div></div><div hidden>min ∫ ‖ d³p / dt³ ‖² dt</div></div>
-<div class="pair method"><div><h3><span>3</span>Track at 500 Hz</h3><p>Differential inverse kinematics maps the path to seven joints. We compare proportional–derivative control (PD), velocity feedforward (FF), computed torque control (CTC), and CTC with a nonlinear disturbance observer (NDO).</p></div><div class="diagram"><div class="armPanel"><div class="robot"><video id="armVideo" muted loop playsinline preload="auto" src="assets/video/arm.mp4"></video><svg id="ref" viewBox="0 0 720 720" aria-hidden="true"></svg></div>
-<div class="signal"><strong>CTC + NDO</strong><span>Tool error</span><b id="reading">0.000 mm</b><svg viewBox="0 0 180 82" aria-hidden="true" id="signal"></svg><span id="push">10 N</span></div></div><div class="legend">The blue line marks the reference path. The shaded interval shows when the 10 N force acts.</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
+<div class="pair method"><div><h3><span>3</span>Track at 500 Hz</h3><p>Differential inverse kinematics maps the path to seven joints. We compare proportional–derivative control (PD), velocity feedforward (FF), computed torque control (CTC), and CTC with a nonlinear disturbance observer (NDO).</p></div><div class="diagram"><div class="armPanel">
+<div class="runNames"><strong>PD</strong><strong>CTC + NDO</strong></div>
+<video id="armVideo" muted loop playsinline preload="auto" src="assets/video/pair.mp4"></video>
+<div class="runNames"><b id="pdNow"></b><b id="ndoNow"></b></div>
+<div class="plotTitle">Tool position error · mm</div>
+<svg id="signal" viewBox="0 0 460 150" aria-hidden="true"></svg>
+</div><div class="legend">Both arms follow the same fixed route with a 1 kg payload. Shading marks the 10 N push for each run. During the push, tracking RMSE is 29.48 mm for PD and 0.129 mm for CTC + NDO.</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
 <section id="results"><h2><span>02</span>Results</h2>
 <p>We separate fixed-route controller tests from trials in which Skydive operated the simulator. All results are preliminary.</p>
 <div class="num">

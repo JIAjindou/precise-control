@@ -49,6 +49,17 @@ svg text,svg .value,.mono,.clip small,.block h3 small{font-size:16px}
 @media(max-width:700px){.caption,figcaption,.legend,.switch button,.dl,.pill,.num a,.timelabel,footer,nav,header .protocol{font-size:16px}
 .armPanel{grid-template-columns:1fr}.signal{padding:12px 18px;grid-template-columns:1fr 1fr;align-items:center;font-size:16px}.signal svg{grid-column:2;grid-row:1/5}.signal b{font-size:15px}.clip small{font-size:15px}svg .value{font-size:14px}}
 
+.armPanel{display:block;padding:18px 12px 4px}
+.armPanel video{width:100%;display:block}
+.runNames{display:grid;grid-template-columns:1fr 1fr;text-align:center;align-items:center;font-size:clamp(16px,1.5vw,21px)}
+.runNames>*:first-child{color:#b64417}
+.runNames>*:last-child{color:var(--blue)}
+.runNames b{font:500 clamp(15px,1.35vw,19px) M,monospace}
+.plotTitle{margin:16px 0 4px 8px;font-size:17px;color:var(--dim)}
+#signal{background:none;width:100%}
+#signal text{font-size:16px}
+@media(max-width:550px){#signal text{font-size:21px}.armPanel{padding-inline:5px}}
+
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
 :lang(zh-CN) :is(h1,h2,h3,.quote){letter-spacing:0;line-height:1.25}
@@ -67,8 +78,13 @@ html[lang=zh-CN] p{line-height:1.8}
 <section id="method"><h2><span>01</span>实验方法</h2><div class="top"><p>从相机观测到机械臂抓取，下面用三段示意动画说明实验流程。</p><button class="dl" id="motion">暂停动画</button></div>
 <div class="pair method"><div><h3><span>1</span>观察与规划</h3><p>Skydive 读取三个视角的图像、由深度估算的物体初始位置和夹爪反馈，给出三维路径点、各段时长及抓取动作。动态挡板实验使用相同的初始路径。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">先定位方块和目标，再依次指定抓取、抬升和放置的位置。</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
 <div class="pair method"><div><h3><span>2</span>连接路径点</h3><p>使用分段五次多项式，最小化加加速度的平方积分。修改路径点时，规划器保持当前位置、速度和加速度连续，重新求解剩余轨迹。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">挡板升起时，抬高尚未到达的路径点，重新规划后半段轨迹。</div></div><div hidden>min ∫ ‖ d³p / dt³ ‖² dt</div></div>
-<div class="pair method"><div><h3><span>3</span>以 500 Hz 跟踪轨迹</h3><p>通过微分逆运动学将轨迹映射到七个关节。对比比例微分控制（PD）、带速度前馈的 PD（FF）、计算力矩控制（CTC）和加入非线性扰动观测器的 CTC（NDO）。</p></div><div class="diagram"><div class="armPanel"><div class="robot"><video id="armVideo" muted loop playsinline preload="auto" src="assets/video/arm.mp4"></video><svg id="ref" viewBox="0 0 720 720" aria-hidden="true"></svg></div>
-<div class="signal"><strong>CTC + NDO</strong><span>末端跟踪误差</span><b id="reading">0.000 mm</b><svg viewBox="0 0 180 82" aria-hidden="true" id="signal"></svg><span id="push">10 N</span></div></div><div class="legend">蓝线标出参考轨迹，误差曲线中的阴影表示施加 10 牛外力的时段。</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
+<div class="pair method"><div><h3><span>3</span>以 500 Hz 跟踪轨迹</h3><p>通过微分逆运动学将轨迹映射到七个关节。对比比例微分控制（PD）、带速度前馈的 PD（FF）、计算力矩控制（CTC）和加入非线性扰动观测器的 CTC（NDO）。</p></div><div class="diagram"><div class="armPanel">
+<div class="runNames"><strong>PD</strong><strong>CTC + NDO</strong></div>
+<video id="armVideo" muted loop playsinline preload="auto" src="assets/video/pair.mp4"></video>
+<div class="runNames"><b id="pdNow"></b><b id="ndoNow"></b></div>
+<div class="plotTitle">末端位置误差 · 毫米</div>
+<svg id="signal" viewBox="0 0 460 150" aria-hidden="true"></svg>
+</div><div class="legend">两台机械臂沿同一路径搬运 1 千克重物。两种颜色的阴影分别标出各自受到 10 牛侧向力的时段。受力期间，PD 的跟踪均方根误差为 29.48 毫米，CTC + NDO 为 0.129 毫米。</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
 <section id="results"><h2><span>02</span>结果</h2>
 <p>固定路径测试与 Skydive 自主操作实验分开呈现。以下均为初步结果。</p>
 <div class="num">
