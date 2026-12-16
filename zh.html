@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SuperServo: 精准控制可以提升机器人基础模型的执行能力</title>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SuperServo: 精准控制如何赋能机器人基础模型？</title>
 <meta name="description" content="在 Panda 机械臂仿真中研究底层控制对速度、精度、抗扰和在线重规划的影响。">
 <style>
 @font-face{font-family:T;src:url(assets/fonts/inter-tight-latin-wght-normal.woff2);font-weight:100 900}
@@ -316,11 +316,11 @@ html[lang=zh-CN] p{line-height:1.8}
 </style></head><body id="home">
 <nav><a href="#home"><svg width="33" height="28" viewBox="0 0 33 28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 23C15 23 11 5 30 5M1 16C11 16 10 1 22 1"/><circle cx="30" cy="5" r="2"/></svg>SuperServo</a><a href="#method">方法</a><a href="#results">结果</a><a id="language" href="index.html" lang="en">EN</a></nav>
 <header><div class="wrap">
-<h1>Super<span>Servo</span>: <strong class="subtitle">精准控制可以提升机器人基础模型的执行能力</strong></h1>
+<h1>Super<span>Servo</span>: <strong class="subtitle">精准控制如何赋能机器人基础模型？</strong></h1>
 <div class="byline"><div><a href="https://jiajindou.github.io/">Jindou Jia<sup>*†</sup></a><a href="https://morpheus-an.github.io/">Tuo An<sup>*</sup></a><a href="https://kuangjizuo.com">Kuangji Zuo<sup>*</sup></a><a href="https://zhuoyuanyu.com/">Zhuoyuan Yu<sup>*</sup></a></div><div><a href="https://lorenzo-0-0.github.io/">Jingliang Li</a><a href="https://blyu413.github.io/">Bofan Lyu</a><a href="https://b1ue-jay.github.io/homepage/">Jiaqi Bai</a><a href="https://scholar.google.com/citations?user=xrXqa8AAAAAJ">Jiahua Dong</a><a href="https://marsyang.site/">Jianfei Yang<sup>†</sup></a></div><p><sup>*</sup> 共同第一作者 &emsp; <sup>†</sup> 通讯作者</p></div>
 
 
-<div class="links"><a class="pill" href="SuperServo.pdf?v=a5771b7" download="SuperServo.pdf"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>技术报告 (PDF)</a><a class="pill" href="#results">查看结果</a><a class="pill" href="#citation">BibTeX</a><span class="pill codeSoon">代码 · 即将开放</span></div>
+<div class="links"><a class="pill" href="SuperServo.pdf?v=how-control" download="SuperServo.pdf"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>技术报告 (PDF)</a><a class="pill" href="#results">查看结果</a><a class="pill" href="#citation">BibTeX</a><span class="pill codeSoon">代码 · 即将开放</span></div>
 <figure id="showcase">
 <div class="wallTitle"><strong>零样本</strong><div class="qualities">高速<i aria-hidden="true">✦</i>精准<i aria-hidden="true">✦</i>动态适应<i aria-hidden="true">✦</i>抗干扰</div><div class="wallControls"><small>1× 原速播放</small></div></div>
 <div class="wall4"><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-fast.jpg" src="assets/video/wall-fast.mp4"></video><b>快速操作</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/belt-side.jpg" src="assets/video/belt-side.mp4"></video><b>传送带抓取</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/eggs-route.jpg" src="assets/video/eggs-wall.mp4"></video><b>双臂装盒</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-gate.jpg" src="assets/video/wall-gate.mp4"></video><b>动态避障</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-pin.jpg" src="assets/video/wall-pin.mp4"></video><b>八边形销插装</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-load.jpg" src="assets/video/wall-load.mp4"></video><b>抗干扰</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/tubes-insert.jpg" src="assets/video/tubes-insert.mp4"></video><b>试管插入</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/stacked-bridge.jpg" src="assets/video/stacked-bridge.mp4"></video><b>双层桥墩搭建</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/narrow-pens.jpg" src="assets/video/narrow-pens.mp4"></video><b>窄口笔筒</b></div></div>
@@ -370,7 +370,7 @@ html[lang=zh-CN] p{line-height:1.8}
 </section>
 <section id="citation"><h2><span>04</span>引用</h2>
 <div class="figure"><pre id="bib">@misc{jia2026superservo,
-  title = {{SuperServo}: Precise Control Can Empower Foundation Models for Robotics},
+  title = {{SuperServo}: How Can Precise Control Empower Foundation Models for Robotics?},
   author = {Jia, Jindou and An, Tuo and Zuo, Kuangji and Yu, Zhuoyuan and Li, Jingliang and Lyu, Bofan and Bai, Jiaqi and Dong, Jiahua and Yang, Jianfei},
   year = {2026},
   howpublished = {Technical report},
