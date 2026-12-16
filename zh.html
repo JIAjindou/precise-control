@@ -183,6 +183,19 @@ header .byline p{max-width:none;text-wrap:balance;width:100%;font-size:16px;colo
 .findingPair{display:grid;grid-template-columns: minmax(190px,24%) 1fr;align-items:center;gap:26px;border-left:3px solid var(--blue);padding:12px 0 12px 22px;margin:18px 0 26px;font-size:18px;line-height:1.58}
 .findingPair strong{font-size:clamp(22px,2vw,28px);line-height:1.25;color:var(--blue)}
 @media(max-width:740px){.findingPair{grid-template-columns:1fr;gap:8px;padding:6px 0 6px 14px;font-size:17px}}
+.num b{text-wrap:balance;overflow-wrap:break-word}.num a{min-width:0}
+
+.num a{position:relative;border:1px solid #dce5f2;border-radius:16px;padding:17px 21px 23px;transition:border-color .25s,transform .25s,box-shadow .25s;background:white}
+.num svg{width:100%;display:block;margin:0 auto 16px;max-height:112px}
+.num a:is(:hover,:focus-visible){border-color:#89adfa;transform:translateY(-3px);box-shadow:0 7px 24px #2059c414}
+.num a:after{content:"↗";position:absolute;right:18px;top:12px;color:#8196b5;font-size:18px}
+.num a:is(:hover,:focus-visible):after{color:var(--blue)}
+.num b{font-size:clamp(21px,1.85vw,27px);font-weight:600}
+.num strong{font-size:16px}
+.num .traveler{visibility:hidden}
+@media(max-width:700px){.num a{padding:16px 10px}.num a:after{font-size:14px;right:8px;top:4px}.num svg{margin-bottom:10px}.num b{font-size:18px}.num strong{font-size:14px}}
+@media(max-width:360px){.num{grid-template-columns:1fr}.num svg{max-height:72px}}
+@media(prefers-reduced-motion:reduce){.num a{transition:none}.num a:is(:hover,:focus-visible){transform:none}}
 
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
@@ -200,15 +213,15 @@ html[lang=zh-CN] p{line-height:1.8}
 <main class="wrap">
 <div class="quote">底层控制精度对<br><span>上层大模型规划</span>有影响吗？</div>
 <figure id="showcase">
-<p class="finding">我们提出 <strong>SuperServo</strong>。Skydive 规划路径，环境变化时在线修改。SuperServo 精确跟踪轨迹，补偿外力干扰。</p>
+<p class="finding">我们提出 <strong>SuperServo</strong>。Skydive 规划路径，并随环境变化在线调整。SuperServo 精确跟踪轨迹，补偿突发扰动。</p>
 <div class="wallMeta"><strong>零样本</strong><span>1× 原速播放</span><button id="wallToggle" aria-label="暂停视频墙">Ⅱ</button></div>
 <div class="wall4"><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-fast.jpg" src="assets/video/wall-fast.mp4"></video><b>快速操作</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-gate.jpg" src="assets/video/wall-gate.mp4"></video><b>动态避障</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-load.jpg" src="assets/video/wall-load.mp4"></video><b>抗干扰</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-egg.jpg" src="assets/video/egg-continuous.mp4"></video><b>双臂装盒</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-socket.jpg" src="assets/video/wall-socket.mp4"></video><b>精密入槽</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-bridge.jpg" src="assets/video/wall-bridge.mp4"></video><b>搭桥</b></div></div>
 <figcaption>六段演示均使用 SuperServo。精密入槽使用已知初始坐标。避障实验的仿真时钟为实时的 0.08 倍，按仿真时间原速回放。</figcaption>
 </figure>
 <section id="method"><h2><span>01</span>实验方法</h2><div class="top"><p>Skydive 决定机械臂去哪里，控制器每秒更新 500 次关节力矩。</p><button class="dl" id="motion">暂停动画</button></div>
-<div class="pair method"><div><h3><span>1</span>规划三维路径点</h3><p>Skydive 借助 RGB-D 图像中的深度信息感知物体的三维位置，一次规划从抓取到放置的完整路径点序列。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">先定位方块和目标，再依次指定抓取、抬升和放置的位置。</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
-<div class="pair method"><div><h3><span>2</span>规划平滑轨迹</h3><p>五次多项式将带时间的路径点连成光滑轨迹。挡板升起时，Skydive 可以在机械臂运动中修改后续路径点。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">挡板升起时，抬高尚未到达的路径点，重新规划后半段轨迹。</div></div><div hidden>min ∫ ‖ d³p / dt³ ‖² dt</div></div>
-<div class="method tracking"><div><h3><span>3</span>精准跟踪运动</h3><p>SuperServo 将基于完整机械臂动力学模型的计算力矩控制（CTC）与非线性扰动观测器（NDO）结合，以 500 Hz 跟踪轨迹并补偿外部扰动。</p></div><div class="diagram"><div class="armPanel"><div class="armReplay">
+<div class="pair method"><div><h3><span>1</span>规划三维路径点</h3><p>Skydive 利用 RGB-D 图像中的深度信息定位物体，为整个任务规划一系列三维路径点，并指定到达各点的时间。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">每个路径点都包含三维位置和到达该点所需的时间。</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
+<div class="pair method"><div><h3><span>2</span>规划平滑轨迹</h3><p>五次多项式将路径点连接成光滑轨迹。环境发生变化时，Skydive 可以在机器人运动中调整后续路径点。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">调整后续路径点，让机器人在运动中避开动态障碍物。</div></div><div hidden>min ∫ ‖ d³p / dt³ ‖² dt</div></div>
+<div class="method tracking"><div><h3><span>3</span>精准跟踪运动</h3><p>SuperServo 将计算力矩控制（CTC）与非线性扰动观测器（NDO）结合，利用机器人动力学模型，以 500 Hz 跟踪轨迹并补偿扰动。</p></div><div class="diagram"><div class="armPanel"><div class="armReplay">
 <div class="runNames"><strong>PD</strong><strong>SuperServo</strong></div>
 <video id="armVideo" muted loop playsinline preload="auto" src="assets/video/pair.mp4"></video>
 <div class="runNames"><b id="pdNow"></b><b id="ndoNow"></b></div>
@@ -217,17 +230,17 @@ html[lang=zh-CN] p{line-height:1.8}
 <div class="plotTitle" style="color:var(--blue);font-weight:600">SuperServo · 纵轴放大 50 倍 · 毫米</div>
 <svg id="zoom" viewBox="0 0 460 150" aria-hidden="true"></svg>
 </div></div><div class="legend">两台机械臂沿同一路径搬运 1 千克重物。两种颜色的阴影分别标出各自受到 10 牛侧向力的时段。受力期间，PD 的跟踪均方根误差为 29.48 毫米，SuperServo 为 0.129 毫米。</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
-<section id="results"><h2><span>02</span>结果</h2><p class="wide">固定路径实验只更换控制器。在线实验中，Skydive 还可以调整路径。</p>
-<h3 class="groupTitle"><span>1</span>规划方式</h3><dl class="controllers planning"><div><dt>方向键控制（JOG）</dt><dd>Skydive 点按或长按方向键移动机械臂，并控制夹爪开合。底层使用 PD，一次长按可以跨越多帧。</dd></div><div><dt>长时域规划</dt><dd>模型一次提交完整的三维路径点序列，机械臂运动时可在线修改后续路径点。</dd></div></dl><h3 class="groupTitle"><span>2</span>底层控制器</h3><p class="wide">仿真中对比四种控制器。早期逐点点击实验仅使用前三种，由模型直接点击目标位置。</p>
+<section id="results"><h2><span>02</span>结果</h2>
+<h3 class="groupTitle"><span>1</span>规划方式</h3><dl class="controllers planning"><div><dt>方向键控制（JOG）</dt><dd>Skydive 点按或长按方向键移动机械臂，并控制夹爪开合。底层使用 PD，一次长按可以跨越多帧。</dd></div><div><dt>长时域规划</dt><dd>模型一次提交完整的三维路径点序列，机械臂运动时可在线修改后续路径点。</dd></div></dl><h3 class="groupTitle"><span>2</span>底层控制器</h3><p class="wide">多项式轨迹规划器为下列控制器提供所需的期望速度和加速度信号。</p>
 <dl class="controllers"><div><dt>PD</dt><dd>比例微分控制根据位置误差和关节速度调节力矩。</dd></div><div><dt>PD + FF</dt><dd>在 PD 基础上加入期望关节速度前馈。</dd></div><div><dt>CTC</dt><dd>计算力矩控制结合机械臂动力学模型和期望加速度计算关节力矩。</dd></div><div><dt>SuperServo</dt><dd>在 CTC 基础上加入扰动观测器，估计并补偿未建模的力矩。</dd></div></dl>
 
 <h3 class="groupTitle"><span>3</span>结果概览</h3>
-<div class="num"><a href="#speed"><strong>时间效率</strong><b>规划耗时占主导</b></a>
-<a href="#gate"><strong>适应性</strong><b>避障取决于时机</b></a>
-<a href="#precision"><strong>精度</strong><b>精准放置</b></a>
-<a href="#load"><strong>鲁棒性</strong><b>负载下稳定跟踪</b></a>
-<a href="#smooth"><strong>轨迹平滑度</strong><b>已测量加加速度</b></a>
-<a href="#cost"><strong>模型推理成本</strong><b>成本待测</b></a>
+<div class="num"><a href="#speed"><svg aria-hidden="true" viewBox="0 0 300 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M31 36h54" stroke="#a6b6cd" stroke-width="1.8" /><path d="M15 51h50" stroke="#a6b6cd" stroke-width="1.8" /><path d="M36 66h47" stroke="#a6b6cd" stroke-width="1.8" /><path d="M98 50H267" stroke="#dce6f6" stroke-width="3" /><g class="dashMove"><path d="M173 31l21 19 -21 19" stroke="#b2cdfc" stroke-width="5" /><path d="M194 31l21 19 -21 19" stroke="#719dfb" stroke-width="5" /><path d="M215 31l21 19 -21 19" stroke="#2662ef" stroke-width="5" /></g><path d="M268 27v46" stroke="#138987" stroke-width="2.4" /><circle cx="268" cy="50" r="4" fill="#138987" /></svg><strong>时间效率</strong><b>更快执行</b></a>
+<a href="#gate"><svg aria-hidden="true" viewBox="0 0 300 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 72H279" stroke="#a6b6cd" stroke-width="1.7" stroke-dasharray="4 6"/><g class="rise"><rect x="137" y="44" width="26" height="40" rx="4" fill="#ffecda" stroke="#ea8a47" stroke-width="2"/></g><path d="M21 72C86 72 88 16 150 16S214 72 279 72" stroke="#c8d9ff" stroke-width="3" /><path d="M21 72C86 72 88 16 150 16S214 72 279 72" stroke="#2662ef" stroke-width="3" class="trace" pathLength="1"/><circle cx="0" cy="0" r="5" fill="#154fd3" class="traveler" stroke="white" stroke-width="1.6"/><circle cx="21" cy="72" r="4" fill="#2662ef" /><circle cx="279" cy="72" r="5" fill="#138987" /></svg><strong>适应性</strong><b>动态避障</b></a>
+<a href="#precision"><svg aria-hidden="true" viewBox="0 0 300 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M72 38H228M150 10V91" stroke="#a6b6cd" stroke-width="1.2" stroke-dasharray="3 5"/><path d="M108 49v30h84V49M110 50h23v25h34V50h23" stroke="#138987" stroke-width="2.2" /><g class="seat"><rect x="137" y="46" width="26" height="26" rx="3" fill="#e0ebff" stroke="#2662ef" stroke-width="2.5"/><path d="M144 59h12m-6 -6v12" stroke="#2662ef" stroke-width="1.6" /></g><path d="M72 59h39m78 0h39" stroke="#a6b6cd" stroke-width="1.5" /></svg><strong>精度</strong><b>精确操作</b></a>
+<a href="#load"><svg aria-hidden="true" viewBox="0 0 300 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18 59H283" stroke="#a6b6cd" stroke-width="1.6" stroke-dasharray="4 5"/><g class="push"><path d="M87 10v25m-7 -8 7 8 7 -8" stroke="#ea8a47" stroke-width="3" /></g><path d="M18 59H78C88 59 89 87 105 87S126 41 145 47S163 68 181 63S193 56 213 59H282" stroke="#c8d9ff" stroke-width="3" /><path d="M18 59H78C88 59 89 87 105 87S126 41 145 47S163 68 181 63S193 56 213 59H282" stroke="#2662ef" stroke-width="3" class="trace" pathLength="1"/><circle cx="0" cy="0" r="5" fill="#154fd3" class="traveler" stroke="white" stroke-width="1.6"/><circle cx="282" cy="59" r="4" fill="#138987" /></svg><strong>鲁棒性</strong><b>扰动抑制</b></a>
+<a href="#smooth"><svg aria-hidden="true" viewBox="0 0 300 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18 75H72V22H148V74H225V25H281" stroke="#a6b6cd" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M18 75C49 75 50 22 89 22S123 74 168 74S228 25 281 25" stroke="#c8d9ff" stroke-width="3" /><path d="M18 75C49 75 50 22 89 22S123 74 168 74S228 25 281 25" stroke="#2662ef" stroke-width="3" class="trace" pathLength="1"/><circle cx="0" cy="0" r="5" fill="#154fd3" class="traveler" stroke="white" stroke-width="1.6"/><circle cx="18" cy="75" r="4" fill="#138987" /><circle cx="89" cy="22" r="4" fill="#138987" /><circle cx="168" cy="74" r="4" fill="#138987" /><circle cx="281" cy="25" r="4" fill="#138987" /></svg><strong>轨迹平滑度</strong><b>运动更连贯</b></a>
+<a href="#cost"><svg aria-hidden="true" viewBox="0 0 300 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="30" width="38" height="38" rx="10" fill="#eff4ff" stroke="#2662ef" stroke-width="2"/><path d="M26 41l20 8 -20 8v-16l10 8 -10 8" stroke="#81a4ed" stroke-width="1.4" /><circle cx="26" cy="41" r="3" fill="#2662ef" /><circle cx="26" cy="57" r="3" fill="#2662ef" /><circle cx="36" cy="49" r="3" fill="#2662ef" /><circle cx="46" cy="49" r="3" fill="#2662ef" /><path d="M56 49C109 49 97 24 143 24S193 73 237 73Q262 73 277 49" stroke="#c8d9ff" stroke-width="3" /><path d="M56 49C109 49 97 24 143 24S193 73 237 73Q262 73 277 49" stroke="#2662ef" stroke-width="3" class="trace" pathLength="1"/><circle cx="0" cy="0" r="5" fill="#154fd3" class="traveler" stroke="white" stroke-width="1.6"/><circle cx="91" cy="43" r="3.7" fill="#2662ef" /><circle cx="143" cy="24" r="3.7" fill="#2662ef" /><circle cx="190" cy="48" r="3.7" fill="#2662ef" /><circle cx="237" cy="73" r="3.7" fill="#2662ef" /><circle cx="277" cy="49" r="3.7" fill="#2662ef" /><g class="rings"><circle cx="143" cy="24" r="10" fill="none" stroke="#138987" stroke-width="1.6"/><circle cx="277" cy="49" r="10" fill="none" stroke="#138987" stroke-width="1.6"/></g></svg><strong>模型推理成本</strong><b>少量大模型介入</b></a>
 </div>
 <article class="block" id="speed"><h3><span>01</span>时间效率<small>Time Efficiency</small></h3><div class="findingPair"><strong>耗时减少约 75%</strong><div>给定准确初始坐标，SuperServo 快速规划组入槽用时 19.85 秒，方向键组平均 78.58 秒。两组均达到 1 毫米精度要求。</div></div>
 <div class="timeRun"><div><p>规划占总用时的四分之三。四次完成的搬运中，Skydive 平均用 25.92 秒规划，机械臂用 8.51 秒执行。</p>
@@ -276,6 +289,36 @@ document.querySelector('#copyBib').onclick=async()=>{
 <script src="assets/data.js"></script>
 <script>
 const el=id=>document.getElementById(id),root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){
+ const tiles=document.querySelectorAll('.num a');
+ const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(!e.isIntersecting)return;
+  reveal.unobserve(e.target);runTile(e.target,Number(e.target.dataset.delay));
+ }),{threshold:.25});
+ function runTile(tile,delay=0){
+  if(tile.stopMotion)tile.stopMotion();
+  const trace=tile.querySelector('.trace'),ball=tile.querySelector('.traveler');
+  const length=trace?.getTotalLength();
+  const motion=tile.querySelector('.dashMove,.rise,.seat,.push,.rings');
+  const start=performance.now()+delay;
+  let id;
+  const clear=()=>{cancelAnimationFrame(id);if(trace){trace.style.strokeDasharray='';ball.style.visibility='hidden'}if(motion)motion.removeAttribute('transform')};
+  tile.stopMotion=clear;
+  function frame(now){
+   const u=Math.max(0,Math.min(1,(now-start)/1900)),q=u*u*(3-2*u);
+   if(trace){trace.style.strokeDasharray=q+' 2';let p=trace.getPointAtLength(q*length);ball.style.visibility='visible';ball.setAttribute('transform','translate('+p.x+' '+p.y+')')}
+   if(motion){
+    const k=motion.getAttribute('class');
+    const dy=k==='rise'?30*Math.max(0,1-3*u):k==='seat'?-32*(1-q):k==='push'?-9*Math.sin(2*Math.PI*u):k==='rings'?5*Math.sin(2*Math.PI*u):0;
+    if(k==='rings')motion.style.opacity=.25+.75*Math.pow(Math.cos(2*Math.PI*u),2);
+    motion.setAttribute('transform','translate('+(k==='dashMove'?-110*(1-q):0)+' '+(k==='rings'?0:dy)+')');
+   }
+   if(u<1)id=requestAnimationFrame(frame);else clear()
+  }
+  id=requestAnimationFrame(frame)
+ }
+ tiles.forEach((tile,i)=>{tile.dataset.delay=i*105;reveal.observe(tile);tile.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')runTile(tile)});tile.addEventListener('focus',()=>runTile(tile))})
+}
 const token=k=>getComputedStyle(root).getPropertyValue('--'+k).trim();
 const names={PD:'PD',FF:'PD + FF',CTC:'CTC',NDO:'SuperServo'};
 let wallPaused=reduce;
