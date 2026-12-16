@@ -88,6 +88,10 @@ header .pill{padding:10px 22px}
 .quote br{display:none}
 .finding{max-width:78ch;margin-bottom:24px}
 @media(max-width:700px){header .wrap{padding:36px 0 0}header h1{font-size:clamp(32px,8.5vw,48px)}header .links{gap:6px}header .pill{padding:8px 11px;font-size:15px}header h1+div{font-size:16px}.quote br{display:block}.quote{font-size:clamp(22px,5.7vw,32px)}.finding{font-size:17px}}
+.labels,.vacant{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-top:8px}
+.labels{font:600 clamp(13px,1.6vw,19px) S,sans-serif}
+.vacant i{aspect-ratio:3/2;border:1px solid #edf0f5;border-radius:10px;background:#fafbfd}
+.mosaic video{border-radius:0}
 
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
@@ -107,12 +111,10 @@ html[lang=zh-CN] p{line-height:1.8}
 <figure id="showcase">
 <p class="finding">After refining trajectory planning and control, we found that the arm could carry a load at 3× motion speed and track closely under a sideways push. With extra time to react, Skydive also rerouted the arm around a rising gate.</p>
 <div class="wallMeta"><strong>Zero-shot · No task-specific training</strong><span>1× playback</span><button id="wallToggle" aria-label="Pause highlights">Ⅱ</button></div>
-<div class="mosaic"><video id="wall" muted playsinline loop preload="metadata" poster="assets/figs/wall.jpg" src="assets/video/wall.mp4"></video>
-<div class="tags" aria-hidden="true">
-<span>3× · PD</span><span>Gate · PD</span><span>3× · FF</span>
-<span>Gate · FF</span><span>Block mass 1 kg · 10 N</span><span>Gate · CTC</span>
-<span>3× · CTC</span><span>Gate · NDO</span><span>3× · NDO</span></div></div>
-<figcaption>Four successful 3× transports in the corners. Four successful gate edits along the edges, recorded at 0.08× real time and replayed at simulation speed. The center compares PD and CTC + NDO on a fixed route.</figcaption>
+<div class="mosaic"><video id="wall" muted playsinline loop preload="metadata" poster="assets/figs/highlights.jpg" src="assets/video/highlights.mp4"></video>
+<div class="labels"><span>3× transport</span><span>Gate avoidance</span><span>10 N push</span></div></div>
+<div class="vacant" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<figcaption>All three runs use CTC + NDO. The gate trial runs at 0.08× real time and plays back at simulation speed. The 1 kg lift follows a fixed route.</figcaption>
 </figure>
 <section id="method"><h2><span>01</span>How it works</h2><div class="top"><p>Three steps from a camera view to a grasp. The animations illustrate the method.</p><button class="dl" id="motion">Pause diagrams</button></div>
 <div class="pair method"><div><h3><span>1</span>Observe and plan</h3><p>Skydive reads three views, initial depth-based object locations and gripper feedback. It specifies a sequence of 3D positions, segment times and grasp actions. In the moving-gate test, it starts with a shared route.</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Select waypoints above the cube and the target.</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>

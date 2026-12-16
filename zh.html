@@ -88,6 +88,10 @@ header .pill{padding:10px 22px}
 .quote br{display:none}
 .finding{max-width:78ch;margin-bottom:24px}
 @media(max-width:700px){header .wrap{padding:36px 0 0}header h1{font-size:clamp(32px,8.5vw,48px)}header .links{gap:6px}header .pill{padding:8px 11px;font-size:15px}header h1+div{font-size:16px}.quote br{display:block}.quote{font-size:clamp(22px,5.7vw,32px)}.finding{font-size:17px}}
+.labels,.vacant{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-top:8px}
+.labels{font:600 clamp(13px,1.6vw,19px) S,sans-serif}
+.vacant i{aspect-ratio:3/2;border:1px solid #edf0f5;border-radius:10px;background:#fafbfd}
+.mosaic video{border-radius:0}
 
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
@@ -107,12 +111,10 @@ html[lang=zh-CN] p{line-height:1.8}
 <figure id="showcase">
 <p class="finding">改进底层轨迹规划与控制后，我们发现，机械臂能以 3 倍速搬运重物，也能在侧向推力下精准跟踪轨迹。留出更多反应时间后，Skydive 还能在运动中修改路径，避开升起的挡板。</p>
 <div class="wallMeta"><strong>零样本 · 无任务专项训练</strong><span>原速回放</span><button id="wallToggle" aria-label="暂停视频墙">Ⅱ</button></div>
-<div class="mosaic"><video id="wall" muted playsinline loop preload="metadata" poster="assets/figs/wall.jpg" src="assets/video/wall.mp4"></video>
-<div class="tags" aria-hidden="true">
-<span>3× · PD</span><span>避障 · PD</span><span>3× · FF</span>
-<span>避障 · FF</span><span>木块质量 1 kg · 外力 10 N</span><span>避障 · CTC</span>
-<span>3× · CTC</span><span>避障 · NDO</span><span>3× · NDO</span></div></div>
-<figcaption>四角为 3 倍速搬运，四边为动态避障，中央为 1 千克负载下的抗扰对比。避障实验使用 0.08 倍实时的仿真时钟，按仿真时间原速回放。</figcaption>
+<div class="mosaic"><video id="wall" muted playsinline loop preload="metadata" poster="assets/figs/highlights.jpg" src="assets/video/highlights.mp4"></video>
+<div class="labels"><span>3 倍速搬运</span><span>动态避障</span><span>10 牛抗扰</span></div></div>
+<div class="vacant" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<figcaption>三段演示均使用 CTC + NDO。避障实验使用 0.08 倍实时的仿真时钟，按仿真时间原速回放。1 千克负载的抗扰测试采用固定路径。</figcaption>
 </figure>
 <section id="method"><h2><span>01</span>实验方法</h2><div class="top"><p>从相机观测到机械臂抓取，下面用三段示意动画说明实验流程。</p><button class="dl" id="motion">暂停动画</button></div>
 <div class="pair method"><div><h3><span>1</span>观察与规划</h3><p>Skydive 读取三个视角的图像、由深度估算的物体初始位置和夹爪反馈，给出三维路径点、各段时长及抓取动作。动态挡板实验使用相同的初始路径。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">先定位方块和目标，再依次指定抓取、抬升和放置的位置。</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
