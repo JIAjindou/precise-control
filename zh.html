@@ -156,6 +156,8 @@ html[lang=zh-CN] header .subtitle{letter-spacing:0;line-height:1.4}
 @media(max-width:700px){.num{gap:18px 12px}.num b{font-size:20px}.num strong{display:block;line-height:1.25}}
 #showcase figcaption+figcaption{margin-top:5px}
 .wall4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 14px;text-align:center}
+@media(min-width:951px){.wall4{display:flex;flex-wrap:wrap;justify-content:center}.wall4>div{width:calc((100% - 42px)/4)}}
+@media(max-width:950px){.wall4>div:last-child{grid-column:1/-1;width:calc(50% - 7px);justify-self:center}}
 .wall4 video{display:block;width:100%;aspect-ratio:3/2;border-radius:10px;margin:0 0 10px}
 .wall4 b{display:block;font-size:clamp(16px,1.3vw,18px);line-height:1.3}
 #egg{margin-top:42px}
@@ -215,8 +217,8 @@ html[lang=zh-CN] p{line-height:1.8}
 <figure id="showcase">
 <p class="finding">我们提出 <strong>SuperServo</strong>。Skydive 规划路径，并随环境变化在线调整。SuperServo 精确跟踪轨迹，补偿突发扰动。</p>
 <div class="wallMeta"><strong>零样本</strong><span>1× 原速播放</span><button id="wallToggle" aria-label="暂停视频墙">Ⅱ</button></div>
-<div class="wall4"><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-fast.jpg" src="assets/video/wall-fast.mp4"></video><b>快速操作</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-gate.jpg" src="assets/video/wall-gate.mp4"></video><b>动态避障</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-load.jpg" src="assets/video/wall-load.mp4"></video><b>抗干扰</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-egg.jpg" src="assets/video/egg-continuous.mp4"></video><b>双臂装盒</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-socket.jpg" src="assets/video/wall-socket.mp4"></video><b>精密入槽</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-bridge.jpg" src="assets/video/wall-bridge.mp4"></video><b>搭桥</b></div></div>
-<figcaption>六段演示均使用 SuperServo。精密入槽使用已知初始坐标。避障实验的仿真时钟为实时的 0.08 倍，按仿真时间原速回放。</figcaption>
+<div class="wall4"><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-fast.jpg" src="assets/video/wall-fast.mp4"></video><b>快速操作</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-gate.jpg" src="assets/video/wall-gate.mp4"></video><b>动态避障</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-load.jpg" src="assets/video/wall-load.mp4"></video><b>抗干扰</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-egg.jpg" src="assets/video/egg-continuous.mp4"></video><b>双臂装盒</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-socket.jpg" src="assets/video/wall-socket.mp4"></video><b>精密入槽</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-bridge.jpg" src="assets/video/wall-bridge.mp4"></video><b>搭桥</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-tube.jpg" src="assets/video/wall-tube.mp4"></video><b>试管操作</b></div></div>
+<figcaption>七段演示均使用 SuperServo。精密入槽使用已知初始坐标。避障实验的仿真时钟为实时的 0.08 倍，按仿真时间原速回放。</figcaption>
 </figure>
 <section id="method"><h2><span>01</span>实验方法</h2><div class="top"><p>Skydive 决定机械臂去哪里，控制器每秒更新 500 次关节力矩。</p><button class="dl" id="motion">暂停动画</button></div>
 <div class="pair method"><div><h3><span>1</span>规划三维路径点</h3><p>Skydive 利用 RGB-D 图像中的深度信息定位物体，为整个任务规划一系列三维路径点，并指定到达各点的时间。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">每个路径点都包含三维位置和到达该点所需的时间。</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
