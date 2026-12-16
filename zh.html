@@ -175,13 +175,15 @@ html[lang=zh-CN] p{line-height:1.8}
 <div class="wallMeta"><strong>零样本</strong><span>1× 原速播放</span><button id="wallToggle" aria-label="暂停视频墙">Ⅱ</button></div>
 <div class="mosaic"><video id="wall" muted playsinline loop preload="metadata" poster="assets/figs/highlights.jpg" src="assets/video/highlights.mp4"></video>
 <div class="labels"><span>快速操作</span><span>动态避障</span><span>抗干扰</span></div></div>
-<div class="vacant" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<figcaption>三段演示均使用 SuperServo。避障实验使用 0.08 倍实时的仿真时钟，按仿真时间原速回放。1 千克负载的抗扰测试采用固定路径。</figcaption>
+<div class="mosaic" style="margin-top:18px"><video id="wallNext" muted playsinline loop preload="metadata" poster="assets/figs/placement.jpg" src="assets/video/placement.mp4"></video>
+<div class="labels"><span>精密放置 · 共享路径</span><span>精密放置 · 独立规划</span><span>偏心负载搬运</span></div></div>
+<div class="vacant" aria-hidden="true"><i></i><i></i><i></i></div>
+<figcaption>六段演示均使用 SuperServo。避障实验使用 0.08 倍实时的仿真时钟，按仿真时间原速回放。1 千克负载采用固定路径。两次精密放置均使用精确初始坐标。右下角为 0.5 千克偏心负载受到 10 牛侧向力的搬运实验。每段结束后保留末帧，等待同行视频循环。</figcaption>
 </figure>
 <section id="method"><h2><span>01</span>实验方法</h2><div class="top"><p>从相机观测到机械臂抓取，下面用三段示意动画说明实验流程。</p><button class="dl" id="motion">暂停动画</button></div>
-<div class="pair method"><div><h3><span>1</span>观察与规划</h3><p>Skydive 借助 RGB-D 图像中的深度信息感知物体的三维位置，一次规划从抓取到放置的完整路径点序列。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">先定位方块和目标，再依次指定抓取、抬升和放置的位置。</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
-<div class="pair method"><div><h3><span>2</span>连接路径点</h3><p>我们用闭式五次多项式将带时间戳的路径点连接成平滑轨迹，遇到移动障碍物时在线重规划剩余轨迹，让机械臂不停顿地绕行。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">挡板升起时，抬高尚未到达的路径点，重新规划后半段轨迹。</div></div><div hidden>min ∫ ‖ d³p / dt³ ‖² dt</div></div>
-<div class="method tracking"><div><h3><span>3</span>以 500 Hz 跟踪轨迹</h3><p>SuperServo 将基于完整机械臂动力学模型的计算力矩控制（CTC）与非线性扰动观测器（NDO）结合，以 500 Hz 跟踪轨迹并补偿外部扰动。</p></div><div class="diagram"><div class="armPanel"><div class="armReplay">
+<div class="pair method"><div><h3><span>1</span>规划三维路径点</h3><p>Skydive 借助 RGB-D 图像中的深度信息感知物体的三维位置，一次规划从抓取到放置的完整路径点序列。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">先定位方块和目标，再依次指定抓取、抬升和放置的位置。</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
+<div class="pair method"><div><h3><span>2</span>规划平滑轨迹</h3><p>我们用闭式五次多项式将带时间戳的路径点连接成平滑轨迹，遇到移动障碍物时在线重规划剩余轨迹，让机械臂不停顿地绕行。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">挡板升起时，抬高尚未到达的路径点，重新规划后半段轨迹。</div></div><div hidden>min ∫ ‖ d³p / dt³ ‖² dt</div></div>
+<div class="method tracking"><div><h3><span>3</span>精准跟踪运动</h3><p>SuperServo 将基于完整机械臂动力学模型的计算力矩控制（CTC）与非线性扰动观测器（NDO）结合，以 500 Hz 跟踪轨迹并补偿外部扰动。</p></div><div class="diagram"><div class="armPanel"><div class="armReplay">
 <div class="runNames"><strong>PD</strong><strong>SuperServo</strong></div>
 <video id="armVideo" muted loop playsinline preload="auto" src="assets/video/pair.mp4"></video>
 <div class="runNames"><b id="pdNow"></b><b id="ndoNow"></b></div>
@@ -252,16 +254,16 @@ const el=id=>document.getElementById(id),root=document.documentElement,reduce=ma
 const token=k=>getComputedStyle(root).getPropertyValue('--'+k).trim();
 const names={PD:'PD',FF:'PD + FF',CTC:'CTC',NDO:'SuperServo'};
 let wallPaused=reduce;
-const wall=el('wall'),toggleWall=el('wallToggle');
+const wall=el('wall'),gallery=[wall,el('wallNext')],toggleWall=el('wallToggle');
 function wallState(){
- toggleWall.textContent=wall.paused?'▶':'Ⅱ';
- toggleWall.setAttribute('aria-label',wall.paused?'播放视频墙':'暂停视频墙')
+ toggleWall.textContent=wallPaused?'▶':'Ⅱ';
+ toggleWall.setAttribute('aria-label',wallPaused?'播放视频墙':'暂停视频墙')
 }
-wall.onplay=wall.onpause=wallState;wallState();
-toggleWall.onclick=()=>{wallPaused=!wall.paused;if(wallPaused)wall.pause();else wall.play().catch(wallState)};
+wallState();
+toggleWall.onclick=()=>{wallPaused=!wallPaused;gallery.forEach(v=>wallPaused?v.pause():v.play().catch(wallState));wallState()};
 
 const obs=new IntersectionObserver(entries=>entries.forEach(({target:v,isIntersecting:yes})=>{
- if(!yes)v.pause();else if(v===wall&&!wallPaused)wall.play().catch(wallState);else if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src
+ if(!yes)v.pause();else if(gallery.includes(v)&&!wallPaused)v.play().catch(wallState);else if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src
 }));document.querySelectorAll('video').forEach(v=>obs.observe(v));
 function choose(id,labels,start,fn){
  const wrap=el(id);function pick(i){[...wrap.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));fn(i)}
