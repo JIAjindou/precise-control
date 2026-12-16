@@ -56,9 +56,9 @@ svg text,svg .value,.mono,.clip small,.block h3 small{font-size:16px}
 .runNames>*:last-child{color:var(--blue)}
 .runNames b{font:500 clamp(15px,1.35vw,19px) M,monospace}
 .plotTitle{margin:16px 0 4px 8px;font-size:17px;color:var(--dim)}
-#signal{background:none;width:100%}
-#signal text{font-size:16px}
-@media(max-width:550px){#signal text{font-size:21px}.armPanel{padding-inline:5px}}
+.armPanel svg{background:none;width:100%}
+.armPanel svg text{font-size:16px}
+@media(max-width:550px){.armPanel svg text{font-size:21px}.armPanel{padding-inline:5px}}
 
 .quote{padding-bottom:24px}
 #showcase{margin:0 auto clamp(60px,7vw,105px)}
@@ -103,8 +103,8 @@ html[lang=zh-CN] header .subtitle{letter-spacing:0;line-height:1.4}
 .quote{font-family:system-ui,sans-serif;font-style:normal;font-weight:550;font-size:clamp(23px,2.45vw,39px);line-height:1.25;letter-spacing:-.025em}
 #showcase .finding{text-align:center;text-wrap:balance;max-width:66ch}
 @media(max-width:700px){.quote br{display:none}html[lang=zh-CN] .quote br{display:block}}
-.method h3{display:flex;align-items:center;gap:18px;font-size:clamp(28px,2.65vw,40px)}
-.method h3 span{font:600 clamp(46px,4.8vw,70px)/1 T,sans-serif;letter-spacing:-.04em;margin:0}
+.method h3{display:flex;align-items:center;gap:12px;font-size:clamp(28px,2.65vw,40px)}
+.method h3 span{font:inherit;font-weight:600;letter-spacing:-.04em;margin:0}
 .timeRun figure{width:100%;margin-top:26px}
 .timeRun p{max-width:none}
 .wallMeta{flex-direction:row;gap:16px}
@@ -135,14 +135,16 @@ html[lang=zh-CN] p{line-height:1.8}
 <figcaption>三段演示均使用 SuperServo。避障实验使用 0.08 倍实时的仿真时钟，按仿真时间原速回放。1 千克负载的抗扰测试采用固定路径。</figcaption>
 </figure>
 <section id="method"><h2><span>01</span>实验方法</h2><div class="top"><p>从相机观测到机械臂抓取，下面用三段示意动画说明实验流程。</p><button class="dl" id="motion">暂停动画</button></div>
-<div class="pair method"><div><h3><span>1</span>观察与规划</h3><p>Skydive 一次规划从抓取到放置的长时域三维路径点序列，取代逐次发送的末端控制指令。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">先定位方块和目标，再依次指定抓取、抬升和放置的位置。</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
-<div class="pair method"><div><h3><span>2</span>连接路径点</h3><p>我们用闭式五次多项式连接带时间戳的路径点，为控制器提供随时间平滑变化的期望位置、速度和加速度。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">挡板升起时，抬高尚未到达的路径点，重新规划后半段轨迹。</div></div><div hidden>min ∫ ‖ d³p / dt³ ‖² dt</div></div>
+<div class="pair method"><div><h3><span>1</span>观察与规划</h3><p>Skydive 借助 RGB-D 图像中的深度信息感知物体的三维位置，一次规划从抓取到放置的完整路径点序列。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">先定位方块和目标，再依次指定抓取、抬升和放置的位置。</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
+<div class="pair method"><div><h3><span>2</span>连接路径点</h3><p>我们用闭式五次多项式将带时间戳的路径点连接成平滑轨迹，遇到移动障碍物时在线重规划剩余轨迹，让机械臂不停顿地绕行。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">挡板升起时，抬高尚未到达的路径点，重新规划后半段轨迹。</div></div><div hidden>min ∫ ‖ d³p / dt³ ‖² dt</div></div>
 <div class="pair method"><div><h3><span>3</span>以 500 Hz 跟踪轨迹</h3><p>SuperServo 将基于完整机械臂动力学模型的计算力矩控制（CTC）与非线性扰动观测器（NDO）结合，以 500 Hz 跟踪轨迹并补偿外部扰动。</p></div><div class="diagram"><div class="armPanel"><div class="massLabel">木块质量 1 kg · 外力 10 N</div>
 <div class="runNames"><strong>PD</strong><strong>SuperServo</strong></div>
 <video id="armVideo" muted loop playsinline preload="auto" src="assets/video/pair.mp4"></video>
 <div class="runNames"><b id="pdNow"></b><b id="ndoNow"></b></div>
 <div class="plotTitle">末端位置误差 · 毫米</div>
 <svg id="signal" viewBox="0 0 460 150" aria-hidden="true"></svg>
+<div class="plotTitle" style="color:var(--blue);font-weight:600">SuperServo · 纵轴放大 50 倍 · 毫米</div>
+<svg id="zoom" viewBox="0 0 460 150" aria-hidden="true"></svg>
 </div><div class="legend">两台机械臂沿同一路径搬运 1 千克重物。两种颜色的阴影分别标出各自受到 10 牛侧向力的时段。受力期间，PD 的跟踪均方根误差为 29.48 毫米，SuperServo 为 0.129 毫米。</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
 <section id="results"><h2><span>02</span>结果</h2>
 <p>固定路径测试与 Skydive 自主操作实验分开呈现。以下均为初步结果。</p>
@@ -247,4 +249,4 @@ new ResizeObserver(()=>Object.values(redraw).forEach(f=>f())).observe(el('result
 </script>
 
 
-<script src="assets/arm.js"></script><script src="assets/method.js"></script></body></html>
+<script src="assets/arm.js"></script><script src="assets/method.js?v=zoom1"></script></body></html>

@@ -56,9 +56,9 @@ svg text,svg .value,.mono,.clip small,.block h3 small{font-size:16px}
 .runNames>*:last-child{color:var(--blue)}
 .runNames b{font:500 clamp(15px,1.35vw,19px) M,monospace}
 .plotTitle{margin:16px 0 4px 8px;font-size:17px;color:var(--dim)}
-#signal{background:none;width:100%}
-#signal text{font-size:16px}
-@media(max-width:550px){#signal text{font-size:21px}.armPanel{padding-inline:5px}}
+.armPanel svg{background:none;width:100%}
+.armPanel svg text{font-size:16px}
+@media(max-width:550px){.armPanel svg text{font-size:21px}.armPanel{padding-inline:5px}}
 
 .quote{padding-bottom:24px}
 #showcase{margin:0 auto clamp(60px,7vw,105px)}
@@ -103,8 +103,8 @@ html[lang=zh-CN] header .subtitle{letter-spacing:0;line-height:1.4}
 .quote{font-family:system-ui,sans-serif;font-style:normal;font-weight:550;font-size:clamp(23px,2.45vw,39px);line-height:1.25;letter-spacing:-.025em}
 #showcase .finding{text-align:center;text-wrap:balance;max-width:66ch}
 @media(max-width:700px){.quote br{display:none}html[lang=zh-CN] .quote br{display:block}}
-.method h3{display:flex;align-items:center;gap:18px;font-size:clamp(28px,2.65vw,40px)}
-.method h3 span{font:600 clamp(46px,4.8vw,70px)/1 T,sans-serif;letter-spacing:-.04em;margin:0}
+.method h3{display:flex;align-items:center;gap:12px;font-size:clamp(28px,2.65vw,40px)}
+.method h3 span{font:inherit;font-weight:600;letter-spacing:-.04em;margin:0}
 .timeRun figure{width:100%;margin-top:26px}
 .timeRun p{max-width:none}
 .wallMeta{flex-direction:row;gap:16px}
@@ -135,14 +135,16 @@ html[lang=zh-CN] p{line-height:1.8}
 <figcaption>All three runs use SuperServo. The gate trial runs at 0.08× real time and plays back at simulation speed. The 1 kg lift follows a fixed route.</figcaption>
 </figure>
 <section id="method"><h2><span>01</span>How it works</h2><div class="top"><p>Three steps from a camera view to a grasp. The animations illustrate the method.</p><button class="dl" id="motion">Pause diagrams</button></div>
-<div class="pair method"><div><h3><span>1</span>Observe and plan</h3><p>Skydive replaces step-by-step end-effector commands with a long-horizon plan of 3D waypoints from grasp to release.</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Select waypoints above the cube and the target.</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
-<div class="pair method"><div><h3><span>2</span>Connect the waypoints</h3><p>We connect timed waypoints with closed-form quintic segments to give the controller smooth position, velocity and acceleration references at every instant.</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Raise a future waypoint to clear a rising gate.</div></div><div hidden>min ∫ ‖ d³p / dt³ ‖² dt</div></div>
+<div class="pair method"><div><h3><span>1</span>Observe and plan</h3><p>Skydive uses depth estimates from RGB-D views to locate objects in 3D and plan a sequence of waypoints from grasp to release.</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Select waypoints above the cube and the target.</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
+<div class="pair method"><div><h3><span>2</span>Connect the waypoints</h3><p>Closed-form quintic polynomials connect timed waypoints smoothly, and when an obstacle moves, the planner updates the remaining trajectory so the arm can avoid it without stopping.</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Raise a future waypoint to clear a rising gate.</div></div><div hidden>min ∫ ‖ d³p / dt³ ‖² dt</div></div>
 <div class="pair method"><div><h3><span>3</span>Track at 500 Hz</h3><p>SuperServo combines computed torque control (CTC) based on the full robot dynamics model with a nonlinear disturbance observer (NDO) to track the trajectory and reject external forces at 500 Hz.</p></div><div class="diagram"><div class="armPanel"><div class="massLabel">Block mass 1 kg · 10 N</div>
 <div class="runNames"><strong>PD</strong><strong>SuperServo</strong></div>
 <video id="armVideo" muted loop playsinline preload="auto" src="assets/video/pair.mp4"></video>
 <div class="runNames"><b id="pdNow"></b><b id="ndoNow"></b></div>
 <div class="plotTitle">Tool position error · mm</div>
 <svg id="signal" viewBox="0 0 460 150" aria-hidden="true"></svg>
+<div class="plotTitle" style="color:var(--blue);font-weight:600">SuperServo · 50× vertical zoom · mm</div>
+<svg id="zoom" viewBox="0 0 460 150" aria-hidden="true"></svg>
 </div><div class="legend">Both arms follow the same fixed route with a 1 kg payload. Shading marks the 10 N push for each run. During the push, tracking RMSE is 29.48 mm for PD and 0.129 mm for SuperServo.</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
 <section id="results"><h2><span>02</span>Results</h2>
 <p>We separate fixed-route controller tests from trials in which Skydive operated the simulator. All results are preliminary.</p>
@@ -247,4 +249,4 @@ new ResizeObserver(()=>Object.values(redraw).forEach(f=>f())).observe(el('result
 </script>
 
 
-<script src="assets/arm.js"></script><script src="assets/method.js"></script></body></html>
+<script src="assets/arm.js"></script><script src="assets/method.js?v=zoom1"></script></body></html>

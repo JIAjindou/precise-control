@@ -54,21 +54,28 @@ render(0)
 
 const movie=document.querySelector('#armVideo'),chart=document.querySelector('#signal');
 
-const X=i=>38+400*i/4000,Y=e=>118-2.2*e;
+const X=i=>50+388*i/4000;
+function drawError(target,scale){
+const Y=e=>118-110*e/scale;
 let plot='';
-for(const n of [0,20,40]){
- plot+=path('M38 '+Y(n)+'H438','var(--rule)',1)+'<text x="31" y="'+(Y(n)+5)+'" text-anchor="end">'+n+'</text>';
+for(const n of [0,scale/2,scale]){
+ plot+=path('M50 '+Y(n)+'H438','var(--rule)',1)+'<text x="42" y="'+(Y(n)+5)+'" text-anchor="end">'+n+'</text>';
 }
 for(const t of [0,2,4,6,8])plot+='<text x="'+X(t*500)+'" y="143" text-anchor="middle">'+t+'s</text>';
 armData.forEach(({start,end,errors},k)=>{
+ if(scale===1&&!k)return;
  const c=k?blue:'#b64417';
  plot+='<rect x="'+X(start)+'" y="5" width="'+(X(end)-X(start))+'" height="113" fill="'+c+'" opacity=".09"/>';
  plot+=path('M'+errors.map((e,i)=>X(i).toFixed(1)+','+Y(e).toFixed(2)).join('L'),c,2.4);
 });
-chart.innerHTML=plot+path('M0 5V118',ink,1.25,'id="cursor"');
+target.innerHTML=plot+path('M0 8V118',ink,1.25,'class="timeCursor"');
+}
+drawError(chart,50);
+drawError(document.querySelector('#zoom'),1);
+const cursors=document.querySelectorAll('.timeCursor');
 function measure(){
  const i=Math.min(3999,Math.round(movie.currentTime*500));
- document.querySelector('#cursor').setAttribute('transform','translate('+X(i)+' 0)');
+ cursors.forEach(c=>c.setAttribute('transform','translate('+X(i)+' 0)'));
  document.querySelector('#pdNow').textContent=armData[0].errors[i].toFixed(3)+' mm';
  document.querySelector('#ndoNow').textContent=armData[1].errors[i].toFixed(3)+' mm'
 }
