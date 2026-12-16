@@ -167,6 +167,13 @@ html[lang=zh-CN] header .subtitle{letter-spacing:0;line-height:1.4}
 .eggRow:last-child{--fill:var(--blue);color:var(--blue);font-weight:700}
 @media(max-width:950px){.wall4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}}
 @media(max-width:730px){.eggGrid{display:block}.wall4{column-gap:7px}.wall4 b{font-size:15px}}
+.byline{margin:24px auto 20px;text-align:center}
+.byline div{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 20px}
+.byline a{font-size:clamp(17px,1.7vw,21px);color:var(--ink);line-height:1.65;white-space:nowrap;text-decoration:none}
+.byline a:hover,.byline a:focus-visible{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.byline sup{color:var(--blue);font-size:.73em;line-height:0}
+header .byline p{max-width:none;text-wrap:balance;width:100%;font-size:16px;color:var(--dim);margin:9px auto 0;line-height:1.6}
+@media(max-width:650px){.byline div{gap:0 13px}header .byline p{font-size:14px}}
 
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
@@ -176,7 +183,7 @@ html[lang=zh-CN] p{line-height:1.8}
 </style></head><body id="home">
 <nav><a href="#home"><svg width="33" height="28" viewBox="0 0 33 28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 23C15 23 11 5 30 5M1 16C11 16 10 1 22 1"/><circle cx="30" cy="5" r="2"/></svg>SuperServo</a><a href="#method">Method</a><a href="#results">Results</a><a id="language" href="zh.html" lang="zh-CN">中文</a></nav>
 <header><div class="wrap">
-<h1>Super<span>Servo</span>: <strong class="subtitle">Precise Control Can Empower Foundation Models for Robotics</strong></h1><div style="margin:1em 0;color:var(--dim)">Jindou Jia &ensp; Tuo An &ensp; &ldquo;&hellip;&rdquo; &ensp; Jianfei Yang</div>
+<h1>Super<span>Servo</span>: <strong class="subtitle">Precise Control Can Empower Foundation Models for Robotics</strong></h1><div class="byline"><div><a href="https://jiajindou.github.io/">Jindou Jia<sup>*†</sup></a><a href="https://morpheus-an.github.io/">Tuo An<sup>*</sup></a><a href="https://kuangjizuo.com">Kuangji Zuo<sup>*</sup></a><a href="https://zhuoyuanyu.com/">Zhuoyuan Yu<sup>*</sup></a></div><div><a href="https://lorenzo-0-0.github.io/">Jingliang Li</a><a href="https://blyu413.github.io/">Bofan Lyu</a><a href="https://b1ue-jay.github.io/homepage/">Jiaqi Bai</a><a href="https://scholar.google.com/citations?user=xrXqa8AAAAAJ">Jiahua Dong</a><a href="https://marsyang.site/">Jianfei Yang<sup>†</sup></a></div><p><sup>*</sup> Equal contribution &emsp; <sup>†</sup> Corresponding authors</p></div>
 
 
 <div class="links"><a class="pill" href="#results">Explore results</a><a class="pill" href="#citation">BibTeX</a><a class="pill" href="https://github.com/JIAjindou/panda-control-analysis/tree/codex/payload-route">Code · Private ↗</a></div></div>
@@ -186,8 +193,8 @@ html[lang=zh-CN] p{line-height:1.8}
 <figure id="showcase">
 <p class="finding">We introduce <strong>SuperServo</strong>. Skydive plans a route and revises it as the scene changes. SuperServo tracks the motion and compensates for unexpected forces.</p>
 <div class="wallMeta"><strong>Zero-shot</strong><span>Playback 1×</span><button id="wallToggle" aria-label="Pause highlights">Ⅱ</button></div>
-<div class="wall4"><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-fast.jpg" src="assets/video/wall-fast.mp4"></video><b>Fast Manipulation</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-gate.jpg" src="assets/video/wall-gate.mp4"></video><b>Dynamic Obstacle Avoidance</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-load.jpg" src="assets/video/wall-load.mp4"></video><b>Disturbance Rejection</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-egg.jpg" src="assets/video/wall-egg.mp4"></video><b>Dual-arm Egg Packing</b></div></div>
-<figcaption>All four demos use SuperServo. Egg packing is shown in excerpts. The gate trial runs at 0.08× real time and plays back at simulation speed.</figcaption>
+<div class="wall4"><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-fast.jpg" src="assets/video/wall-fast.mp4"></video><b>Fast Manipulation</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-gate.jpg" src="assets/video/wall-gate.mp4"></video><b>Dynamic Obstacle Avoidance</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-load.jpg" src="assets/video/wall-load.mp4"></video><b>Disturbance Rejection</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-egg.jpg" src="assets/video/egg-continuous.mp4"></video><b>Dual-arm Egg Packing</b></div></div>
+<figcaption>All four demos use SuperServo. The gate trial runs at 0.08× real time and plays back at simulation speed.</figcaption>
 </figure>
 <section id="method"><h2><span>01</span>How it works</h2><div class="top"><p>Skydive chooses where to move. The controller updates joint torques 500 times per second.</p><button class="dl" id="motion">Pause diagrams</button></div>
 <div class="pair method"><div><h3><span>1</span>Planning 3D Waypoints</h3><p>Skydive uses depth estimates from RGB-D views to locate objects in 3D and plan a sequence of waypoints from grasp to release.</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Select waypoints above the cube and the target.</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
@@ -247,7 +254,7 @@ html[lang=zh-CN] p{line-height:1.8}
 <section id="citation"><h2><span>04</span>Citation</h2>
 <div class="figure"><pre id="bib">@misc{jia2026superservo,
   title = {{SuperServo}: Precise Control Can Empower Foundation Models for Robotics},
-  author = {Jia, Jindou and An, Tuo and Yang, Jianfei},
+  author = {Jia, Jindou and An, Tuo and Zuo, Kuangji and Yu, Zhuoyuan and Li, Jingliang and Lyu, Bofan and Bai, Jiaqi and Dong, Jiahua and Yang, Jianfei},
   year = {2026},
   howpublished = {Technical report},
   url = {https://jiajindou.com/precise-control/}
