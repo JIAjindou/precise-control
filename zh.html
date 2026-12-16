@@ -110,6 +110,15 @@ html[lang=zh-CN] header .subtitle{letter-spacing:0;line-height:1.4}
 .wallMeta{flex-direction:row;gap:16px}
 .wallMeta span{padding-left:16px;border-left:1px solid var(--rule)}
 @media(max-width:700px){.method h3{font-size:26px;gap:12px}.wallMeta{gap:8px}.wallMeta span{padding-left:8px}.labels{line-height:1.15}}
+.controllers{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 40px;margin:32px 0}
+.controllers div{border-top:1px solid var(--rule);padding-top:14px}
+.controllers dt{font:600 23px T,sans-serif}
+.controllers dt:before{content:"";display:inline-block;background:var(--c1);width:12px;height:12px;border-radius:50%;margin-right:10px}
+.controllers div:nth-child(2) dt:before{background:var(--c2)}
+.controllers div:nth-child(3) dt:before{background:var(--c3)}
+.controllers div:last-child dt:before{background:var(--c4)}
+.controllers dd{margin:6px 0 0;color:var(--dim);font-size:18px;line-height:1.5}
+@media(max-width:700px){.controllers{grid-template-columns:1fr;gap:14px}.controllers dd{font-size:16px}}
 
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
@@ -147,7 +156,9 @@ html[lang=zh-CN] p{line-height:1.8}
 <svg id="zoom" viewBox="0 0 460 150" aria-hidden="true"></svg>
 </div><div class="legend">两台机械臂沿同一路径搬运 1 千克重物。两种颜色的阴影分别标出各自受到 10 牛侧向力的时段。受力期间，PD 的跟踪均方根误差为 29.48 毫米，SuperServo 为 0.129 毫米。</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
 <section id="results"><h2><span>02</span>结果</h2>
-<p>固定路径测试与 Skydive 自主操作实验分开呈现。以下均为初步结果。</p>
+<p class="wide">我们在仿真中对比四种控制器。早期逐点点击实验只测试了前三种。</p>
+<dl class="controllers"><div><dt>PD</dt><dd>比例微分控制根据位置误差和关节速度调节力矩。</dd></div><div><dt>PD + FF</dt><dd>在 PD 基础上加入期望关节速度前馈。</dd></div><div><dt>CTC</dt><dd>计算力矩控制结合机械臂动力学模型和期望加速度计算关节力矩。</dd></div><div><dt>SuperServo</dt><dd>在 CTC 基础上加入扰动观测器，估计并补偿未建模的力矩。</dd></div></dl>
+<p class="caption">固定路径测试与 Skydive 自主操作实验分开呈现。以下均为初步结果。</p>
 <div class="num">
 <a href="#speed"><strong>时间效率</strong><b>75.3%</b>快速搬运实验中规划耗时占比</a>
 <a href="#gate"><strong>适应性</strong><b>0/4 → 4/4</b>实时与 0.08 倍仿真时钟下的避障成功次数</a>

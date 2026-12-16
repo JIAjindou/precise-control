@@ -110,6 +110,15 @@ html[lang=zh-CN] header .subtitle{letter-spacing:0;line-height:1.4}
 .wallMeta{flex-direction:row;gap:16px}
 .wallMeta span{padding-left:16px;border-left:1px solid var(--rule)}
 @media(max-width:700px){.method h3{font-size:26px;gap:12px}.wallMeta{gap:8px}.wallMeta span{padding-left:8px}.labels{line-height:1.15}}
+.controllers{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 40px;margin:32px 0}
+.controllers div{border-top:1px solid var(--rule);padding-top:14px}
+.controllers dt{font:600 23px T,sans-serif}
+.controllers dt:before{content:"";display:inline-block;background:var(--c1);width:12px;height:12px;border-radius:50%;margin-right:10px}
+.controllers div:nth-child(2) dt:before{background:var(--c2)}
+.controllers div:nth-child(3) dt:before{background:var(--c3)}
+.controllers div:last-child dt:before{background:var(--c4)}
+.controllers dd{margin:6px 0 0;color:var(--dim);font-size:18px;line-height:1.5}
+@media(max-width:700px){.controllers{grid-template-columns:1fr;gap:14px}.controllers dd{font-size:16px}}
 
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
@@ -147,7 +156,9 @@ html[lang=zh-CN] p{line-height:1.8}
 <svg id="zoom" viewBox="0 0 460 150" aria-hidden="true"></svg>
 </div><div class="legend">Both arms follow the same fixed route with a 1 kg payload. Shading marks the 10 N push for each run. During the push, tracking RMSE is 29.48 mm for PD and 0.129 mm for SuperServo.</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
 <section id="results"><h2><span>02</span>Results</h2>
-<p>We separate fixed-route controller tests from trials in which Skydive operated the simulator. All results are preliminary.</p>
+<p class="wide">We compare four controllers in simulation. The early point-and-click trials use only the first three.</p>
+<dl class="controllers"><div><dt>PD</dt><dd>Proportional–derivative control corrects position errors and damps joint motion.</dd></div><div><dt>PD + FF</dt><dd>Velocity feedforward gives PD the desired joint velocity as well.</dd></div><div><dt>CTC</dt><dd>Computed torque control uses the robot dynamics and desired acceleration to compute joint torques.</dd></div><div><dt>SuperServo</dt><dd>A disturbance observer estimates unmodeled torques so CTC can compensate for them.</dd></div></dl>
+<p class="caption">We separate fixed-route controller tests from trials in which Skydive operated the simulator. All results are preliminary.</p>
 <div class="num">
 <a href="#speed"><strong>Time Efficiency</strong><b>75.3%</b>of total time spent planning in fast transport trials</a>
 <a href="#gate"><strong>Adaptability</strong><b>0/4 → 4/4</b>gate crossings at real time and at 0.08× real time</a>
