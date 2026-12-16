@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>精准控制提升机器人基础模型的执行能力</title>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SuperServo · 精准控制提升机器人基础模型的执行能力</title>
 <meta name="description" content="在 Panda 机械臂仿真中研究底层控制对速度、精度、抗扰和在线重规划的影响。">
 <style>
 @font-face{font-family:T;src:url(assets/fonts/inter-tight-latin-wght-normal.woff2);font-weight:100 900}
@@ -96,6 +96,10 @@ header .pill{padding:10px 22px}
 .wallMeta strong{margin:0}.wallMeta span{border-left:1px solid var(--rule);padding-left:18px}
 #wallToggle{position:absolute;right:0;font-size:18px}
 @media(max-width:850px){.wallMeta{flex-direction:column;gap:4px;padding:0 34px;font-size:clamp(17px,4.5vw,22px)}.wallMeta span{border:0;padding:0}#wallToggle{width:30px;height:30px}}
+html header h1,html[lang=zh-CN] header h1{font:650 clamp(48px,8vw,112px)/1 T,sans-serif;letter-spacing:-.055em}
+header h1 span{color:var(--blue)}
+header h1+.subtitle{font:550 clamp(22px,2.55vw,42px)/1.22 T,sans-serif;letter-spacing:-.025em;margin:18px auto 0;text-wrap:balance}
+html[lang=zh-CN] header .subtitle{letter-spacing:0;line-height:1.4}
 
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
@@ -103,9 +107,9 @@ header .pill{padding:10px 22px}
 html[lang=zh-CN] p{line-height:1.8}
 @media(max-width:700px){nav{gap:10px}nav a[href="#method"]{display:none}nav a:first-child{font-size:14px}}
 </style></head><body id="home">
-<nav><a href="#home"><svg width="33" height="28" viewBox="0 0 33 28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 23C15 23 11 5 30 5M1 16C11 16 10 1 22 1"/><circle cx="30" cy="5" r="2"/></svg>Precise Control</a><a href="#method">方法</a><a href="#results">结果</a><a id="language" href="index.html" lang="en">EN</a></nav>
+<nav><a href="#home"><svg width="33" height="28" viewBox="0 0 33 28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 23C15 23 11 5 30 5M1 16C11 16 10 1 22 1"/><circle cx="30" cy="5" r="2"/></svg>SuperServo</a><a href="#method">方法</a><a href="#results">结果</a><a id="language" href="index.html" lang="en">EN</a></nav>
 <header><div class="wrap">
-<h1><em>精准控制</em>提升<br>机器人基础模型的执行能力</h1><div style="margin:1em 0;color:var(--dim)">Jindou Jia &ensp; Tuo An &ensp; &ldquo;&hellip;&rdquo; &ensp; Jianfei Yang</div>
+<h1>Super<span>Servo</span></h1><div class="subtitle">精准控制提升机器人基础模型的执行能力</div><div style="margin:1em 0;color:var(--dim)">Jindou Jia &ensp; Tuo An &ensp; &ldquo;&hellip;&rdquo; &ensp; Jianfei Yang</div>
 
 
 <div class="links"><a class="pill" href="#results">查看结果</a><a class="pill" href="#citation">BibTeX</a><a class="pill" href="https://github.com/JIAjindou/panda-control-analysis/tree/codex/payload-route">代码 · 私有 ↗</a></div></div>
@@ -164,11 +168,12 @@ html[lang=zh-CN] p{line-height:1.8}
 <details><summary>实验范围与局限</summary><p>机械臂使用仿真关节状态和接触反馈，界面提供挡板初始高度。实验尚未验证结果能否推广到真机或其他基础模型。要单独评估控制器的影响，还需要在相同路径下重复测试。</p></details>
 </section>
 <section id="citation"><h2><span>04</span>引用</h2>
-<div class="figure"><pre id="bib">@misc{jia2026precise,
-  title = {Precise Control Empowers Foundation Models for Robotics},
+<div class="figure"><pre id="bib">@misc{jia2026superservo,
+  title = {{SuperServo}: Precise Control Empowers Foundation Models for Robotics},
   author = {Jia, Jindou and An, Tuo and Yang, Jianfei},
   year = {2026},
-  howpublished = {Technical report}
+  howpublished = {Technical report},
+  url = {https://jiajindou.com/precise-control/}
 }</pre>
 <button class="dl" id="copyBib">复制 BibTeX</button><a class="dl" href="precise-control.bib" download>下载 .bib</a><span id="status" role="status"></span></div></section>
 <script>
@@ -178,7 +183,7 @@ document.querySelector('#copyBib').onclick=async()=>{
  try{await navigator.clipboard.writeText(pre.textContent);status.textContent='已复制'}
  catch{const range=document.createRange();range.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(range);status.textContent='已选中，请手动复制'}
 };
-</script><footer><span>Precise Control · 研究进行中</span><a href="#home">返回顶部</a></footer></main>
+</script><footer><span>SuperServo · 研究进行中</span><a href="#home">返回顶部</a></footer></main>
 <script src="assets/data.js"></script>
 <script>
 const el=id=>document.getElementById(id),root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
