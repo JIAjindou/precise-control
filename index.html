@@ -120,6 +120,23 @@ html[lang=zh-CN] header .subtitle{letter-spacing:0;line-height:1.4}
 .controllers dd{margin:6px 0 0;color:var(--dim);font-size:18px;line-height:1.5}
 @media(max-width:700px){.controllers{grid-template-columns:1fr;gap:14px}.controllers dd{font-size:16px}}
 
+.tracking p{max-width:90ch;margin:14px 0 24px}
+.tracking .armPanel{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:0}
+.armReplay,.armPlots{min-width:0;padding:clamp(14px,2vw,28px)}
+.armPlots{border-left:1px solid var(--rule)}
+.armPlots .plotTitle{margin:0 0 6px;font-size:17px;font-weight:600;color:var(--ink)}
+.armPlots svg+.plotTitle{border-top:1px solid var(--rule);padding-top:16px;margin-top:12px}
+.armReplay .runNames{font-size:22px}
+.armReplay video{margin:10px 0}
+.armReplay .runNames b{font-size:clamp(16px,1.45vw,21px)}
+.tracking .legend{padding:16px clamp(14px,2vw,28px);line-height:1.55}
+@media(max-width:820px){
+.tracking .armPanel{grid-template-columns:1fr}
+.armPlots{border-left:0;border-top:1px solid var(--rule)}
+.armPlots .plotTitle,.armReplay .runNames{font-size:16px}
+.armReplay .runNames b{font-size:15px}
+}
+
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
 :lang(zh-CN) :is(h1,h2,h3,.quote){letter-spacing:0;line-height:1.25}
@@ -146,15 +163,15 @@ html[lang=zh-CN] p{line-height:1.8}
 <section id="method"><h2><span>01</span>How it works</h2><div class="top"><p>Three steps from a camera view to a grasp. The animations illustrate the method.</p><button class="dl" id="motion">Pause diagrams</button></div>
 <div class="pair method"><div><h3><span>1</span>Observe and plan</h3><p>Skydive uses depth estimates from RGB-D views to locate objects in 3D and plan a sequence of waypoints from grasp to release.</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Select waypoints above the cube and the target.</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
 <div class="pair method"><div><h3><span>2</span>Connect the waypoints</h3><p>Closed-form quintic polynomials connect timed waypoints smoothly, and when an obstacle moves, the planner updates the remaining trajectory so the arm can avoid it without stopping.</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">Raise a future waypoint to clear a rising gate.</div></div><div hidden>min ∫ ‖ d³p / dt³ ‖² dt</div></div>
-<div class="pair method"><div><h3><span>3</span>Track at 500 Hz</h3><p>SuperServo combines computed torque control (CTC) based on the full robot dynamics model with a nonlinear disturbance observer (NDO) to track the trajectory and reject external forces at 500 Hz.</p></div><div class="diagram"><div class="armPanel"><div class="massLabel">Block mass 1 kg · 10 N</div>
+<div class="method tracking"><div><h3><span>3</span>Track at 500 Hz</h3><p>SuperServo combines computed torque control (CTC) based on the full robot dynamics model with a nonlinear disturbance observer (NDO) to track the trajectory and reject external forces at 500 Hz.</p></div><div class="diagram"><div class="armPanel"><div class="armReplay">
 <div class="runNames"><strong>PD</strong><strong>SuperServo</strong></div>
 <video id="armVideo" muted loop playsinline preload="auto" src="assets/video/pair.mp4"></video>
 <div class="runNames"><b id="pdNow"></b><b id="ndoNow"></b></div>
-<div class="plotTitle">Tool position error · mm</div>
+</div><div class="armPlots"><div class="plotTitle">Tool position error · mm</div>
 <svg id="signal" viewBox="0 0 460 150" aria-hidden="true"></svg>
 <div class="plotTitle" style="color:var(--blue);font-weight:600">SuperServo · 50× vertical zoom · mm</div>
 <svg id="zoom" viewBox="0 0 460 150" aria-hidden="true"></svg>
-</div><div class="legend">Both arms follow the same fixed route with a 1 kg payload. Shading marks the 10 N push for each run. During the push, tracking RMSE is 29.48 mm for PD and 0.129 mm for SuperServo.</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
+</div></div><div class="legend">Both arms follow the same fixed route with a 1 kg payload. Shading marks the 10 N push for each run. During the push, tracking RMSE is 29.48 mm for PD and 0.129 mm for SuperServo.</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
 <section id="results"><h2><span>02</span>Results</h2>
 <p class="wide">We compare four controllers in simulation. The early point-and-click trials use only the first three.</p>
 <dl class="controllers"><div><dt>PD</dt><dd>Proportional–derivative control corrects position errors and damps joint motion.</dd></div><div><dt>PD + FF</dt><dd>Velocity feedforward gives PD the desired joint velocity as well.</dd></div><div><dt>CTC</dt><dd>Computed torque control uses the robot dynamics and desired acceleration to compute joint torques.</dd></div><div><dt>SuperServo</dt><dd>A disturbance observer estimates unmodeled torques so CTC can compensate for them.</dd></div></dl>

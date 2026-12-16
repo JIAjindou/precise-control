@@ -120,6 +120,23 @@ html[lang=zh-CN] header .subtitle{letter-spacing:0;line-height:1.4}
 .controllers dd{margin:6px 0 0;color:var(--dim);font-size:18px;line-height:1.5}
 @media(max-width:700px){.controllers{grid-template-columns:1fr;gap:14px}.controllers dd{font-size:16px}}
 
+.tracking p{max-width:90ch;margin:14px 0 24px}
+.tracking .armPanel{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:0}
+.armReplay,.armPlots{min-width:0;padding:clamp(14px,2vw,28px)}
+.armPlots{border-left:1px solid var(--rule)}
+.armPlots .plotTitle{margin:0 0 6px;font-size:17px;font-weight:600;color:var(--ink)}
+.armPlots svg+.plotTitle{border-top:1px solid var(--rule);padding-top:16px;margin-top:12px}
+.armReplay .runNames{font-size:22px}
+.armReplay video{margin:10px 0}
+.armReplay .runNames b{font-size:clamp(16px,1.45vw,21px)}
+.tracking .legend{padding:16px clamp(14px,2vw,28px);line-height:1.55}
+@media(max-width:820px){
+.tracking .armPanel{grid-template-columns:1fr}
+.armPlots{border-left:0;border-top:1px solid var(--rule)}
+.armPlots .plotTitle,.armReplay .runNames{font-size:16px}
+.armReplay .runNames b{font-size:15px}
+}
+
 #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 monospace;user-select:all}
 #citation .dl{margin:4px 10px 4px 0}
 :lang(zh-CN) :is(h1,h2,h3,.quote){letter-spacing:0;line-height:1.25}
@@ -146,15 +163,15 @@ html[lang=zh-CN] p{line-height:1.8}
 <section id="method"><h2><span>01</span>实验方法</h2><div class="top"><p>从相机观测到机械臂抓取，下面用三段示意动画说明实验流程。</p><button class="dl" id="motion">暂停动画</button></div>
 <div class="pair method"><div><h3><span>1</span>观察与规划</h3><p>Skydive 借助 RGB-D 图像中的深度信息感知物体的三维位置，一次规划从抓取到放置的完整路径点序列。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">先定位方块和目标，再依次指定抓取、抬升和放置的位置。</div></div><div hidden>wᵢ = (xᵢ, yᵢ, zᵢ, Δtᵢ, gripᵢ)</div></div>
 <div class="pair method"><div><h3><span>2</span>连接路径点</h3><p>我们用闭式五次多项式将带时间戳的路径点连接成平滑轨迹，遇到移动障碍物时在线重规划剩余轨迹，让机械臂不停顿地绕行。</p></div><div class="diagram"><svg viewBox="0 0 440 202" aria-hidden="true"></svg><div class="legend">挡板升起时，抬高尚未到达的路径点，重新规划后半段轨迹。</div></div><div hidden>min ∫ ‖ d³p / dt³ ‖² dt</div></div>
-<div class="pair method"><div><h3><span>3</span>以 500 Hz 跟踪轨迹</h3><p>SuperServo 将基于完整机械臂动力学模型的计算力矩控制（CTC）与非线性扰动观测器（NDO）结合，以 500 Hz 跟踪轨迹并补偿外部扰动。</p></div><div class="diagram"><div class="armPanel"><div class="massLabel">木块质量 1 kg · 外力 10 N</div>
+<div class="method tracking"><div><h3><span>3</span>以 500 Hz 跟踪轨迹</h3><p>SuperServo 将基于完整机械臂动力学模型的计算力矩控制（CTC）与非线性扰动观测器（NDO）结合，以 500 Hz 跟踪轨迹并补偿外部扰动。</p></div><div class="diagram"><div class="armPanel"><div class="armReplay">
 <div class="runNames"><strong>PD</strong><strong>SuperServo</strong></div>
 <video id="armVideo" muted loop playsinline preload="auto" src="assets/video/pair.mp4"></video>
 <div class="runNames"><b id="pdNow"></b><b id="ndoNow"></b></div>
-<div class="plotTitle">末端位置误差 · 毫米</div>
+</div><div class="armPlots"><div class="plotTitle">末端位置误差 · 毫米</div>
 <svg id="signal" viewBox="0 0 460 150" aria-hidden="true"></svg>
 <div class="plotTitle" style="color:var(--blue);font-weight:600">SuperServo · 纵轴放大 50 倍 · 毫米</div>
 <svg id="zoom" viewBox="0 0 460 150" aria-hidden="true"></svg>
-</div><div class="legend">两台机械臂沿同一路径搬运 1 千克重物。两种颜色的阴影分别标出各自受到 10 牛侧向力的时段。受力期间，PD 的跟踪均方根误差为 29.48 毫米，SuperServo 为 0.129 毫米。</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
+</div></div><div class="legend">两台机械臂沿同一路径搬运 1 千克重物。两种颜色的阴影分别标出各自受到 10 牛侧向力的时段。受力期间，PD 的跟踪均方根误差为 29.48 毫米，SuperServo 为 0.129 毫米。</div></div><div hidden>τ = τ<sub>CTC</sub> − d̂</div></div></section>
 <section id="results"><h2><span>02</span>结果</h2>
 <p class="wide">我们在仿真中对比四种控制器。早期逐点点击实验只测试了前三种。</p>
 <dl class="controllers"><div><dt>PD</dt><dd>比例微分控制根据位置误差和关节速度调节力矩。</dd></div><div><dt>PD + FF</dt><dd>在 PD 基础上加入期望关节速度前馈。</dd></div><div><dt>CTC</dt><dd>计算力矩控制结合机械臂动力学模型和期望加速度计算关节力矩。</dd></div><div><dt>SuperServo</dt><dd>在 CTC 基础上加入扰动观测器，估计并补偿未建模的力矩。</dd></div></dl>
