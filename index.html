@@ -405,7 +405,7 @@ document.querySelector('#copyBib').onclick=async()=>{
     try { sessionStorage.setItem(key,'1'); } catch {}
     const el = document.getElementById('views');
     const n = value.toLocaleString('en-US');
-    el.textContent = document.documentElement.lang.startsWith('zh') ? '??? ' + n : n + (value === 1 ? ' view' : ' views');
+    el.textContent = document.documentElement.lang.startsWith('zh') ? '\u6d4f\u89c8\u91cf ' + n : n + (value === 1 ? ' view' : ' views');
     el.hidden = false;
   } catch {}
 })();
