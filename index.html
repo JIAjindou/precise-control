@@ -313,6 +313,9 @@ header .links .pill{justify-content:center;padding:9px 3px;white-space:nowrap;ga
 :lang(zh-CN) :is(h1,h2,h3,.quote){letter-spacing:0;line-height:1.25}
 html[lang=zh-CN] p{line-height:1.8}
 @media(max-width:700px){nav{gap:10px}nav a[href="#method"]{display:none}nav a:first-child{font-size:14px}}
+footer{flex-wrap:wrap;align-items:center;gap:8px 18px}
+#views{font-size:.9em;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+@media(max-width:560px){footer>span:first-child{flex-basis:100%}}
 </style></head><body id="home">
 <nav><a href="#home"><svg width="33" height="28" viewBox="0 0 33 28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 23C15 23 11 5 30 5M1 16C11 16 10 1 22 1"/><circle cx="30" cy="5" r="2"/></svg>SuperServo</a><a href="#method">Method</a><a href="#results">Results</a><a id="language" href="zh.html" lang="zh-CN">中文</a></nav>
 <header><div class="wrap">
@@ -384,7 +387,29 @@ document.querySelector('#copyBib').onclick=async()=>{
  try{await navigator.clipboard.writeText(pre.textContent);status.textContent='Copied'}
  catch{const range=document.createRange();range.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(range);status.textContent='Selected for manual copy'}
 };
-</script><footer><span>SuperServo · Research in progress</span><a href="#home">Back to top</a></footer></main>
+</script><footer><span>SuperServo · Research in progress</span><span id="views" hidden></span><a href="#home">Back to top</a></footer>
+<script>
+(async () => {
+  const key = 'superservo-viewed';
+  const live = ['jiajindou.com','www.jiajindou.com','jiajindou.github.io'].includes(location.hostname);
+  if (!live) return;
+  let seen = false;
+  try { seen = sessionStorage.getItem(key) === '1'; } catch {}
+  try {
+    const action = seen ? 'get' : 'hit';
+    const response = await fetch('https://abacus.jasoncameron.dev/' + action + '/jiajindou-superservo/visits',
+      {cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit'});
+    if (!response.ok) return;
+    const {value} = await response.json();
+    if (!Number.isSafeInteger(value) || value < 0) return;
+    try { sessionStorage.setItem(key,'1'); } catch {}
+    const el = document.getElementById('views');
+    const n = value.toLocaleString('en-US');
+    el.textContent = document.documentElement.lang.startsWith('zh') ? '??? ' + n : n + (value === 1 ? ' view' : ' views');
+    el.hidden = false;
+  } catch {}
+})();
+</script></main>
 <script src="assets/data.js"></script>
 <script>
 const el=id=>document.getElementById(id),root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
