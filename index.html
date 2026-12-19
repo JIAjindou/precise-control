@@ -322,11 +322,12 @@ footer{flex-wrap:wrap;align-items:center;gap:8px 18px}
 #real h2{font:650 clamp(23px,2.1vw,31px)/1.18 T,sans-serif;letter-spacing:-.025em;margin:0}
 #real .rate{font-size:17px;line-height:1.4;color:#455368}
 #real .rate b{color:var(--blue);font-weight:700}
-#real .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#real .duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 #real figure{margin:0}
 #real video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#101a25}
 #real figcaption{font:560 20px/1.35 T,sans-serif;letter-spacing:-.012em;text-align:center;margin:10px 0 0;color:var(--ink)}
 #real+header .wrap{padding-top:34px}
+@media(min-width:701px) and (max-width:980px){#real .duo{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){#real{width:92%;margin-top:4px;padding:16px 0}#real .duo{grid-template-columns:1fr;gap:16px}#real .heading{justify-content:center;flex-direction:column;gap:6px;text-align:center;margin-bottom:12px}#real .rate{font-size:15px}#real figcaption{font-size:17px;margin-top:6px}#real+header .wrap{padding-top:24px}}
 
 #showcase .cubeTile video{object-fit:contain;background:#0e1926}
@@ -344,10 +345,14 @@ footer{flex-wrap:wrap;align-items:center;gap:8px 18px}
 </style></head><body id="home">
 <nav><a href="#home"><svg width="33" height="28" viewBox="0 0 33 28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 23C15 23 11 5 30 5M1 16C11 16 10 1 22 1"/><circle cx="30" cy="5" r="2"/></svg>SuperServo</a><a href="#method">Method</a><a href="#results">Results</a><a id="language" href="zh.html" lang="zh-CN">中文</a></nav>
 <section id="real" aria-labelledby="real-heading">
-<div class="heading"><h2 id="real-heading">Real-world demos</h2><div class="rate">Robot motion <b>1×</b> &nbsp;·&nbsp; Waiting <b>12×</b></div></div>
+<div class="heading"><h2 id="real-heading">Real-world demos</h2><div class="rate">Robot motion <b>1×</b> &nbsp;·&nbsp; Waiting <b>12×</b> &nbsp;·&nbsp; Cup shuffle <b>3×</b></div></div>
 <div class="duo">
-<figure><video autoplay muted loop playsinline controls preload="metadata" poster="assets/real-flower.jpg?v=en1" src="assets/real-flower.mp4?v=en1" aria-labelledby="real-flower"></video><figcaption id="real-flower">Transferring a flower</figcaption></figure>
-<figure><video autoplay muted loop playsinline controls preload="metadata" poster="assets/real-blocks.jpg?v=en1" src="assets/real-blocks.mp4?v=en1" aria-labelledby="real-blocks"></video><figcaption id="real-blocks">Stacking and returning blocks</figcaption></figure>
+<figure><video autoplay muted loop playsinline controls preload="metadata" poster="assets/real-cups.jpg?v=six1" src="assets/real-cups.mp4?v=six1" aria-labelledby="real-cups"></video><figcaption id="real-cups">Finding the hidden ball</figcaption></figure>
+<figure><video autoplay muted loop playsinline controls preload="metadata" poster="assets/real-cube.jpg?v=six1" src="assets/real-cube.mp4?v=six1" aria-labelledby="real-cube"></video><figcaption id="real-cube">Turning one cube layer</figcaption></figure>
+<figure><video autoplay muted loop playsinline controls preload="metadata" poster="assets/real-block.jpg?v=six1" src="assets/real-block.mp4?v=six1" aria-labelledby="real-block"></video><figcaption id="real-block">Block placement</figcaption></figure>
+<figure><video autoplay muted loop playsinline controls preload="metadata" poster="assets/real-tennis.jpg?v=six1" src="assets/real-tennis.mp4?v=six1" aria-labelledby="real-tennis"></video><figcaption id="real-tennis">Tennis ball placement</figcaption></figure>
+<figure><video autoplay muted loop playsinline controls preload="metadata" poster="assets/real-flower.jpg?v=six1" src="assets/real-flower.mp4?v=six1" aria-labelledby="real-flower"></video><figcaption id="real-flower">Transferring a flower</figcaption></figure>
+<figure><video autoplay muted loop playsinline controls preload="metadata" poster="assets/real-blocks.jpg?v=six1" src="assets/real-blocks.mp4?v=six1" aria-labelledby="real-blocks"></video><figcaption id="real-blocks">Stacking and returning blocks</figcaption></figure>
 </div></section>
 <header><div class="wrap">
 <h1>Super<span>Servo</span>: <strong class="subtitle">How Can Precise System 0 Empower System 2 for Robotics?</strong></h1>
