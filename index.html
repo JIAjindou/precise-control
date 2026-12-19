@@ -328,6 +328,19 @@ footer{flex-wrap:wrap;align-items:center;gap:8px 18px}
 #real figcaption{font:560 20px/1.35 T,sans-serif;letter-spacing:-.012em;text-align:center;margin:10px 0 0;color:var(--ink)}
 #real+header .wrap{padding-top:34px}
 @media(max-width:700px){#real{width:92%;margin-top:4px;padding:16px 0}#real .duo{grid-template-columns:1fr;gap:16px}#real .heading{justify-content:center;flex-direction:column;gap:6px;text-align:center;margin-bottom:12px}#real .rate{font-size:15px}#real figcaption{font-size:17px;margin-top:6px}#real+header .wrap{padding-top:24px}}
+
+#showcase .cubeTile video{object-fit:contain;background:#0e1926}
+.cubeTile a{display:block;color:inherit;text-decoration:none}
+.cubeTile a:hover b,.cubeTile a:focus-visible b{color:var(--blue);text-decoration:underline}
+#r1-cube{margin:48px auto 0;border-top:1px solid var(--rule);padding-top:32px;scroll-margin-top:80px;text-align:left}
+#r1-cube h3{font-size:clamp(24px,3vw,38px);line-height:1.2;margin:10px 0 18px}
+#r1-cube p{max-width:86ch;margin:14px 0;line-height:1.6}
+#r1-cube .cubeMeta{color:var(--blue);font:700 15px/1.5 S,sans-serif;letter-spacing:.05em}
+#r1-cube video{display:block;width:100%;height:auto;border-radius:12px;margin:22px 0 10px}
+#r1-cube .cubeNotes{font-size:16px;color:var(--dim)}
+#r1-cube blockquote{margin:24px 0;padding:18px 22px;border-left:3px solid var(--blue);background:rgba(66,121,190,.07);font-size:clamp(16px,1.35vw,19px);line-height:1.6}
+#r1-cube blockquote b{display:block;margin-bottom:6px;color:var(--blue)}
+#r1-cube a{color:var(--blue);text-underline-offset:4px}
 </style></head><body id="home">
 <nav><a href="#home"><svg width="33" height="28" viewBox="0 0 33 28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 23C15 23 11 5 30 5M1 16C11 16 10 1 22 1"/><circle cx="30" cy="5" r="2"/></svg>SuperServo</a><a href="#method">Method</a><a href="#results">Results</a><a id="language" href="zh.html" lang="zh-CN">中文</a></nav>
 <section id="real" aria-labelledby="real-heading">
@@ -344,7 +357,7 @@ footer{flex-wrap:wrap;align-items:center;gap:8px 18px}
 <div class="links"><a class="pill" href="https://arxiv.org/abs/2612.28275">arXiv</a><a class="pill" href="#results">Explore results</a><a class="pill" href="#citation">BibTeX</a><a class="pill" href="https://github.com/JIAjindou/SuperServo">Code ↗</a></div>
 <figure id="showcase">
 <div class="wallTitle"><strong>Zero-shot</strong><div class="qualities">Fast<i aria-hidden="true">✦</i>Precise<i aria-hidden="true">✦</i>Adaptive<i aria-hidden="true">✦</i>Robust</div><div class="wallControls"><small>1× playback</small></div></div>
-<div class="wall4"><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-carry164.jpg" src="assets/video/wall-carry164.mp4"></video><b>Fast Manipulation</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/belt-side.jpg" src="assets/video/belt-side.mp4"></video><b>Conveyor Picking</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/eggs-route.jpg" src="assets/video/eggs-wall.mp4"></video><b>Dual-arm Egg Packing</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-gate.jpg" src="assets/video/wall-gate.mp4"></video><b>Dynamic Obstacle Avoidance</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-pin.jpg" src="assets/video/wall-pin.mp4"></video><b>Octagonal Pin Insertion</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-load.jpg" src="assets/video/wall-load.mp4"></video><b>Disturbance Rejection</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/tubes-insert.jpg" src="assets/video/tubes-insert.mp4"></video><b>Test Tube Insertion</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/stacked-bridge.jpg" src="assets/video/stacked-bridge.mp4"></video><b>Stacked Bridge</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/narrow-pens.jpg" src="assets/video/narrow-pens.mp4"></video><b>Narrow Pen Holder</b></div></div>
+<div class="wall4"><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-carry164.jpg" src="assets/video/wall-carry164.mp4"></video><b>Fast Manipulation</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/belt-side.jpg" src="assets/video/belt-side.mp4"></video><b>Conveyor Picking</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/eggs-route.jpg" src="assets/video/eggs-wall.mp4"></video><b>Dual-arm Egg Packing</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-gate.jpg" src="assets/video/wall-gate.mp4"></video><b>Dynamic Obstacle Avoidance</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-pin.jpg" src="assets/video/wall-pin.mp4"></video><b>Octagonal Pin Insertion</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-load.jpg" src="assets/video/wall-load.mp4"></video><b>Disturbance Rejection</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/tubes-insert.jpg" src="assets/video/tubes-insert.mp4"></video><b>Test Tube Insertion</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/stacked-bridge.jpg" src="assets/video/stacked-bridge.mp4"></video><b>Stacked Bridge</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/narrow-pens.jpg" src="assets/video/narrow-pens.mp4"></video><b>Narrow Pen Holder</b></div><div class="cubeTile"><a href="#r1-cube"><video muted loop playsinline preload="metadata" poster="assets/figs/r1-cube.jpg" src="assets/video/r1-cube.mp4" aria-label="Dual-arm Cube Solve"></video><b>Dual-arm Cube Solve ↘</b></a></div></div>
 <figcaption><details><summary>About the demos</summary>During live planning, Skydive could see its path and waypoints in real time. To explore how faster models might react, we ran the gate and conveyor simulations at 0.08× and 0.25× real time. This gives Skydive more time to respond per second of robot motion. Both videos replay at 1× simulation speed. The pin demo replays a Skydive plan in layout 5 with 0.1 mm clearance per side.</details></figcaption>
 </figure>
 <div class="firstLook"><div class="keyResults"><a href="#speed"><strong>75%</strong><b>less time to finish</b><span>Socket placement vs. directional control</span></a><a href="#load"><strong>94%</strong><b>less tracking error</b><span>Same path under a 10 N push vs. CTC</span></a><a href="#cost"><strong>1 plan</strong><b>instead of 39–46 presses</b><span>Socket placement with no edits</span></a></div>
@@ -388,6 +401,17 @@ footer{flex-wrap:wrap;align-items:center;gap:8px 18px}
 </section>
 <section id="progress"><h2><span>03</span>Ongoing experiments</h2><p class="wide">In the <a href="#real">real-world demos</a>, we give Skydive instructions during the task. After the robot stacks the blocks, we ask it to put them back.</p>
 
+
+<article id="r1-cube" aria-labelledby="cube-heading">
+<div class="cubeMeta">R1 LITE  ·  SIMULATION  ·  54.01 s</div>
+<h3 id="cube-heading">Two arms solve a cube in six turns</h3>
+<p>Skydive clicked the cube in the RGB-D view and requested a lift and a scan. The arms exchanged the cube to photograph all six faces. Skydive read the unfolded view, chose <strong>R′ U′ R′ U′ R′ U′</strong> and submitted all six turns in one ROUTE. The arms returned the cube upright to within 4 mm of its starting point.</p>
+<video controls playsinline preload="metadata" poster="assets/figs/r1-cube.jpg" src="assets/video/r1-cube.mp4" aria-label="Two arms solve a cube in six turns"></video>
+<p class="cubeNotes">The left panel shows the simulator window with the submitted prompt above it. The two views on the right were added during replay. Playback includes every wait from submission to Finish trial. Physics pauses while Skydive decides.</p>
+<blockquote lang="en"><b>Skydive prompt</b>Use only R1 Lite Cube Lab. Solve from scratch as fast as possible in the fewest U/R quarter turns. Click cube top, Pick from RGB-D, Run ROUTE, then Flip &amp; inspect. Read the camera net and immediately run your shortest candidate as one ROUTE. Place and Run ROUTE to return upright to the start. Finish trial. No files, code, other apps or previous solutions.</blockquote>
+<p>Only the upper and right layers can turn. The simulator provides calibrated grasp, handover and turn motions and indexes a passive hinge after each turn. We repeated the same scramble (U R three times) after raising the interface limit from four turns to eight. Skydive received neither the scramble nor a solution. An offline search verified that six quarter turns were necessary for this example.</p>
+<a href="https://github.com/JIAjindou/SuperServo/tree/experiment/r1-lite-cube/precision/r1-cube">Code, trial log and hardware notes</a> · <a href="assets/video/r1-cube.mp4" download>Download video</a>
+</article>
 </section>
 <section id="citation"><h2><span>04</span>Citation</h2>
 <div class="figure"><pre id="bib">@misc{jia2026superservo,
@@ -466,7 +490,7 @@ if(!reduce){
 const token=k=>getComputedStyle(root).getPropertyValue('--'+k).trim();
 const names={PD:'PD',FF:'PD + FF',CTC:'CTC',NDO:'SuperServo'};
 const obs=new IntersectionObserver(entries=>entries.forEach(({target:v,isIntersecting:yes})=>{
- if(v.id==='armVideo')return;
+ if(v.id==='armVideo'||v.closest('#r1-cube'))return;
  if(!yes){v.pause();return}
  if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src;
 

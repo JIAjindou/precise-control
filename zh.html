@@ -328,6 +328,19 @@ footer{flex-wrap:wrap;align-items:center;gap:8px 18px}
 #real figcaption{font:560 20px/1.35 T,sans-serif;letter-spacing:-.012em;text-align:center;margin:10px 0 0;color:var(--ink)}
 #real+header .wrap{padding-top:34px}
 @media(max-width:700px){#real{width:92%;margin-top:4px;padding:16px 0}#real .duo{grid-template-columns:1fr;gap:16px}#real .heading{justify-content:center;flex-direction:column;gap:6px;text-align:center;margin-bottom:12px}#real .rate{font-size:15px}#real figcaption{font-size:17px;margin-top:6px}#real+header .wrap{padding-top:24px}}
+
+#showcase .cubeTile video{object-fit:contain;background:#0e1926}
+.cubeTile a{display:block;color:inherit;text-decoration:none}
+.cubeTile a:hover b,.cubeTile a:focus-visible b{color:var(--blue);text-decoration:underline}
+#r1-cube{margin:48px auto 0;border-top:1px solid var(--rule);padding-top:32px;scroll-margin-top:80px;text-align:left}
+#r1-cube h3{font-size:clamp(24px,3vw,38px);line-height:1.2;margin:10px 0 18px}
+#r1-cube p{max-width:86ch;margin:14px 0;line-height:1.6}
+#r1-cube .cubeMeta{color:var(--blue);font:700 15px/1.5 S,sans-serif;letter-spacing:.05em}
+#r1-cube video{display:block;width:100%;height:auto;border-radius:12px;margin:22px 0 10px}
+#r1-cube .cubeNotes{font-size:16px;color:var(--dim)}
+#r1-cube blockquote{margin:24px 0;padding:18px 22px;border-left:3px solid var(--blue);background:rgba(66,121,190,.07);font-size:clamp(16px,1.35vw,19px);line-height:1.6}
+#r1-cube blockquote b{display:block;margin-bottom:6px;color:var(--blue)}
+#r1-cube a{color:var(--blue);text-underline-offset:4px}
 </style></head><body id="home">
 <nav><a href="#home"><svg width="33" height="28" viewBox="0 0 33 28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 23C15 23 11 5 30 5M1 16C11 16 10 1 22 1"/><circle cx="30" cy="5" r="2"/></svg>SuperServo</a><a href="#method">方法</a><a href="#results">结果</a><a id="language" href="index.html" lang="en">EN</a></nav>
 <section id="real" aria-labelledby="real-heading">
@@ -344,7 +357,7 @@ footer{flex-wrap:wrap;align-items:center;gap:8px 18px}
 <div class="links"><a class="pill" href="https://arxiv.org/abs/2612.28275">arXiv</a><a class="pill" href="#results">查看结果</a><a class="pill" href="#citation">BibTeX</a><a class="pill" href="https://github.com/JIAjindou/SuperServo">代码 ↗</a></div>
 <figure id="showcase">
 <div class="wallTitle"><strong>零样本</strong><div class="qualities">高速<i aria-hidden="true">✦</i>精准<i aria-hidden="true">✦</i>动态适应<i aria-hidden="true">✦</i>抗干扰</div><div class="wallControls"><small>1× 原速播放</small></div></div>
-<div class="wall4"><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-carry164.jpg" src="assets/video/wall-carry164.mp4"></video><b>快速操作</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/belt-side.jpg" src="assets/video/belt-side.mp4"></video><b>传送带抓取</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/eggs-route.jpg" src="assets/video/eggs-wall.mp4"></video><b>双臂装盒</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-gate.jpg" src="assets/video/wall-gate.mp4"></video><b>动态避障</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-pin.jpg" src="assets/video/wall-pin.mp4"></video><b>八边形销插装</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-load.jpg" src="assets/video/wall-load.mp4"></video><b>抗干扰</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/tubes-insert.jpg" src="assets/video/tubes-insert.mp4"></video><b>试管插入</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/stacked-bridge.jpg" src="assets/video/stacked-bridge.mp4"></video><b>双层桥墩搭建</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/narrow-pens.jpg" src="assets/video/narrow-pens.mp4"></video><b>窄口笔筒</b></div></div>
+<div class="wall4"><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-carry164.jpg" src="assets/video/wall-carry164.mp4"></video><b>快速操作</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/belt-side.jpg" src="assets/video/belt-side.mp4"></video><b>传送带抓取</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/eggs-route.jpg" src="assets/video/eggs-wall.mp4"></video><b>双臂装盒</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-gate.jpg" src="assets/video/wall-gate.mp4"></video><b>动态避障</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-pin.jpg" src="assets/video/wall-pin.mp4"></video><b>八边形销插装</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/wall-load.jpg" src="assets/video/wall-load.mp4"></video><b>抗干扰</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/tubes-insert.jpg" src="assets/video/tubes-insert.mp4"></video><b>试管插入</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/stacked-bridge.jpg" src="assets/video/stacked-bridge.mp4"></video><b>双层桥墩搭建</b></div><div><video muted loop playsinline preload="metadata" poster="assets/figs/narrow-pens.jpg" src="assets/video/narrow-pens.mp4"></video><b>窄口笔筒</b></div><div class="cubeTile"><a href="#r1-cube"><video muted loop playsinline preload="metadata" poster="assets/figs/r1-cube.jpg" src="assets/video/r1-cube.mp4" aria-label="双臂还原魔方"></video><b>双臂还原魔方 ↘</b></a></div></div>
 <figcaption><details><summary>演示说明</summary>在线规划时，Skydive 能实时看到自己规划的轨迹和路径点。 为近似模拟未来模型响应更快的情形，我们将动态避障和传送带仿真分别调至实时的 0.08 倍和 0.25 倍，让 Skydive 在机械臂运动的每一秒里有更多时间做出反应。视频按仿真时间原速回放。销插装演示在摆位 5 回放 Skydive 的计划，单边间隙为 0.1 毫米。</details></figcaption>
 </figure>
 <div class="firstLook"><div class="keyResults"><a href="#speed"><strong>75%</strong><b>任务用时缩短</b><span>精密入槽 · 对比方向键操作</span></a><a href="#load"><strong>94%</strong><b>跟踪误差降低</b><span>同路径施加 10 牛外力 · 对比 CTC</span></a><a href="#cost"><strong>1 份计划</strong><b>替代 39 至 46 次按键</b><span>精密入槽 · 全程无需修改</span></a></div>
@@ -388,6 +401,17 @@ footer{flex-wrap:wrap;align-items:center;gap:8px 18px}
 </section>
 <section id="progress"><h2><span>03</span>实验进展</h2><p class="wide">在<a href="#real">真机演示</a>中，我们现场向 Skydive 下达指令。机器人叠好积木后，我们再请它把积木放回原位。</p>
 
+
+<article id="r1-cube" aria-labelledby="cube-heading">
+<div class="cubeMeta">R1 LITE  ·  仿真  ·  54.01 秒</div>
+<h3 id="cube-heading">双臂协作，六步还原魔方</h3>
+<p>Skydive 在 RGB-D 画面中点击魔方，发出抓取和翻转观察指令。双臂交接魔方，拍下六个面。Skydive 根据展开图选出 <strong>R′ U′ R′ U′ R′ U′</strong>，一次提交六步 ROUTE。双臂将魔方正立放回桌面，水平偏差不到 4 毫米。</p>
+<video controls playsinline preload="metadata" poster="assets/figs/r1-cube.jpg" src="assets/video/r1-cube.mp4" aria-label="双臂协作，六步还原魔方"></video>
+<p class="cubeNotes">左侧为仿真操作窗口，上方是提交的原始提示词。右侧两个视角在回放时加入。录像保留从提交到结束的全部等待时间，Skydive 决策期间仿真物理暂停。</p>
+<blockquote lang="en"><b>Skydive prompt</b>Use only R1 Lite Cube Lab. Solve from scratch as fast as possible in the fewest U/R quarter turns. Click cube top, Pick from RGB-D, Run ROUTE, then Flip &amp; inspect. Read the camera net and immediately run your shortest candidate as one ROUTE. Place and Run ROUTE to return upright to the start. Finish trial. No files, code, other apps or previous solutions.</blockquote>
+<p>本实验只允许转动上层和右层。仿真器提供预设的抓取、交接和转层动作，每次转动后对被动关节进行分度归位。我们将界面单次提交上限从四步提高到八步后，用同一组打乱（U R 重复三次）复测。没有向 Skydive 提供打乱顺序或解法。事后离线搜索确认，这组打乱最少需要六次 90° 转动。</p>
+<a href="https://github.com/JIAjindou/SuperServo/tree/experiment/r1-lite-cube/precision/r1-cube">代码、实验记录与真机参考</a> · <a href="assets/video/r1-cube.mp4" download>下载完整录像</a>
+</article>
 </section>
 <section id="citation"><h2><span>04</span>引用</h2>
 <div class="figure"><pre id="bib">@misc{jia2026superservo,
@@ -466,7 +490,7 @@ if(!reduce){
 const token=k=>getComputedStyle(root).getPropertyValue('--'+k).trim();
 const names={PD:'PD',FF:'PD + FF',CTC:'CTC',NDO:'SuperServo'};
 const obs=new IntersectionObserver(entries=>entries.forEach(({target:v,isIntersecting:yes})=>{
- if(v.id==='armVideo')return;
+ if(v.id==='armVideo'||v.closest('#r1-cube'))return;
  if(!yes){v.pause();return}
  if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src;
 
